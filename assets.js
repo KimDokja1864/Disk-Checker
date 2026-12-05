@@ -1,140 +1,104 @@
 /* =====================================================================
    assets.js — ВСЁ, ЧТО НУЖНО ЗАПОЛНИТЬ, ЛЕЖИТ ЗДЕСЬ.
-   Файл index.html трогать не нужно.
-
-   Правила:
-   • Пути пишутся относительно папки, где лежит index.html.
-   • Имена файлов лучше латиницей, без пробелов и скобок: npc_01.png.
-   • Если файла нет или путь неверный, игра покажет красное сообщение
-     на первом экране и подставит заглушку.
-   • Меняешь файл, сохраняешь, обновляешь страницу (F5).
    ===================================================================== */
 
 window.ASSETS = {
 
-  /* ===== СЛОЙ 1: ФОН (самый дальний) ==================================
-     Улица или атриум за спинами посетителей. JPG или PNG.
-     Положи файл в assets/layers/ и впиши имя.
-     null = использовать встроенную улицу (assets/ui/street.jpg).       */
+  /* ===== СЛОЙ 1: ФОН ===== */
   background: "assets/layers/1_background.png",
 
-  /* ===== СЛОЙ 2: ПЕРСОНАЖИ (посередине) ===============================
-     Задаются списком npcs ниже. Лампы, пол и тени игра рисует сама,
-     поэтому на картинках не должно быть теней и пола.
-     Каждый персонаж = одна строка. Поля:
-       file    путь к PNG (лучше прозрачный фон, в полный рост)
-       gender  "m" или "f"
-       age     настоящий возраст. Его покажет документ.
-       look    (необязательно) на сколько лет персонаж выглядит. Так
-               говорит Никита («на вид около…»). Если не указать,
-               считается равным age. Пример: age 17, look 21 значит
-               «выглядит взрослее, но по документу школьник».
-       name    (необязательно) имя. Без него имя выберется само.
-       only    (необязательно) роли, в которых он может появляться:
-               "normal" покупатель, "thief" вор, "underage" подросток
-               с 18+ игрой, "forger" с поддельным документом,
-               "counterfeit" с фальшивой купюрой, "abs" Абсолют,
-               "decoyShadow" "decoySeries" "decoyTime" "decoyNoscan"
-               подозрительные невиновные.
-     Игра подбирает картинку под возраст роли: школьница появится только
-     как подросток или как обычная покупательница-школьница, и Никита
-     будет называть её на вид ~15 лет.
-     Подростки (age до 17) идут в роли underage и иногда в normal.
-     Остальные роли берут персонажей от 18 лет.
-     Для Абсолюта подбираются персонажи по возрасту дня: 1-й раз 55–95,
-     потом 18–28, 28–45, 35–55 (то есть нужны взрослые разного возраста).
-     Хорошо, когда персонажей хотя бы 12–15, тогда повторов мало.       */
+  /* ===== СЛОЙ 2: ПЕРСОНАЖИ ===== */
   npcs: [
     { file: "assets/npc/schoolgirl_01.png", gender: "f", age: 15 },
     { file: "assets/npc/schoolboy_01.png",  gender: "m", age: 16 },
-	{ file: "assets/npc/schoolboy_02.png",  gender: "m", age: 13 },
+    { file: "assets/npc/schoolboy_02.png",  gender: "m", age: 13 },
     { file: "assets/npc/office_woman.png",  gender: "f", age: 30 },
     { file: "assets/npc/pensioner_m.png",   gender: "m", age: 68 },
     { file: "assets/npc/student_m.png",     gender: "m", age: 19, look: 18 },
     { file: "assets/npc/guy_leather.png",   gender: "m", age: 27, look: 32 },
-    { file: "assets/npc/schoolgirl2.png",  gender: "f", age: 17 },
-    { file: "assets/npc/babka1.png",  gender: "f", age: 72 },
-    { file: "assets/npc/pensioner_m2.png",   gender: "m", age: 61 },
+    { file: "assets/npc/schoolgirl2.png",   gender: "f", age: 17 },
+    { file: "assets/npc/babka1.png",        gender: "f", age: 72 },
+    { file: "assets/npc/pensioner_m2.png",  gender: "m", age: 61 },
     { file: "assets/npc/student_f.png",     gender: "f", age: 19, look: 22 },
-    { file: "assets/npc/eblan.png",   gender: "m", age: 23 },
-	{ file: "assets/npc/meneger_m.png",     gender: "m", age: 34},
-    { file: "assets/npc/babka2.png",   gender: "f", age: 52 },
-	{ file: "assets/npc/mat_f.png",   gender: "f", age: 41 },
-    //{ file: "assets/npc/maria.png",         gender: "f", age: 24, name: "Мария Любина", only: ["normal"] },
+    { file: "assets/npc/eblan.png",         gender: "m", age: 23 },
+    { file: "assets/npc/meneger_m.png",     gender: "m", age: 34 },
+    { file: "assets/npc/babka2.png",        gender: "f", age: 52 },
+    { file: "assets/npc/mat_f.png",         gender: "f", age: 41 },
+    //{ file: "assets/npc/maria.png",       gender: "f", age: 24, name: "Мария Любина", only: ["normal"] },
   ],
 
-  /* Антон Авдеев. Один фиксированный персонаж, ворует Half-Life 2.
-     file: путь, age и look по желанию. null = нарисованная заглушка. */
+  /* Антон Авдеев */
   anton: { file: "assets/npc/anton.png", age: 24, look: 24 },
 
-  /* ===== СЛОЙ 3: ВИД ОТ НИКИТЫ (самый ближний) ========================
-     PNG с прозрачным окном посередине: стол, руки, монитор, пейджер.
-     Всё непрозрачное закрывает персонажей. Персонаж стоит за столом.
-     null = встроенный простой деревянный стол.                         */
+  /* ===== СЛОЙ 3: СТОЛ (ВИД ОТ НИКИТЫ) ===== */
   desk: "assets/layers/3_desk.png",
-  /* Тот же стол, но с тенью от человека. Показывается, когда у посетителя
-     есть тень (обычные люди). Абсолют без тени получает обычный desk.
-     Размер и положение вещей должны совпадать с desk, меняется только тень.
-     null = тень нарисует сама игра.                                      */
-  deskShadow: null,
-  /* Тень на столе рисует игра. Подгонка под ваш стол:
-     shadowTop      где тень начинается, % высоты кадра (дальний край стола)
-     shadowOpacity  насколько тёмная тень, % (0–100)                      */
-  shadowTop: 66,
-  shadowOpacity: 80,
-  deskRatio: null,                  // ширина/высота картинки. null = игра узнает сама
+  deskRatio: null,
 
-  /* Подгонка персонажей под ваш стол и фон */
-  charScale: 100,                   // размер персонажей, % (50–140)
-  charY: 0,                         // сдвиг по вертикали, % (−30 вверх … +30 вниз)
-                                    // тени лежат на полу под ногами:
-                                    // если стол их закрывает, поднимите персонажей (−)
+  /* Подгонка персонажей */
+  charScale: 100,
+  charY: 0,
 
-  /* Кадры для экранов (уже лежат в assets/ui/, можно заменить) */
+  /* ===== ЭКРАНЫ UI ===== */
   ui: {
-    street:   "assets/ui/street.jpg",     // заставка
-    room:     "assets/ui/room.jpg",       // вечер дома
-    food:     "assets/ui/food.jpg",       // утро после горячей еды
-    poster:   "assets/ui/poster.jpg",     // плакат ВОЗР
-    memorial: "assets/ui/memorial.jpg"    // экран концовки
+    street:   "assets/ui/street.jpg",
+    room:     "assets/ui/room.jpg",
+    food:     "assets/ui/food.jpg",
+    poster:   "assets/ui/poster.jpg",
+    memorial: "assets/ui/memorial.jpg"
   },
 
-
-  /* ===== ДИАЛОГИ В КОНЦЕ ДНЯ (как в визуальной новелле) ===============
-     bg          фон сцен по умолчанию. null = кадр assets/ui/room.jpg.
-                 Для отдельной сцены фон задаётся в dialogs.js полем bg.
-     characters  портреты по имени из диалога. PNG, лучше прозрачный,
-                 по пояс или в полный рост. Никита стоит слева, остальные
-                 справа. Нет файла: игра покажет силуэт с первой буквой.
-                 Можно несколько эмоций: имя: { default: "...", angry: "..." }
-                 В диалоге: "Орлова [angry]: текст".                     */
-vn: {
-  bg: {
-    default: "assets/ui/room.jpg",
-    street2: "assets/vn/street2.jpg",
+  /* ===== ДИАЛОГИ В КОНЦЕ ДНЯ (VN) ===== */
+  vn: {
+    bg: {
+      default: "assets/ui/room.jpg",
+      fff:     "assets/vn/street2.jpg",
+    },
+    characters: {
+      "Никита":        "assets/vn/nikita.png",
+      "Орлова":        "assets/vn/orlova.png",
+      "Администратор": "assets/vn/admin.png",
+      "Антон":         "assets/vn/anton.png",
+    }
   },
-  characters: {
-    "Никита":        "assets/vn/nikita.png",
-    "Орлова":        "assets/vn/orlova.png",
-    "Администратор": "assets/vn/admin.png",
-    "Антон":         "assets/vn/anton.png",
-  }
-},
 
-  /* ===== ЗВУКИ =========================================================
-     null = игра синтезирует звук сама. Файл (mp3, ogg, wav) заменяет его.
-     ambient — фоновая петля торгового центра.                          */
+  /* ===== СОБЫТИЯ ВНУТРИ СМЕНЫ =====
+     Пока тут null, игра рисует встроенные заглушки.
+     Как нарисуешь свои кадры — положи их, например, в assets/events/
+     и замени null на путь в кавычках.                                  */
+  events: {
+    memoryAbs: {
+      counter:       null, // Абсолют Памяти прямо у прилавка, напр. "assets/events/mem_counter.png"
+      choke:         null, // Кадр удушения, напр. "assets/events/mem_choke.jpg"
+      eaten:         null, // Кадр, где он сжирает Никиту, напр. "assets/events/mem_eaten.jpg"
+      hospitalBg:    null, // Фон палаты с ТВ и попкорном, напр. "assets/events/hospital_bg.jpg"
+      hospitalCreep: null, // PNG Абсолюта (прозрачный фон), выезжает слева как Эннард
+      slides: [            // 3–5 кадров плавной анимации, как он смотрит на Никиту
+        // "assets/events/mem_watch_1.jpg",
+        // "assets/events/mem_watch_2.jpg",
+        // "assets/events/mem_watch_3.jpg",
+        // "assets/events/mem_watch_4.jpg",
+      ]
+    }
+  },
+
+  /* ===== ЗВУКИ ===== */
   sounds: {
-    click:   null,   // клик по кнопке
-    paper:   null,   // документ, чек, купюра
-    zip:     null,   // сумка
-    stamp:   null,   // «Остановить»
-    ding:    null,   // верное решение, касса
-    buzz:    null,   // ошибка
-    ok:      null,   // спор разрешён
-    pager:   null,   // пейджер
-    door:    null,   // новый посетитель
-    blip:    null,   // камера
-    ambient: null    // например: "assets/sounds/mall_loop.mp3"
+    click:   null,
+    paper:   null,
+    zip:     null,
+    stamp:   null,
+    ding:    null,
+    buzz:    null,
+    ok:      null,
+    pager:   null,
+    door:    null,
+    blip:    null,
+    ambient: null,
+    // Звуки для события с Абсолютом Памяти (если null — синтезируются сами):
+    gun:     null, // достать пистолет / щелчок затвора
+    crunch:  null, // хруст / удар
+    phone:   null, // звонок телефона от Орловой
+    popcorn: null, // хрумканье попкорном в больнице
+    memory:  null  // тревожный гул при появлении Абсолюта Памяти (зацикленный)
   }
 };
