@@ -26,21 +26,6 @@ window.ASSETS = {
     { file: "assets/npc/mat_f.png",         gender: "f", age: 41 },
     //{ file: "assets/npc/maria.png",       gender: "f", age: 24, name: "Мария Любина", only: ["normal"] },
   ],
-   events: {
-    memoryAbs: {
-      counter:       "assets/events/mem_counter.png",
-      choke:         "assets/events/mem_choke.jpg",
-      eaten:         "assets/events/mem_eaten.jpg",
-      hospitalBg:    "assets/events/hospital_bg.jpg",
-      hospitalCreep: "assets/events/mem_hospital_creep.png",
-      slides: [
-        "assets/events/mem_watch_1.jpg",
-        "assets/events/mem_watch_2.jpg",
-        "assets/events/mem_watch_3.jpg",
-        "assets/events/mem_watch_4.jpg",
-      ]
-    }
-  },
 
   /* Антон Авдеев */
   anton: { file: "assets/npc/anton.png", age: 24, look: 24 },
@@ -76,22 +61,19 @@ window.ASSETS = {
     }
   },
 
-  /* ===== СОБЫТИЯ ВНУТРИ СМЕНЫ =====
-     Пока тут null, игра рисует встроенные заглушки.
-     Как нарисуешь свои кадры — положи их, например, в assets/events/
-     и замени null на путь в кавычках.                                  */
+  /* ===== СОБЫТИЯ ВНУТРИ СМЕНЫ ===== */
   events: {
     memoryAbs: {
-      counter:       null, // Абсолют Памяти прямо у прилавка, напр. "assets/events/mem_counter.png"
-      choke:         null, // Кадр удушения, напр. "assets/events/mem_choke.jpg"
-      eaten:         null, // Кадр, где он сжирает Никиту, напр. "assets/events/mem_eaten.jpg"
-      hospitalBg:    null, // Фон палаты с ТВ и попкорном, напр. "assets/events/hospital_bg.jpg"
-      hospitalCreep: null, // PNG Абсолюта (прозрачный фон), выезжает слева как Эннард
-      slides: [            // 3–5 кадров плавной анимации, как он смотрит на Никиту
-        // "assets/events/mem_watch_1.jpg",
-        // "assets/events/mem_watch_2.jpg",
-        // "assets/events/mem_watch_3.jpg",
-        // "assets/events/mem_watch_4.jpg",
+      counter:       "assets/events/mem_counter.png",
+      choke:         "assets/events/mem_choke.jpg",
+      eaten:         "assets/events/mem_eaten.jpg",
+      hospitalBg:    "assets/events/hospital_bg.jpg",
+      hospitalCreep: "assets/events/mem_hospital_creep.png",
+      slides: [
+        "assets/events/mem_watch_1.jpg",
+        "assets/events/mem_watch_2.jpg",
+        "assets/events/mem_watch_3.jpg",
+        "assets/events/mem_watch_4.jpg",
       ]
     }
   },
@@ -109,11 +91,10 @@ window.ASSETS = {
     door:    null,
     blip:    null,
     ambient: null,
-    // Звуки для события с Абсолютом Памяти (если null — синтезируются сами):
-    gun:     null, // достать пистолет / щелчок затвора
-    crunch:  null, // хруст / удар
-    phone:   null, // звонок телефона от Орловой
-    popcorn: null, // хрумканье попкорном в больнице
-    memory:  null  // тревожный гул при появлении Абсолюта Памяти (зацикленный)
+    gun:     null,
+    crunch:  null,
+    phone:   null,
+    popcorn: null,
+    memory:  null
   }
 };
