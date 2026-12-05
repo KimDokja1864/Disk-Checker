@@ -62,18 +62,18 @@ window.ASSETS = {
   },
 
   /* ===== СОБЫТИЯ ВНУТРИ СМЕНЫ ===== */
-  events: {
+events: {
     memoryAbs: {
       counter:       "assets/events/mem_counter.png",
-      choke:         "assets/events/mem_choke.jpg",
-      eaten:         "assets/events/mem_eaten.jpg",
-      hospitalBg:    "assets/events/hospital_bg.jpg",
+      choke:         "assets/events/mem_choke.png",
+      eaten:         "assets/events/mem_eaten.png",
+      hospitalBg:    "assets/events/hospital_bg.png",
       hospitalCreep: "assets/events/mem_hospital_creep.png",
       slides: [
-        "assets/events/mem_watch_1.jpg",
-        "assets/events/mem_watch_2.jpg",
-        "assets/events/mem_watch_3.jpg",
-        "assets/events/mem_watch_4.jpg",
+        "assets/events/mem_watch_1.png",
+        "assets/events/mem_watch_2.png",
+        "assets/events/mem_watch_3.png",
+        "assets/events/mem_watch_4.png",
       ]
     }
   },
