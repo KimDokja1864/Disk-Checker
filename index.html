@@ -84,12 +84,16 @@ p{margin:0 0 .8em}
 .doc ul{margin:0;padding-left:18px}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .acts.two{grid-template-columns:repeat(2,1fr)}
-.acts button{padding:14px 8px;font-family:var(--head);font-size:20px;font-weight:700;border:0;border-radius:2px}
+.acts button{padding:14px 8px;font-family:var(--head);font-size:20px;font-weight:700;border:0;border-radius:2px;transition:transform .14s ease,filter .18s}
 .acts .pass{background:#2d6a43;color:#fff}.acts .stop{background:#8a5a1c;color:#fff}.acts .rep{background:var(--blue);color:#fff}
 .acts .gun{background:#8e231e;color:#fff}.acts .watch{background:#26363c;color:#e6f2f0;border:1px solid #49656f}
 .acts button:hover{filter:brightness(1.18)}
 .acts button[disabled]{opacity:.35;cursor:not-allowed;filter:none}
 .acts small{display:block;font-family:var(--body);font-weight:400;font-size:13px;opacity:.85}
+.acts.hungry-1 button{opacity:.78;animation:hungerTremor 2.4s ease-in-out infinite}
+@keyframes hungerTremor{0%,92%,100%{transform:translate(0,0)}94%{transform:translate(-2px,1px)}96%{transform:translate(2px,-1px)}98%{transform:translate(-1px,-1px)}}
+.acts.hungry-2 button{opacity:.7}
+.acts.hungry-3 button{opacity:.65}
 @media(max-width:560px){.acts,.acts.two{grid-template-columns:1fr}}
 .verdict{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-left:6px solid var(--muted);padding:14px 18px;display:grid;gap:10px}
 .verdict.ok{border-left-color:var(--green)}.verdict.bad{border-left-color:#ff6b5e}
@@ -131,7 +135,7 @@ p{margin:0 0 .8em}
 .morn p{margin:0}
 .free{font-family:var(--head);font-size:18px;color:var(--lamp)}
 
-/* широкий макет сцены (из index_2) */
+/* широкий макет сцены */
 .stage{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
 @media(min-width:900px){.stage{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:start}}
 #app:has(.stage){max-width:min(1760px,100%)}
@@ -170,7 +174,7 @@ p{margin:0 0 .8em}
 @keyframes vnb{50%{opacity:.2}}
 .vnhint{color:var(--muted);font-size:14px;text-align:center}
 
-/* события Абсолюта Памяти: плавные слайды и сцена больницы */
+/* события Абсолюта Памяти */
 .evframe{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#050809}
 .evframe .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease-in-out;display:flex;align-items:center;justify-content:center;background:#050809}
 .evframe .slide.on{opacity:1}
@@ -220,32 +224,36 @@ p{margin:0 0 .8em}
 </head>
 <body>
 <div id="app"></div>
-<script src="assets.js"></script>
-<script src="dialogs.js"></script>
+<script src="assets.js?v=3"></script>
+<script src="dialogs.js?v=3"></script>
 <script>
 const A=window.ASSETS||{};
 const enc=p=>p?encodeURI(p):p;
 const IMG={ROOM:enc((A.ui||{}).room),FOOD:enc((A.ui||{}).food),POSTER:enc((A.ui||{}).poster),STREET:enc((A.ui||{}).street),MEMORIAL:enc((A.ui||{}).memorial)};
+const ENDINGS={};Object.entries(A.endings||{}).forEach(([k,v])=>{if(v)ENDINGS[k]=enc(v)});
+const endingImg=key=>ENDINGS[key]||IMG.MEMORIAL||IMG.ROOM;
+
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* =====================================================
-   НАСТРОЙКИ ИГРЫ (7 дней: массивы идут по дням 1–7)
+   НАСТРОЙКИ ИГРЫ (7 дней, жёсткая экономика)
    ===================================================== */
 const CONFIG={
   totalDays:7,
+  startMoney:18,
   unlock:{cam:2,doc:3,money:5},            // с какого дня доступно
   mandatory:{doc:3,money:5},               // с какого дня без этого нельзя решать
   bigCheck:1000,                           // чек больше этой суммы: проверять деньги
-  freeErrors:[2,2,2,1,1,1,0],              // бесплатные нарушения по дням
-  penalty:[3,4,6,8,12,15,20],              // штраф за каждое лишнее нарушение, руб.
-  incident:[0,10,12,15,18,22,28],          // снятая премия, если пропущен Абсолют
-  wage:[50,50,55,55,60,60,65],
-  warnOver:[99,99,99,3,3,2,2],             // сколько лишних нарушений даёт выговор (−1 доверие)
+  freeErrors:[2,2,1,1,1,0,0],              // бесплатные нарушения по дням
+  penalty:[4,5,7,9,12,15,20],              // штраф за каждое лишнее нарушение, руб.
+  incident:[0,12,14,16,20,24,28],          // снятая премия за пропущенного Абсолюта
+  wage:[45,45,50,50,55,55,60],
+  warnOver:[99,99,3,3,2,2,2],              // лишних нарушений до выговора (−1 доверие)
   rent:25,
   clockStep:9,                             // минут на каждого посетителя
   shiftEnd:1230,                           // конец смены (20:30)
-  memoryEvent:{minDay:2,maxDay:5,chance:0.45} // шанс появления Абсолюта Памяти со 2 по 5 день
+  memoryEvent:{minDay:2,maxDay:5,chance:0.45}
 };
 
 /* ---------- настройки из assets.js ---------- */
@@ -381,7 +389,6 @@ const SERIES_FAN=[{t:"Max Payne",r:16,p:300},{t:"Max Payne 2",r:16,p:420}];
 const NOTES=["Торопится, смотрит на часы.","Листает рекламный буклет.","Спорит с продавцом о скидке.","Говорит по Nokia 6610.","Оставляет мокрые следы на кафеле.","Берёт подарок на Новый год.","Греет руки о стаканчик из фуд-корта.","Что-то напевает.","Уже второй раз возвращается за сдачей."];
 const NOSCAN="Идёт к кассе по прямой и не сворачивает. Ценники не читает. Упавший стеллаж не заметил.";
 
-/* споры: гордый -> вежливо, наглый -> твёрдо, пугливый -> успокоить */
 const TEMPER={
  proud:{right:'polite',
   bag:{start:["«Вы меня за вора держите? Я тут каждый месяц покупаю!» Он выпрямляется и ждёт извинений.","«Я? Проверять? Вы хоть знаете, с кем разговариваете?» Подбородок вздёрнут."],ok:"«Ладно. Мне скрывать нечего. Смотрите»."},
@@ -402,7 +409,7 @@ const CALM_DOC=["Молча протягивает документ.","«Дер�
 
 const DAYS=[
 {n:1,date:"Понедельник, 13 декабря 2004",title:"Xtal · Хрусталь",
- pager:["Никита. Для остальных ты охранник в «Дисководе». Для меня — глаза на третьем этаже.","Сегодня Абсолюта не ищем. Научись стоять так, чтобы на тебя не смотрели. Пока тебе доступны только чек и сумка: допуск к остальному ещё не оформлен."],
+ pager:["Никита. Для остальных ты охранник в «Дисководе». Для меня — глаза на третьем этаже.","Сегодня Абсолюта не ищем. Научись стоять так, чтобы на тебя не смотрели. Пока тебе доступны только чек и сумка: допуск к остальному у тебя ещё не оформлен."],
  rules:["Чек и сумку сам не покажут: проси. Просьба стоит время.","Всё, что в сумке, должно быть в чеке. Лишнее — остановить.","Игры 18+ продаются с 18 лет. Документов пока нет, смотри на человека: «на вид».","Гордых успокаивает вежливость, наглых — твёрдость, пугливых — мягкость.","Пейджер ВОЗР сегодня не трогай."],
  plan:["normal","normal","normal","normal","thief","thief","underage","underage"],
  tv:"По ТВ: предновогодняя распродажа. Горожане берут кредиты на подарки. Диктор улыбается слишком долго.",inc:""},
@@ -422,7 +429,7 @@ const DAYS=[
  inc:"В 18:40 на третьем этаже десять минут горели все мониторы разом. Они показывали одного и того же человека. Он стоял в очереди в кассу."},
 
 {n:4,date:"Четверг, 16 декабря 2004",title:"Ageispolis · Агеисполис",
- pager:["Время он больше не путает. Зато начал покупать так, как проходят игры: часть за частью, без выбора, глядя только вперёд. Но любителей серий в декабре — половина города.","Зафиксирован также всплеск холода в центре. Если у прилавка потемнеет — не дёргайся сразу к кобуре."],
+ pager:["Время он больше не путает. Зато начал покупать так, как проходят игры: часть за частью, без выбора, глядя только вперёд. Но любителей серий в декабре — половина города.","В город ударили морозы: обогреватель теперь жрёт больше. Если у прилавка потемнеет — не дёргайся сразу к кобуре."],
  rules:["Все части одной серии подряд — признак Абсолюта.","Не читает ценники, не реагирует на происходящее — признак.","Документ обязателен для всех.","Два признака — звони. Один — просто человек."],
  plan:["normal","normal","normal","thief","underage","abs","decoySeries","decoyTime","forger","normal"],
  tv:"Реклама телефонов. Реклама телефонов. Реклама телефонов. Ты не можешь вспомнить ни одного сегодняшнего сюжета.",
@@ -456,7 +463,7 @@ const ABS_CFG={
   4:{shadows:2,series:true,noscan:true,age:35,range:[28,45]},
   5:{shadows:2,series:true,noscan:true,age:41,range:[35,55]},
   6:{shadows:2,time:true,series:true,age:29,range:[24,40]},
-  7:{shadows:2,time:true,series:true,noscan:true,age:47,range:[38,60]}
+  7:{shadows:2,time:true,series:true,age:47,range:[38,60]}
 };
 
 /* ---------- документы ---------- */
@@ -640,7 +647,7 @@ function hospitalBgSVG(){
   </svg>`;
 }
 
-/* ---------- портрет и кабинка (слои из index_2 + поддержка событий) ---------- */
+/* ---------- портрет и кабинка ---------- */
 function portrait(c,customBg){
   const k=c.age<16?.82:1;
   const f=c.female;
@@ -690,8 +697,8 @@ function boothHTML(c,plate,extraClass,customInner){
 let S,sh;
 function newGame(){
   clearEvTimers();
-  S={seed:Math.floor(Math.random()*1e6),day:0,money:40,trust:4,innocents:0,absCaught:0,incidents:0,
-  cold:0,hungry:0,momPaid:0,momMissed:0,free:CONFIG.freeErrors[0],morn:null,antonStopped:0,antonPassed:0,
+  S={seed:Math.floor(Math.random()*1e6),day:0,money:CONFIG.startMoney,trust:4,innocents:0,absCaught:0,incidents:0,
+  cold:0,hungry:0,momPaid:0,momMissed:0,rentDebt:0,free:CONFIG.freeErrors[0],morn:null,antonStopped:0,antonPassed:0,
   memEventDone:false,memSurvived:false};
 }
 newGame();
@@ -705,7 +712,7 @@ function title(){
    <h1>Смена<br>в «Дисководе»</h1>
    <p style="max-width:560px">Ты Никита Корнеев. Днём охраняешь магазин дисков и игр в торговом центре. Вечером докладываешь Всемирной организации по защите разума. В толпе у выхода ходит Абсолют, который не знает, что вокруг него живые люди.</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="go">Начать</button><button class="btn ghost" id="mu">Звук: ${Snd.muted?'выкл':'вкл'}</button></div>
-   <div class="small">7 смен. Звук включится после нажатия «Начать».</div>${PROBLEMS.length?`<div class="inc"><b>Проверьте assets.js:</b><br>${PROBLEMS.map(esc).join("<br>")}</div>`:""}
+   <div class="small">7 смен · жёсткая экономика · ветки выживания. Звук включится после нажатия «Начать».</div>${PROBLEMS.length?`<div class="inc"><b>Проверьте assets.js:</b><br>${PROBLEMS.map(esc).join("<br>")}</div>`:""}
   </div></div></div>`;
   $('#go').onclick=()=>{Snd.play('door');brief(1)};
   $('#mu').onclick=()=>{Snd.toggle();DB.set('mute',Snd.muted);title()};
@@ -761,7 +768,7 @@ function startShift(n){
   if(!S.memEventDone && n>=me.minDay && n<=me.maxDay && r()<me.chance){
     memSlot=3+Math.floor(r()*2);
   }
-  sh={day:n,q:buildQueue(n),i:0,clock:900,charges:n>=2?2:0,errors:0,free:S.free,
+  sh={day:n,q:buildQueue(n),i:0,clock:900,charges:n>=2?2:0,errors:0,innocentTodayErr:0,free:S.free,
     absMissed:false,absCaught:false,decided:false,innocentToday:false,antonStop:false,antonPass:false,
     memSlot,memTriggered:false,memSurvivedToday:false};
   Snd.ambient('mall');
@@ -785,6 +792,10 @@ function nextCustomer(){
   }
   sh.cur=sh.q[sh.i];sh.decided=false;sh.clock+=CONFIG.clockStep;
   const c=sh.cur;c.entry=sh.clock-c.eo;c.rt=c.timeBad?c.entry-(2+c.ro%4):c.entry+c.ro;
+  c.btnSwapped=false;
+  const baseBtns=['pass','stop','rep'];
+  const rBtn=rng(S.seed+sh.day*131+sh.i*17);
+  c.btnOrder=(S.hungry>=2)?shuffle(rBtn,baseBtns):baseBtns;
   Snd.play('door');draw();
 }
 
@@ -826,7 +837,6 @@ function startMemoryEvent(){
   $('#ev-watch').onclick=memWatch;
 }
 
-/* Ветка 1: сразу достал пистолет -> удушение -> Сбежать / Драться */
 function memPullFirst(){
   clearEvTimers();
   Snd.play('gun');
@@ -852,7 +862,6 @@ function memPullFirst(){
   $('#ev-fight').onclick=memFight;
 }
 
-/* Ветка 1А: Сбежать -> звонок Орловой -> увольнение за непрофессионализм */
 function memFlee(){
   clearEvTimers();
   Snd.ambient('off');
@@ -870,7 +879,6 @@ function memFlee(){
   }],()=>ending('fired_mem'));
 }
 
-/* Ветка 1Б: Драться -> ломает руки -> больница с попкорном -> появление слева -> Смерть */
 function memFight(){
   clearEvTimers();
   Snd.play('crunch');
@@ -943,7 +951,6 @@ function memHospital(){
   };
 }
 
-/* Ветка 2: Стоять и смотреть -> плавные VN-слайды -> Продолжать смотреть / Достать пистолет */
 function memWatch(){
   clearEvTimers();
   const useCustom=MEM.slides.length>0;
@@ -998,7 +1005,6 @@ function memWatch(){
   }
 }
 
-/* Ветка 2А: Продолжать смотреть -> сожрёт -> Смерть */
 function memEaten(){
   clearEvTimers();
   Snd.play('crunch');
@@ -1020,7 +1026,6 @@ function memEaten(){
   $('#ev-dead').onclick=()=>ending('death_eaten');
 }
 
-/* Ветка 2Б: Достать пистолет после взгляда -> "Помню..." -> уходит -> звонок главной -> конец смены */
 function memPullAfterWatch(){
   clearEvTimers();
   Snd.play('gun');
@@ -1134,14 +1139,52 @@ function dialog(){
   document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>approach(b.dataset.ap));
 }
 function actions(){
-  const g=gate(sh.cur),off=g?'disabled':'';
-  $('#bottom').innerHTML=`${g?`<div class="gate">${g}</div>`:''}<div class="acts">
-   <button class="pass" id="a-pass" ${off}>Пропустить</button>
-   <button class="stop" id="a-stop" ${off}>Остановить<small>вызвать администратора</small></button>
-   <button class="rep" id="a-rep" ${off||sh.charges<1?'disabled':''}>Пейджер ВОЗР<small>${sh.day<2?'пока не нужен':'осталось '+sh.charges}</small></button>
-  </div>`;
-  if(!g){$('#a-pass').onclick=()=>decide('pass');$('#a-stop').onclick=()=>decide('stop');
-    const rp=$('#a-rep');if(rp&&!rp.disabled)rp.onclick=()=>decide('report')}
+  const c=sh.cur,g=gate(c),off=g?'disabled':'';
+  const hLvl=S.hungry||0;
+  const hClass=hLvl>=3?'hungry-3':hLvl===2?'hungry-2':hLvl===1?'hungry-1':'';
+  const order=c.btnOrder||['pass','stop','rep'];
+
+  const renderBtn=code=>{
+    if(code==='pass')return `<button class="pass" data-act="pass" ${off}>Пропустить</button>`;
+    if(code==='stop')return `<button class="stop" data-act="stop" ${off}>Остановить<small>вызвать администратора</small></button>`;
+    return `<button class="rep" data-act="report" ${off||sh.charges<1?'disabled':''}>Пейджер ВОЗР<small>${sh.day<2?'пока не нужен':'осталось '+sh.charges}</small></button>`;
+  };
+
+  const hint=hLvl>=3
+    ?'<div class="gate" style="color:#ff9e80">Голод: руки дрожат — кнопки могут сдвинуться при первом нажатии.</div>'
+    :(hLvl===2?'<div class="gate">Голод: в глазах плывёт, порядок кнопок сбился.</div>':'');
+
+  $('#bottom').innerHTML=`${g?`<div class="gate">${g}</div>`:''}${hint}<div class="acts ${hClass}" id="acts-row">${order.map(renderBtn).join('')}</div>`;
+
+  const row=$('#acts-row');
+  const bindButtons=()=>{
+    row.querySelectorAll('button').forEach(btnEl=>{
+      if(btnEl.disabled)return;
+      const act=btnEl.dataset.act;
+      const swapOnce=()=>{
+        if(hLvl<3||c.btnSwapped||g)return;
+        const btns=[...row.querySelectorAll('button')];
+        const idx=btns.indexOf(btnEl);
+        if(idx<0||btns.length<2)return;
+        const targetIdx=idx===btns.length-1?idx-1:idx+1;
+        c.btnSwapped=true;
+        const nextOrd=order.slice();
+        [nextOrd[idx],nextOrd[targetIdx]]=[nextOrd[targetIdx],nextOrd[idx]];
+        c.btnOrder=nextOrd;
+        actions();
+      };
+      btnEl.addEventListener('mouseenter',swapOnce,{once:true});
+      btnEl.onclick=()=>{
+        if(g)return;
+        if(hLvl>=3&&!c.btnSwapped){
+          swapOnce();
+          return;
+        }
+        decide(act);
+      };
+    });
+  };
+  bindButtons();
 }
 const VMSG={
  theft:{pass:"Через минуту кассир ловит недостачу: в сумке лежало то, чего нет в чеке. Администратор смотрит на тебя.",stop:"Администратор находит лишний диск. Покупатель мнётся, платит. Магазин доволен."},
@@ -1167,7 +1210,7 @@ function decide(a){
   }else{
     sh.charges--;
     if(c.role==='abs'){sh.absCaught=true;S.absCaught++;txt="Ты нажимаешь кнопку. Через две минуты у выхода двое в синих галстуках: «Гражданин, пройдёмте». Он идёт, не споря, ровно по прямой. Пейджер: «Цель подтверждена»."}
-    else{S.innocents++;sh.innocentToday=true;ok=false;txt=A?"Пейджер: «Антон Авдеев? Проверили. Чисто. Запиши, как он выглядит». Его уводят под руки, он жуёт шаурму и смотрит в одну точку. Диск остаётся у него в куртке.":"Двое в синих галстуках уводят его. Он оборачивается и смотрит на тебя. Через час его куртка висит на спинке скамейки у фуд-корта. Пейджер: «Чисто. Бывает»."}
+    else{S.innocents++;sh.innocentToday=true;sh.innocentTodayErr++;ok=false;txt=A?"Пейджер: «Антон Авдеев? Проверили. Чисто. Запиши, как он выглядит». Его уводят под руки, он жуёт шаурму и смотрит в одну точку. Диск остаётся у него в куртке.":"Двое в синих галстуках уводят его. Он оборачивается и смотрит на тебя. Через час его куртка висит на спинке скамейки у фуд-корта. Пейджер: «Чисто. Бывает»."}
   }
   Snd.play(a==='pass'?(ok||neutral?'door':'buzz'):a==='stop'?(ok?'stamp':'buzz'):'pager');
   if(ok&&!neutral&&a!=='pass')setTimeout(()=>Snd.play('ding'),180);
@@ -1263,25 +1306,42 @@ function playScenes(list,done){
   step();
 }
 
-/* ---------- конец смены, вечер ---------- */
+/* ---------- конец смены, вечер и жёсткая экономика ---------- */
 function endShift(cut,memEnded){
   const d=DAYS[sh.day-1],di=sh.day-1;
   const over=Math.max(0,sh.errors-sh.free);
   const pen=over*CONFIG.penalty[di];
-  const bonus=(sh.absCaught?15:0)+(memEnded?20:0);
+  const bonus=((sh.absCaught&&sh.innocentTodayErr===0)?15:0)+(memEnded?20:0);
   const incPen=(!memEnded&&sh.absMissed&&sh.day>=2)?CONFIG.incident[di]:0;
   const warn=over>=CONFIG.warnOver[di];
   if(incPen){S.incidents++;S.trust--}
   if(warn)S.trust--;
+
   const wage=CONFIG.wage[di],rent=CONFIG.rent;
-  S.money=Math.max(0,S.money+wage-pen+bonus-incPen-rent);
+  let afterShift=S.money+wage-pen+bonus-incPen;
+  let unpaidRent=false;
+  if(afterShift>=rent){
+    afterShift-=rent;
+    S.rentDebt=0;
+  }else{
+    unpaidRent=true;
+    S.rentDebt++;
+    afterShift=Math.max(0,afterShift);
+  }
+  S.money=afterShift;
+
   Snd.ambient('off');
   const scenes=(DIALOGS||[]).filter(s=>(+s.day===0||+s.day===sh.day)&&condOk(s.cond));
-  playScenes(scenes,()=>ledger(d,cut,memEnded,over,pen,bonus,incPen,warn,wage,rent));
+  playScenes(scenes,()=>ledger(d,cut,memEnded,unpaidRent,over,pen,bonus,incPen,warn,wage,rent));
 }
-function ledger(d,cut,memEnded,over,pen,bonus,incPen,warn,wage,rent){
+function ledger(d,cut,memEnded,unpaidRent,over,pen,bonus,incPen,warn,wage,rent){
   Snd.ambient('room');Snd.play('ding');
-  const base=S.money,pick={heat:false,food:false,mom:false};
+  const base=S.money;
+  const heatCost=sh.day>=4?15:10;
+  const momCost=S.momMissed>=2?25:15;
+  const needPills=S.cold>=2;
+  const pick={heat:false,food:false,mom:false,pills:false};
+
   app.innerHTML=`<div class="screen">
    <div class="hero" style="background-image:url(${IMG.ROOM})"><div class="in" style="min-height:300px">
     <div class="sub">${d.date.split(',')[0]}. Вечер.</div>
@@ -1289,6 +1349,7 @@ function ledger(d,cut,memEnded,over,pen,bonus,incPen,warn,wage,rent){
    </div></div>
    ${memEnded?`<div class="news">Смена закрыта досрочно по приказу Орловой после контакта с объектом № 04-0612/С.</div>`:''}
    ${cut?`<p class="small">Смена закончилась раньше, чем ты успел посмотреть всех. Остальные ушли сами.</p>`:''}
+   ${unpaidRent?`<div class="inc"><b>Долг за аренду (${S.rentDebt}/2).</b> Не хватило ${rent} р. — хозяйка потребовала закрыть долг на следующий вечер, иначе выселит.</div>`:''}
    ${incPen?`<div class="inc"><b>Происшествие.</b> ${d.inc}<br>Орлова: «Ты его видел».</div>`:(sh.day>=2&&sh.absCaught?`<div class="news">Орлова: «Сегодня чисто. Но он где-то ходит ещё».</div>`:'')}
    ${warn?`<div class="inc"><b>Выговор.</b> Слишком много нарушений за смену. Доверие ВОЗР падает.</div>`:''}
    <div class="ledger">
@@ -1296,13 +1357,20 @@ function ledger(d,cut,memEnded,over,pen,bonus,incPen,warn,wage,rent){
      ${pen?`<div class="ln"><span>Штраф (${over} × ${CONFIG.penalty[sh.day-1]})</span><span>−${pen}</span></div>`:''}
      ${bonus?`<div class="ln"><span>Премия ВОЗР</span><span>+${bonus}</span></div>`:''}
      ${incPen?`<div class="ln"><span>Премия снята</span><span>−${incPen}</span></div>`:''}
-     <div class="ln"><span>Аренда</span><span>−${rent}</span></div>
-     <div class="ln tot"><span>Остаток</span><span id="mny">${S.money} р.</span></div>
+     <div class="ln"><span>Аренда</span><span>${unpaidRent?'ДОЛГ ('+rent+')':'−'+rent}</span></div>
+     <div class="ln tot"><span>На руках</span><span id="mny">${base} р.</span></div>
    </div>
-   <div><h3 style="margin-bottom:4px">На что потратишь вечер?</h3><div class="small">Завтрашнее утро зависит от этого.</div><div class="choice" id="ch"></div></div>
+   <div><h3 style="margin-bottom:4px">На что потратишь вечер?</h3><div class="small">Еда, тепло и звонок маме напрямую меняют завтрашний день и финал.</div><div class="choice" id="ch"></div></div>
    <button class="btn" id="sleep">Лечь спать</button>
   </div>`;
-  const opts=[["heat","Включить обогреватель",10],["food","Шаурма и горячий чай",10],["mom","Позвонить маме и отправить на лекарства",15]];
+
+  const opts=[
+    ["heat",sh.day>=4?"Обогреватель (морозы)":"Включить обогреватель",heatCost],
+    ["food","Шаурма и горячий чай",10],
+    ["mom",S.momMissed>=2?"Маме на лекарства (срочно)":"Позвонить маме и на лекарства",momCost]
+  ];
+  if(needPills)opts.push(["pills","Таблетки от жара",15]);
+
   function paint(){
     const spent=opts.reduce((a,o)=>a+(pick[o[0]]?o[2]:0),0);
     $('#ch').innerHTML=opts.map(o=>`<button data-k="${o[0]}" class="${pick[o[0]]?'on':''}" ${!pick[o[0]]&&spent+o[2]>base?'disabled':''}>${o[1]} · ${o[2]} р.</button>`).join('');
@@ -1310,18 +1378,53 @@ function ledger(d,cut,memEnded,over,pen,bonus,incPen,warn,wage,rent){
     $('#ch').querySelectorAll('button').forEach(b=>b.onclick=()=>{pick[b.dataset.k]=!pick[b.dataset.k];paint()});
   }
   paint();
+
   $('#sleep').onclick=()=>{
-    const spent=opts.reduce((a,o)=>a+(pick[o[0]]?o[2]:0),0);S.money=base-spent;
-    if(sh.day>=CONFIG.totalDays||S.trust<=0)return ending();
+    const spent=opts.reduce((a,o)=>a+(pick[o[0]]?o[2]:0),0);
+    S.money=base-spent;
+
+    if(S.rentDebt>=2)return ending('evicted');
+    if(S.trust<=0)return ending('fired');
+    if(sh.day>=CONFIG.totalDays){
+      if(S.momPaid===0)return ending('unanswered');
+      return ending();
+    }
+
     const lines=[];let img=IMG.ROOM;
-    if(pick.heat)lines.push(S.cold?"В комнате тепло, хотя вчера было иначе. Ты наконец отогрелся.":"В комнате тепло, телевизор тихо шумит.");
-    else{S.cold++;lines.push(S.cold===1?"Ночью комната остыла. Утром ломит виски.":S.cold===2?"Ты спал в куртке. Горло першит, пальцы плохо слушаются.":"Ты проснулся с температурой. Всё вокруг плывёт, как на ЭЛТ-мониторе.")}
-    if(pick.food){lines.push("Шаурма и чай со вчерашнего вечера ещё держат. Голова ясная.");img=IMG.FOOD}
-    else{S.hungry++;lines.push("Желудок сводит. Ты заедаешь день сухарями.")}
-    if(pick.mom){S.momPaid++;lines.push("Мама позвонила в семь: «Нашла лекарства. Не волнуйся».")}
-    else{S.momMissed++;lines.push(S.momMissed===1?"Телефон молчит. Мама не звонила.":S.momMissed===2?"Позвонила соседка: маме хуже, но скорую пока не вызывали.":"Соседка сообщает, что маму увезли в больницу. Ждёт тебя.")}
+    if(pick.pills){
+      S.cold=Math.max(0,S.cold-2);
+      lines.push("Таблетки сбили жар. Дышать стало ровнее, хотя в комнате всё равно зябко.");
+    }else if(pick.heat){
+      S.cold=Math.max(0,S.cold-1);
+      lines.push(S.cold?"В комнате тепло, но простуда ещё сидит в костях.":"В комнате тепло, телевизор тихо шумит.");
+    }else{
+      S.cold++;
+      lines.push(S.cold===1?"Ночью комната остыла. Утром ломит виски.":S.cold===2?"Ты спал в куртке. Горло першит, пальцы плохо слушаются.":"Ты проснулся с температурой. Всё вокруг плывёт, как на ЭЛТ-мониторе.");
+    }
+
+    if(pick.food){
+      S.hungry=0;
+      lines.push("Шаурма и чай со вчерашнего вечера ещё держат. Голова ясная.");
+      img=IMG.FOOD;
+    }else{
+      S.hungry++;
+      lines.push(S.hungry===1?"Желудок сводит. На голодный желудок сложнее удержать внимание.":S.hungry===2?"От голода плывёт перед глазами — руки заметно дрожат.":"В животе пусто уже несколько дней. Пальцы срываются даже на простых движениях.");
+    }
+
+    if(pick.mom){
+      S.momPaid++;
+      S.momMissed=0;
+      lines.push("Мама позвонила в семь: «Нашла лекарства. Не волнуйся».");
+    }else{
+      S.momMissed++;
+      lines.push(S.momMissed===1?"Телефон молчит. Мама не звонила.":S.momMissed===2?"Позвонила соседка: маме хуже, нужны лекарства подороже.":"Соседка сообщает, что маму увезли в больницу. Ждёт тебя.");
+    }
+
+    if(S.cold>=4)return ending('fever');
+    if(S.momMissed>=3&&S.momPaid>0)return ending('tver');
+
     const good=pick.heat&&pick.food&&pick.mom;
-    S.free=Math.max(0,CONFIG.freeErrors[sh.day]+(good?1:0)-(pick.heat?0:1)-(pick.food?0:1)-(S.cold>=3?1:0));
+    S.free=Math.max(0,CONFIG.freeErrors[sh.day]+(good?1:0)-(pick.heat?0:1)-(pick.food?0:1)-(S.cold>=2?1:0));
     S.morn={lines,img};
     brief(sh.day+1);
   };
@@ -1330,48 +1433,60 @@ function ledger(d,cut,memEnded,over,pen,bonus,incPen,warn,wage,rent){
 function ending(special){
   clearEvTimers();
   Snd.ambient('off');
-  const mom=S.momMissed>=4?"<p>Мама уже несколько дней не берёт трубку. Ты решаешь, что это просто линия.</p>":"";
   const antonLine=S.antonStopped>0&&S.antonPassed===0?"<p>Парень с шаурмой больше не приходил. Ты иногда ловишь себя на мысли, что хочешь знать, что с ним.</p>":(S.antonPassed>0?"<p>Пустая коробка из-под Half-Life 2 так и осталась на полке. Ты почему-то не стал её убирать.</p>":"");
   const memLine=S.memSurvived?"<p>Иногда в толпе тебе мерещится запах мокрой земли и красных гвоздик. Но ты знаешь: он тебя запомнил.</p>":"";
   const quote="«Мы привыкли считать Абсолютов воплощениями человеческих идей. Мы изучаем их, классифицируем, присваиваем номера и определяем уровень угрозы. Но что, если идеи не порождают Абсолютов?»";
-  let t,body,sub="Конец смены";
 
-  if(special==='fired_mem'){
-    sub="Концовка · Увольнение";
-    t="Профнепригодность";
+  let key='ordinary',t,body,sub="Конец смены";
+
+  if(special==='evicted'){
+    key='evicted';sub="Концовка · Долг";t="Выселение";
+    body=`<p>Второй вечер подряд ты не смог закрыть аренду. Хозяйка выставляет твои вещи в коридор ещё до того, как гаснет свет в подъезде.</p><p>В кармане звенят пара монет и мигает пейджер ВОЗР. В декабрьском Петербурге у тебя больше нет даже угла, где можно отогреться после смены.</p>`;
+  }else if(special==='unanswered'){
+    key='unanswered';sub="Концовка · Связь потеряна";t="Абонент недоступен";
+    body=`<p>Ты пережил все семь смен, не отправив маме ни рубля. Вечером на седьмой день ты всё-таки набираешь её номер из автомата.</p><p>Трубку берёт чужой голос: «Вы ошиблись квартирой, здесь недавно сменились жильцы». Ты долго держишь холодную трубку у уха, пока в ней не начинает звучать ровный гудок.</p>`;
+  }else if(special==='tver'){
+    key='tver';sub="Концовка · Дорога";t="Тверь";
+    body=`<p>Ты не дожидаешься конца недели. Берёшь билет на ночной поезд и уезжаешь к маме. Орлова присылает на пейджер одно слово: «Понимаю».</p><p>В вагоне ты впервые за долгие дни замечаешь, что тебе нечего считать — ни теней, ни времени на чеках, ни остатка до получки.</p>`;
+  }else if(special==='fired_mem'){
+    key='fired_mem';sub="Концовка · Увольнение";t="Профнепригодность";
     body=`<p>На следующее утро ты кладёшь на стол Орловой удостоверение, табельный пистолет и пейджер. Она даже не поднимает глаз от бумаг.</p><p>«Ты бросил объект, Никита. В ВОЗР выживают не те, кто быстро бегает, а те, кто умеет стоять, когда рядом замерзает воздух».</p><p>Из «Дисковода» тебя рассчитывают тем же днём. На улице идёт мокрый снег, и ты впервые за неделю не считаешь чужие тени.</p>`;
   }else if(special==='death_hospital'){
-    sub="Концовка · Смерть";
-    t="Смерть";
+    key='death_hospital';sub="Концовка · Смерть";t="Смерть";
     body=`<p>Утром санитарка находит палату пустой. Телевизор всё ещё шипит белым шумом, а на линолеуме у кровати рассыпан недоеденный попкорн.</p><p>На подоконнике, прямо на промёрзшем стекле, лежат две свежие красные гвоздики. Никто из дежурных не видел, чтобы в отделение кто-нибудь заходил.</p>`;
   }else if(special==='death_eaten'){
-    sub="Концовка · Смерть";
-    t="Поглощён";
+    key='death_eaten';sub="Концовка · Смерть";t="Поглощён";
     body=`<p>Камеры торгового центра зафиксировали только короткую помеху на двенадцать секунд. Когда изображение вернулось, стойка охраны «Дисковода» была пуста — на полу осталась лишь фуражка и пейджер с мигающим зелёным экраном.</p><p>В отчёте северо-западного подразделения ВОЗР напротив фамилии Корнеева поставили короткую пометку: «Пропал при контакте с объектом № 04-0612/С».</p>`;
-  }else if(S.trust<=0){
-    t="Расчёт";body=`<p>Администратор выдаёт тебе трудовую книжку. Орлова на другом конце пейджера молчит, а потом пишет: «Жаль. Ты не справился с маршрутом».</p><p>Ты выходишь на Невский. Фонари зажигаются по очереди, как включённые кем-то по плану.</p>`;
-  }else if(S.cold>=4){
-    t="Температура";body=`<p>К концу недели ты почти не стоишь на ногах. Администратор отправляет тебя домой, на твоё место ставят нового. Орлова пишет: «Выздоравливай. Список наблюдения не прерывается».</p><p>Ты лежишь в комнате с телевизором. Из экрана на тебя смотрит человек в тёмном пиджаке и поднимает ладонь. Ты поднимаешь свою в ответ и засыпаешь.</p>`;
-  }else if(S.momMissed>=4){
-    t="Тверь";body=`<p>Ты не дожидаешься конца недели. Берёшь билет на ночной поезд и едешь к маме. Орлова присылает на пейджер одно слово: «Понимаю».</p><p>В вагоне ты впервые за семь дней замечаешь, что тебе нечего считать — ни теней, ни времени на чеках.</p>`;
+  }else if(special==='fired'||S.trust<=0){
+    key='fired';t="Расчёт";
+    body=`<p>Администратор выдаёт тебе трудовую книжку. Орлова на другом конце пейджера молчит, а потом пишет: «Жаль. Ты не справился с маршрутом».</p><p>Ты выходишь на Невский. Фонари зажигаются по очереди, как включённые кем-то по плану.</p>`;
+  }else if(special==='fever'||S.cold>=4){
+    key='fever';t="Температура";
+    body=`<p>Жар валит тебя с ног. Администратор отправляет тебя домой, на твоё место ставят нового. Орлова пишет: «Выздоравливай. Список наблюдения не прерывается».</p><p>Ты лежишь в комнате с телевизором. Из экрана на тебя смотрит человек в тёмном пиджаке и поднимает ладонь. Ты поднимаешь свою в ответ и засыпаешь.</p>`;
   }else if(S.absCaught>=4&&S.innocents<=1){
-    t="Чистый маршрут";body=`<p>Орлова встречает тебя у служебного входа. «Ни разу не свернул. Образцово». Она улыбается и жмёт тебе руку.</p><p>По дороге к метро ты идёшь под фонарями и замечаешь, что тень под ногами одна. Одна. Может, лампы. Может, угол. Ты не оборачиваешься, чтобы проверить.</p><p>Ты идёшь ровно, по прямой, и тебе вдруг очень спокойно.</p>`;
+    key='clean_route';t="Чистый маршрут";
+    body=`<p>Орлова встречает тебя у служебного входа. «Ни разу не свернул. Образцово». Она улыбается и жмёт тебе руку.</p><p>По дороге к метро ты идёшь под фонарями и замечаешь, что тень под ногами одна. Одна. Может, лампы. Может, угол. Ты не оборачиваешься, чтобы проверить.</p><p>Ты идёшь ровно, по прямой, и тебе вдруг очень спокойно.</p>`;
   }else if(S.innocents>=3){
-    t="Лишние люди";body=`<p>Орлова довольна: «Протокол соблюдён». Но ты помнишь куртки на скамейках у фуд-корта: ${S.innocents} штуки.</p><p>Ты не знаешь, кто возложит цветы на тех, кого ты назвал.</p>`;
+    key='innocents';t="Лишние люди";
+    body=`<p>Орлова довольна: «Протокол соблюдён». Но ты помнишь куртки на скамейках у фуд-корта: ${S.innocents} штуки.</p><p>Ты не знаешь, кто возложит цветы на тех, кого ты назвал.</p>`;
   }else if(S.absCaught<=2){
-    t="Недосмотр";body=`<p>Абсолют не нашёл препятствий и ушёл по своему маршруту. В отчёте ВОЗР ты пока «слабое звено». Орлова не ругается: «Он просто был быстрее нас всех».</p><p>В атриуме по вечерам теперь странно тихо. Никто не помнит, когда это началось.</p>`;
+    key='oversight';t="Недосмотр";
+    body=`<p>Абсолют не нашёл препятствий и ушёл по своему маршруту. В отчёте ВОЗР ты пока «слабое звено». Орлова не ругается: «Он просто был быстрее нас всех».</p><p>В атриуме по вечерам теперь странно тихо. Никто не помнит, когда это началось.</p>`;
   }else if(S.momMissed===0&&S.cold===0&&S.hungry<=1){
-    t="Две тени";body=`<p>Ты отказываешься продлевать договор. Орлова не спорит: «Ты слишком живой для маршрута».</p><p>Вечером в тёплой комнате ты звонишь маме. На стене горит одна лампа, и у тебя на полу две тени. Ты долго на них смотришь, а потом смеёшься, сам не зная чему.</p>`;
+    key='two_shadows';t="Две тени";
+    body=`<p>Ты отказываешься продлевать договор. Орлова не спорит: «Ты слишком живой для маршрута».</p><p>Вечером в тёплой комнате ты звонишь маме. На стене горит одна лампа, и у тебя на полу две тени. Ты долго на них смотришь, а потом смеёшься, сам не зная чему.</p>`;
   }else{
-    t="Обычный охранник";body=`<p>Ты нашёл не всех, но и не перегнул. Орлова коротко кивает: «Подпишешь продление».</p><p>Идёшь домой по Невскому. Под каждым фонарём у тебя по две тени, и ты нарочно задерживаешься, чтобы посчитать.</p>`;
+    key='ordinary';t="Обычный охранник";
+    body=`<p>Ты нашёл не всех, но и не перегнул. Орлова коротко кивает: «Подпишешь продление».</p><p>Идёшь домой по Невскому. Под каждым фонарём у тебя по две тени, и ты нарочно задерживаешься, чтобы посчитать.</p>`;
   }
 
-  const extra=special?'':`${mom}${antonLine}${memLine}`;
+  const bg=endingImg(key);
+  const extra=special?'':`${antonLine}${memLine}`;
   app.innerHTML=`<div class="screen end">
-   <div class="hero" style="background-image:url(${IMG.MEMORIAL})"><div class="in" style="min-height:300px"><div class="sub">${sub}</div><h2>${t}</h2></div></div>
+   <div class="hero" style="background-image:url(${bg})"><div class="in" style="min-height:300px"><div class="sub">${sub}</div><h2>${t}</h2></div></div>
    <div style="max-width:640px">${body}${extra}</div>
    <div class="q">${quote}</div>
-   <p class="small">Дней пройдено: ${S.day} из ${CONFIG.totalDays}. Пойманных Абсолютов: ${S.absCaught}. Невиновных: ${S.innocents}. Пропущенных инцидентов: ${S.incidents}. Ночей без отопления: ${S.cold}.</p>
+   <p class="small">Дней пройдено: ${S.day} из ${CONFIG.totalDays}. Пойманных Абсолютов: ${S.absCaught}. Невиновных: ${S.innocents}. Пропущенных инцидентов: ${S.incidents}. Ночей без тепла: ${S.cold}.</p>
    <button class="btn" id="again">Сыграть заново</button>
   </div>`;
   $('#again').onclick=title;
@@ -1393,6 +1508,9 @@ function preload(path){return new Promise(res=>{const im=new Image();im.onload=(
     if(MEM[k])jobs.push(preload(MEM[k]).then(r=>{if(!r.ok){PROBLEMS.push('Не найдена картинка события memoryAbs.'+k+': '+MEM_RAW[k]);MEM[k]=null}}));
   });
   MEM.slides.slice().forEach(p=>jobs.push(preload(p).then(r=>{if(!r.ok){PROBLEMS.push('Не найден слайд memoryAbs.slides: '+p);const idx=MEM.slides.indexOf(p);if(idx>=0)MEM.slides.splice(idx,1)}})));
+  Object.entries(ENDINGS).forEach(([k,p])=>{
+    if(p)jobs.push(preload(p).then(r=>{if(!r.ok){PROBLEMS.push('Не найдена картинка концовки endings.'+k+': '+(A.endings||{})[k]);delete ENDINGS[k]}}));
+  });
   await Promise.all(jobs);
   title();
 })();
