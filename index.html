@@ -41,6 +41,8 @@ p{margin:0 0 .8em}
 .btn:hover{background:#f4b852}
 .btn.ghost{background:transparent;color:var(--cold);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--lamp);color:var(--lamp)}
+.btn.danger{background:var(--red);color:#fff}
+.btn.danger:hover{background:#cc3e37}
 .btn[disabled]{opacity:.35;cursor:not-allowed}
 .small{font-size:14px;color:var(--muted)}
 
@@ -64,7 +66,6 @@ p{margin:0 0 .8em}
 .hud .bad{color:#ff8a80}
 .hud button{background:none;border:1px solid var(--line);padding:3px 12px;font-family:var(--head);font-size:16px}
 .hud button:hover{border-color:var(--lamp)}
-.stage{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
 .desk{display:grid;grid-template-columns:1fr;gap:10px;align-content:start}
 @media(min-width:560px){.desk{grid-template-columns:1fr 1fr}.desk .wide{grid-column:1/-1}}
 .doc{background:var(--paper);color:var(--paper-ink);padding:10px 14px;font-size:15px;position:relative}
@@ -76,16 +77,20 @@ p{margin:0 0 .8em}
 .doc.cam h4{color:#3f8a56}
 .doc.note{background:#232c27;color:var(--cold);border-left:4px solid var(--lamp)}
 .doc.note h4{color:var(--lamp)}
+.doc.alert{background:#1d1212;color:#f3d2cf;border-left:4px solid var(--red)}
+.doc.alert h4{color:#ff7b72}
 .doc .insp{background:var(--blue);color:#fff;border:0;padding:6px 12px;font-family:var(--head);font-size:16px;margin-top:4px}
 .doc .insp:hover{background:#2a4f87}
 .doc ul{margin:0;padding-left:18px}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
 .acts button{padding:14px 8px;font-family:var(--head);font-size:20px;font-weight:700;border:0;border-radius:2px}
 .acts .pass{background:#2d6a43;color:#fff}.acts .stop{background:#8a5a1c;color:#fff}.acts .rep{background:var(--blue);color:#fff}
+.acts .gun{background:#8e231e;color:#fff}.acts .watch{background:#26363c;color:#e6f2f0;border:1px solid #49656f}
 .acts button:hover{filter:brightness(1.18)}
 .acts button[disabled]{opacity:.35;cursor:not-allowed;filter:none}
 .acts small{display:block;font-family:var(--body);font-weight:400;font-size:13px;opacity:.85}
-@media(max-width:560px){.acts{grid-template-columns:1fr}}
+@media(max-width:560px){.acts,.acts.two{grid-template-columns:1fr}}
 .verdict{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-left:6px solid var(--muted);padding:14px 18px;display:grid;gap:10px}
 .verdict.ok{border-left-color:var(--green)}.verdict.bad{border-left-color:#ff6b5e}
 .verdict b{font-family:var(--head);font-size:20px}
@@ -121,17 +126,12 @@ p{margin:0 0 .8em}
 .doc.empty h4{color:var(--muted)}
 .ask{background:transparent;color:var(--lamp);border:1px solid var(--lamp);padding:6px 12px;font-family:var(--head);font-size:16px;margin-top:2px}
 .ask:hover{background:var(--lamp);color:#1a1205}
-.art h4{margin:14px 0 4px}
-.art input[type=file]{font-size:14px;max-width:100%}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px;min-height:30px}
-.th{position:relative;width:64px;height:84px;background:#222;border:1px solid #888}
-.th img{width:100%;height:100%;object-fit:contain;display:block}
-.th button{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border:0;width:20px;height:20px;border-radius:10px;line-height:18px;padding:0;font-size:14px}
 .morn{display:grid;gap:8px;max-width:640px}
 .morn .strip{height:150px;background:center/cover;border:1px solid var(--line);filter:brightness(.8)}
 .morn p{margin:0}
 .free{font-family:var(--head);font-size:18px;color:var(--lamp)}
 
+/* широкий макет сцены (из index_2) */
 .stage{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
 @media(min-width:900px){.stage{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:start}}
 #app:has(.stage){max-width:min(1760px,100%)}
@@ -145,44 +145,67 @@ p{margin:0 0 .8em}
 .booth .fgdesk{position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(#5a4731 0 5px,#33281c 5px 100%);border-top:2px solid #8a7452;box-shadow:0 -12px 26px rgba(0,0,0,.55)}
 .booth .dshade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .booth .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);pointer-events:none}
-.plate{position:absolute;left:0;right:0;top:0;background:rgba(8,12,10,.82);padding:6px 14px;font-family:var(--head);font-size:19px;display:flex;justify-content:space-between;gap:10px}
+.booth.mem-cold .bgimg{filter:brightness(.32) saturate(.35) hue-rotate(175deg) contrast(1.15)}
+.booth.mem-cold::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 85px rgba(70,130,170,.42);animation:coldPulse 3.6s ease-in-out infinite}
+@keyframes coldPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.plate{position:absolute;left:0;right:0;top:0;background:rgba(8,12,10,.82);padding:6px 14px;font-family:var(--head);font-size:19px;display:flex;justify-content:space-between;gap:10px;z-index:3}
 .plate .q{color:var(--muted);font-size:15px;align-self:center;font-weight:500}
+.plate.danger{background:rgba(36,10,12,.9);color:#ffb3ad}
 .ov .box.wide{max-width:820px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{background:var(--panel2);border:1px solid var(--line);padding:6px 14px;font-family:var(--head);font-size:17px}
-.tabs button.on{background:var(--lamp);color:#1a1205;border-color:var(--lamp)}
-.ws{background:var(--paper);color:var(--paper-ink);padding:16px 20px}
-.ws h3{font-size:24px;margin-bottom:6px}.ws h4{margin:14px 0 4px;font-family:var(--head);font-size:17px}
-.ws input[type=file]{font-size:14px;max-width:100%}
-.ws textarea,.ws select{width:100%;font:inherit;font-size:15px;padding:6px 8px;background:#f1edde;color:#221e16;border:1px solid #8a7e5e}
-.ws textarea{min-height:90px;font-family:var(--mono);font-size:13px}
-.ws .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ws label{display:block;font-size:14px;margin-top:6px}
-.ws input[type=range]{width:100%}
-.ws .scn{border:1px solid #8a7e5e;padding:8px 10px;margin:8px 0;background:#e7e3d3}
-.ws .mini{background:var(--blue);color:#fff;border:0;padding:5px 12px;font-family:var(--head);font-size:15px;margin:4px 6px 0 0}
-.ws .mini.red{background:var(--red)}
-.ws .prev{max-width:300px;margin:8px 0}
 
 /* визуальная новелла: сцены в конце смены */
 .vn{position:relative;aspect-ratio:16/9;max-height:84vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#000 center/cover no-repeat;cursor:pointer;user-select:none;-webkit-user-select:none}
-.vn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 40%,rgba(0,0,0,.55));pointer-events:none}
-.vn .sl{position:absolute;bottom:0;height:90%;display:flex;align-items:flex-end;justify-content:center;transition:filter .25s,opacity .25s;pointer-events:none}
+.vn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 40%,rgba(0,0,0,.55));pointer-events:none;z-index:1}
+.vn .sl{position:absolute;bottom:0;height:90%;display:flex;align-items:flex-end;justify-content:center;transition:filter .25s,opacity .25s;pointer-events:none;z-index:2}
 .vn .sl.l{left:3%}.vn .sl.r{right:3%}
 .vn .sl img{height:100%;width:auto;max-width:46vw;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
 .vn .sl.dim{filter:brightness(.45) saturate(.65)}
 .vn .sl.off{opacity:0}
 .vn .ph{height:100%;aspect-ratio:3/5;display:flex;align-items:flex-start;justify-content:center;padding-top:22%;box-sizing:border-box;font-family:var(--head);font-size:clamp(40px,9vw,110px);font-weight:700;color:rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(40,52,46,.0),rgba(40,52,46,.85)),radial-gradient(ellipse 38% 22% at 50% 30%,#56655d 0 60%,transparent 62%),radial-gradient(ellipse 60% 55% at 50% 100%,#3d4a43 0 60%,transparent 62%)}
-.vn .box{position:absolute;left:3%;right:3%;bottom:4%;min-height:24%;background:rgba(10,14,12,.88);border:1px solid var(--line);border-left:6px solid var(--lamp);padding:28px 26px 22px;box-sizing:border-box}
+.vn .box{position:absolute;left:3%;right:3%;bottom:4%;min-height:24%;background:rgba(10,14,12,.88);border:1px solid var(--line);border-left:6px solid var(--lamp);padding:28px 26px 22px;box-sizing:border-box;z-index:5}
 .vn .nm{position:absolute;top:-17px;left:18px;background:var(--lamp);color:#1a1205;font-family:var(--head);font-weight:700;font-size:20px;padding:2px 16px;letter-spacing:.02em}
 .vn .vt{font-size:clamp(16px,2.3vw,23px);line-height:1.5}
 .vn .vt.narr{font-style:italic;color:var(--cold)}
 .vn .nx{position:absolute;right:16px;bottom:7px;color:var(--lamp);font-family:var(--head);font-size:15px;animation:vnb 1s steps(2) infinite}
 @keyframes vnb{50%{opacity:.2}}
 .vnhint{color:var(--muted);font-size:14px;text-align:center}
-.scene{background:var(--panel2);border-left:6px solid var(--lamp);padding:22px 26px;max-width:680px;display:grid;gap:10px}
-.scene .who{font-family:var(--head);font-size:24px;color:var(--lamp)}
-.scene .txt{font-size:20px;line-height:1.5}
+
+/* события Абсолюта Памяти: плавные слайды и сцена больницы */
+.evframe{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#050809}
+.evframe .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease-in-out;display:flex;align-items:center;justify-content:center;background:#050809}
+.evframe .slide.on{opacity:1}
+.evframe .slide img,.evframe .slide svg{width:100%;height:100%;object-fit:cover;display:block}
+.evframe .slide.on img,.evframe .slide.on svg{animation:vnDrift 4.4s ease-out forwards}
+@keyframes vnDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
+.evframe .vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 35%,rgba(0,0,0,.82) 100%);z-index:2}
+.evframe .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none;z-index:3}
+.evframe.shake{animation:shakeHit .42s linear}
+@keyframes shakeHit{0%,100%{transform:translate(0,0)}20%{transform:translate(-10px,6px)}40%{transform:translate(9px,-6px)}60%{transform:translate(-7px,-4px)}80%{transform:translate(6px,5px)}}
+.evcaption{background:rgba(10,14,12,.92);border:1px solid var(--line);border-left:6px solid var(--red);padding:16px 20px;font-size:19px;line-height:1.5}
+.evcaption.cold{border-left-color:#78a8b8}
+.evcaption .whisper{font-family:var(--head);font-size:28px;letter-spacing:.08em;color:#e7f2c8;margin:4px 0}
+
+/* Больничная палата + медленный выход Абсолюта слева */
+.hosp{position:relative;aspect-ratio:16/9;max-height:80vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#070d10 center/cover no-repeat}
+.hosp .tvglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 65% 55% at 72% 48%,rgba(130,190,255,.2),transparent 70%);animation:tvFlic 2.8s steps(3) infinite;z-index:1}
+@keyframes tvFlic{0%,100%{opacity:.7}35%{opacity:1}70%{opacity:.55}}
+.hosp .creep{position:absolute;left:-2%;bottom:0;height:96%;width:48%;pointer-events:none;z-index:3;transform:translateX(-115%);opacity:0;display:flex;align-items:flex-end}
+.hosp .creep img,.hosp .creep svg{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(12px 0 24px rgba(0,0,0,.95))}
+.hosp .creep.go{animation:ennardCreep 5.2s cubic-bezier(.18,.04,.35,1) forwards}
+@keyframes ennardCreep{
+  0%{transform:translateX(-115%);opacity:.15}
+  20%{transform:translateX(-82%) translateY(4px);opacity:.75}
+  38%{transform:translateX(-78%) translateY(0);opacity:.85}
+  58%{transform:translateX(-46%) translateY(5px);opacity:.95}
+  74%{transform:translateX(-42%) translateY(0);opacity:1}
+  100%{transform:translateX(-4%) scale(1.04);opacity:1}
+}
+.hosp .blackout{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity .35s ease}
+.hosp .blackout.on{opacity:1}
+.hosp .box{position:absolute;left:3%;right:3%;bottom:4%;background:rgba(8,12,14,.9);border:1px solid var(--line);border-left:6px solid var(--lamp);padding:18px 22px;z-index:5}
+.hosp .box.dread{border-left-color:var(--red)}
+.hosp .vt{font-size:clamp(16px,2.1vw,21px);line-height:1.5}
+
 .doc.bill{background:#cfd8c0;color:#1d2a18;border:2px solid #5d7050;font-size:14px}
 .doc.bill h4{color:#3d5230}
 .pd{font-size:14px;line-height:1.35}
@@ -207,19 +230,22 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* =====================================================
-   НАСТРОЙКИ ИГРЫ (дни считаются с 1; массивы идут по дням 1–5)
+   НАСТРОЙКИ ИГРЫ (7 дней: массивы идут по дням 1–7)
    ===================================================== */
 const CONFIG={
-  unlock:{cam:2,doc:3,money:4},      // с какого дня доступно
-  mandatory:{doc:3,money:4},         // с какого дня без этого нельзя решать
-  bigCheck:1000,                     // чек больше этой суммы: проверять деньги
-  freeErrors:[2,2,1,1,0],            // бесплатные нарушения по дням
-  penalty:[3,5,8,12,18],             // штраф за каждое лишнее нарушение, руб.
-  incident:[0,10,15,20,25],          // снятая премия, если пропущен Абсолют
-  wage:[50,50,55,55,60],
-  warnOver:[99,99,99,3,2],           // сколько лишних нарушений даёт выговор (−1 доверие)
+  totalDays:7,
+  unlock:{cam:2,doc:3,money:5},            // с какого дня доступно
+  mandatory:{doc:3,money:5},               // с какого дня без этого нельзя решать
+  bigCheck:1000,                           // чек больше этой суммы: проверять деньги
+  freeErrors:[2,2,2,1,1,1,0],              // бесплатные нарушения по дням
+  penalty:[3,4,6,8,12,15,20],              // штраф за каждое лишнее нарушение, руб.
+  incident:[0,10,12,15,18,22,28],          // снятая премия, если пропущен Абсолют
+  wage:[50,50,55,55,60,60,65],
+  warnOver:[99,99,99,3,3,2,2],             // сколько лишних нарушений даёт выговор (−1 доверие)
   rent:25,
-  clockStep:12                       // минут на каждого посетителя
+  clockStep:9,                             // минут на каждого посетителя
+  shiftEnd:1230,                           // конец смены (20:30)
+  memoryEvent:{minDay:2,maxDay:5,chance:0.45} // шанс появления Абсолюта Памяти со 2 по 5 день
 };
 
 /* ---------- настройки из assets.js ---------- */
@@ -229,6 +255,15 @@ const NPCS=(A.npcs||[]).filter(n=>n&&n.file&&(n.gender==='m'||n.gender==='f')&&t
 const SKIPPED=(A.npcs||[]).length-NPCS.length;
 let ANTON=A.anton&&A.anton.file?A.anton:null;
 let SOUNDS={};Object.entries(A.sounds||{}).forEach(([k,v])=>{if(v)SOUNDS[k]=enc(v)});
+const MEM_RAW=(A.events&&A.events.memoryAbs)||{};
+const MEM={
+  counter:enc(MEM_RAW.counter)||null,
+  choke:enc(MEM_RAW.choke)||null,
+  eaten:enc(MEM_RAW.eaten)||null,
+  hospitalBg:enc(MEM_RAW.hospitalBg)||null,
+  hospitalCreep:enc(MEM_RAW.hospitalCreep)||null,
+  slides:(MEM_RAW.slides||[]).filter(Boolean).map(enc)
+};
 let PROBLEMS=[];
 const DEFAULT_DIALOGS=[
  {day:1,cond:'always',text:"Администратор: Ну что, первый день. Без кражи, считай, повезло.\nНикита: Я даже не успел понять, где у вас что лежит.\nАдминистратор: Поймёшь. Тут все в конце концов понимают."},
@@ -239,8 +274,12 @@ const DEFAULT_DIALOGS=[
  {day:0,cond:'anton_pass',text:"Никита: Я его отпустил.\nНикита: Зачем я его отпустил?"}
 ];
 let DIALOGS=(window.DIALOGS_DATA||DEFAULT_DIALOGS).map(x=>({...x}));
-const CONDS=[['always','Всегда'],['caught','Поймал Абсолюта'],['missed','Пропустил Абсолюта'],['errors','Были штрафы'],['noerr','Ни одного нарушения'],['innocent','Сдал невиновного'],['anton_stop','Остановил Антона'],['anton_pass','Пропустил Антона']];
-const SND_SLOTS=[['click','Клик кнопки'],['paper','Документ, чек'],['zip','Сумка'],['stamp','Печать, «Остановить»'],['ding','Верно, касса'],['buzz','Ошибка'],['ok','Спор разрешён'],['pager','Пейджер'],['door','Новый посетитель'],['blip','Камера'],['ambient','Фон: торговый центр (зацикленный)']];
+
+/* ---------- очистка таймеров событий ---------- */
+let EV_TIMERS=[];
+function evLater(fn,ms){const id=setTimeout(fn,ms);EV_TIMERS.push({t:'to',id});return id}
+function evEvery(fn,ms){const id=setInterval(fn,ms);EV_TIMERS.push({t:'iv',id});return id}
+function clearEvTimers(){EV_TIMERS.forEach(x=>x.t==='to'?clearTimeout(x.id):clearInterval(x.id));EV_TIMERS=[]}
 
 /* ---------- звук ---------- */
 const Snd=(()=>{
@@ -258,7 +297,12 @@ const Snd=(()=>{
   ok:()=>{osc(660,.12,'triangle',.18);osc(990,.24,'triangle',.18,.1)},
   pager:()=>{[0,.18,.36].forEach(t=>osc(2400,.1,'square',.08,t))},
   door:()=>{osc(660,.35,'sine',.11);osc(880,.45,'sine',.09,.18)},
-  blip:()=>{osc(900,.05,'square',.04);osc(1200,.05,'square',.04,.06)}
+  blip:()=>{osc(900,.05,'square',.04);osc(1200,.05,'square',.04,.06)},
+  gun:()=>{noise(.04,.35,2400,8000);osc(520,.06,'square',.12,.05,210);noise(.05,.25,1800,6500,.09)},
+  crunch:()=>{osc(95,.32,'sawtooth',.45,0,34);noise(.26,.45,350,3200);noise(.14,.35,1200,5000,.06)},
+  phone:()=>{[0,.45].forEach(t=>{osc(1046,.16,'sine',.14,t);osc(1318,.16,'sine',.12,t+.18)})},
+  popcorn:()=>{noise(.05,.18,2200,7500);noise(.06,.14,1900,6800,.09);noise(.04,.16,2500,8000,.17)},
+  sting:()=>{osc(62,1.6,'sawtooth',.24,0,46);osc(65,1.6,'sawtooth',.22,0,49);noise(1.1,.28,120,1400,.05)}
  };
  function play(name){
   if(muted)return;
@@ -270,7 +314,20 @@ const Snd=(()=>{
  function ambient(kind){
   ambKind=kind;stopAmb();if(muted||kind==='off')return;
   if(custom.ambient&&kind==='mall'){try{const a=new Audio(custom.ambient);a.loop=true;a.volume=.45;a.play().catch(()=>{});amb={el:a}}catch(e){}return}
+  if(custom.memory&&kind==='memory'){try{const a=new Audio(custom.memory);a.loop=true;a.volume=.55;a.play().catch(()=>{});amb={el:a}}catch(e){}return}
   if(!init())return;if(ctx.state==='suspended')ctx.resume();
+  const stops=[];
+  if(kind==='memory'){
+    const o1=ctx.createOscillator(),o2=ctx.createOscillator(),o3=ctx.createOscillator(),g=ctx.createGain();
+    o1.type='sine';o2.type='triangle';o3.type='sine';
+    o1.frequency.value=44;o2.frequency.value=46.5;o3.frequency.value=131;
+    g.gain.value=.085;
+    o1.connect(g);o2.connect(g);o3.connect(g);g.connect(master);
+    o1.start();o2.start();o3.start();
+    stops.push(()=>o1.stop(),()=>o2.stop(),()=>o3.stop());
+    amb={stop(){stops.forEach(f=>{try{f()}catch(e){}})}};
+    return;
+  }
   const mall=kind==='mall';
   const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
   const s=ctx.createBufferSource();s.buffer=b;s.loop=true;
@@ -279,7 +336,7 @@ const Snd=(()=>{
   const o1=ctx.createOscillator(),o2=ctx.createOscillator(),og=ctx.createGain();
   o1.type=o2.type='sine';o1.frequency.value=mall?100:50;o2.frequency.value=mall?100.8:50.4;og.gain.value=.02;
   o1.connect(og);o2.connect(og);og.connect(master);o1.start();o2.start();
-  const stops=[()=>s.stop(),()=>o1.stop(),()=>o2.stop()];
+  stops.push(()=>s.stop(),()=>o1.stop(),()=>o2.stop());
   if(mall){const p1=ctx.createOscillator(),p2=ctx.createOscillator(),pg=ctx.createGain(),lf=ctx.createOscillator(),lg=ctx.createGain();
     p1.frequency.value=220;p2.frequency.value=277.2;p1.type=p2.type='sine';pg.gain.value=.012;lf.frequency.value=.12;lg.gain.value=.01;
     lf.connect(lg);lg.connect(pg.gain);p1.connect(pg);p2.connect(pg);pg.connect(master);p1.start();p2.start();lf.start();
@@ -310,13 +367,15 @@ const ITEMS=[
  {t:"Need for Speed Underground 2",r:12,p:490},{t:"The Sims 2",r:12,p:520},{t:"Pro Evolution Soccer 4",r:0,p:390},
  {t:"Warcraft III: The Frozen Throne",r:12,p:430},{t:"Counter-Strike: Condition Zero",r:16,p:350},{t:"FIFA 2005",r:0,p:450},
  {t:"CD: «Ленинград» — Дачники",r:0,p:190},{t:"CD: Земфира — Вендетта",r:0,p:210},{t:"CD: Aphex Twin — Drukqs",r:0,p:360},
- {t:"CD: Ария — Крещение огнём",r:0,p:200},{t:"CD: DJ Smash — Moscow Never Sleeps",r:0,p:180},{t:"CD: Squarepusher — Ultravisitor",r:0,p:340},
+ {t:"CD: Ария — Крещение огнём",r:0,p:200},{t:"CD: Global Goon — Vatican Nitez",r:0,p:240},{t:"CD: Squarepusher — Ultravisitor",r:0,p:340},
  {t:"Age of Mythology",r:12,p:300},{t:"Prince of Persia: Warrior Within",r:16,p:420},{t:"CD-R болванки, 10 шт.",r:0,p:120}
 ];
 const R18=[HL2,{t:"Doom 3",r:18,p:640},{t:"GTA: San Andreas",r:18,p:790},{t:"Hitman: Contracts",r:18,p:560}];
 const SERIES_ABS={
  4:[{t:"Resident Evil",r:18,p:350},{t:"Resident Evil 2",r:18,p:350},{t:"Resident Evil 3: Nemesis",r:18,p:350}],
- 5:[{t:"Silent Hill",r:18,p:350},{t:"Silent Hill 2",r:18,p:350},{t:"Silent Hill 3",r:18,p:350}]
+ 5:[{t:"Silent Hill",r:18,p:350},{t:"Silent Hill 2",r:18,p:350},{t:"Silent Hill 3",r:18,p:350}],
+ 6:[{t:"Fallout",r:16,p:360},{t:"Fallout 2",r:16,p:360},{t:"Fallout Tactics",r:16,p:360}],
+ 7:[{t:"Half-Life",r:18,p:380},{t:"Half-Life: Opposing Force",r:18,p:380},{t:"Half-Life: Blue Shift",r:18,p:380}]
 };
 const SERIES_FAN=[{t:"Max Payne",r:16,p:300},{t:"Max Payne 2",r:16,p:420}];
 const NOTES=["Торопится, смотрит на часы.","Листает рекламный буклет.","Спорит с продавцом о скидке.","Говорит по Nokia 6610.","Оставляет мокрые следы на кафеле.","Берёт подарок на Новый год.","Греет руки о стаканчик из фуд-корта.","Что-то напевает.","Уже второй раз возвращается за сдачей."];
@@ -343,36 +402,62 @@ const CALM_DOC=["Молча протягивает документ.","«Дер�
 
 const DAYS=[
 {n:1,date:"Понедельник, 13 декабря 2004",title:"Xtal · Хрусталь",
- pager:["Никита. Для остальных ты охранник в «Дисководе». Для меня — глаза на третьем этаже.","Сегодня Абсолюта не ищем. Научись стоять так, чтобы на тебя не смотрели. Пока тебе доступны только чек и сумка: допуск к остальному у тебя ещё не оформлен."],
- rules:["Чек и сумку сам не покажут: проси. Просьба стоит время.","Всё, что в сумке, должно быть в чеке. Лишнее — остановить.","Игры 18+ продаются с 18 лет. Документов пока нет, смотри на человека: «на вид».","Сумку просят вежливо, но не все любят вежливость. Гордых успокаивает вежливость, наглых — твёрдость, пугливых — мягкость.","Пейджер ВОЗР сегодня не трогай."],
+ pager:["Никита. Для остальных ты охранник в «Дисководе». Для меня — глаза на третьем этаже.","Сегодня Абсолюта не ищем. Научись стоять так, чтобы на тебя не смотрели. Пока тебе доступны только чек и сумка: допуск к остальному ещё не оформлен."],
+ rules:["Чек и сумку сам не покажут: проси. Просьба стоит время.","Всё, что в сумке, должно быть в чеке. Лишнее — остановить.","Игры 18+ продаются с 18 лет. Документов пока нет, смотри на человека: «на вид».","Гордых успокаивает вежливость, наглых — твёрдость, пугливых — мягкость.","Пейджер ВОЗР сегодня не трогай."],
  plan:["normal","normal","normal","normal","thief","thief","underage","underage"],
  tv:"По ТВ: предновогодняя распродажа. Горожане берут кредиты на подарки. Диктор улыбается слишком долго.",inc:""},
+
 {n:2,date:"Вторник, 14 декабря 2004",title:"Flim · Плёнка",
- pager:["Вчера вечером в атриуме человек четыре часа простоял у стенда с демо-версией. Не моргал. Камеры его не взяли.","Подозреваем Абсолюта Прохождения. Он убеждён, что у любой ситуации есть единственный правильный маршрут, а люди вокруг — фон. Живёт в чужом теле. Следи за тенями на полу. Тебе открыли доступ к записи камеры у входа."],
- rules:["Под лампами атриума у человека две тени. Одна тень — это уже не человек.","Теперь можно перемотать запись камеры у входа.","Вызов ВОЗР — два за смену. Ошибка — не оплошность, а чья-то жизнь."],
+ pager:["Вчера вечером в атриуме человек четыре часа простоял у стенда с демо-версией. Не моргал. Камеры его не взяли.","Подозреваем Абсолюта Прохождения. Он убеждён, что у любой ситуации есть единственный правильный маршрут, а люди вокруг — фон. Живёт в чужом теле. Следи за тенями. Тебе открыли камеру у входа."],
+ rules:["Под лампами атриума у человека две тени. Одна тень — это уже не человек.","Теперь можно перемотать запись камеры у входа.","Вызов ВОЗР — два за смену. Ошибка — не оплошность, а чья-то жизнь.","Памятка по мемориальным сущностям: при прямом контакте не провоцировать без угрозы."],
  plan:["normal","normal","normal","thief","thief","underage","abs","normal","normal"],
  tv:"На экране человек в тёмном пиджаке поднимает ладонь, будто просит тишины. Ты переключаешь канал. Он на каждом.",
  inc:"В 19:12 у стенда с демо-версиями неподвижно простоял человек. Двадцать посетителей не смогли потом вспомнить, как вышли из магазина."},
+
 {n:3,date:"Среда, 15 декабря 2004",title:"Nannou · Нанну",
- pager:["Он понял, что мы смотрим на тени. Наш человек на входе видел две. Значит, Абсолют стал аккуратнее. Но не умнее: он торопится. Чек у него готов раньше, чем он подошёл к кассе.","Начальство ввело правило: без проверки документа решение не принимается. Среди документов уже находили фальшивые. Памятка в твоём шкафчике."],
+ pager:["Он понял, что мы смотрим на тени. Наш человек на входе видел две. Значит, Абсолют стал аккуратнее. Но он торопится: чек у него готов раньше, чем он вошёл в магазин.","Начальство ввело правило: без проверки документа решение не принимается. Среди документов уже находили фальшивые. Памятка в твоём шкафчике."],
  rules:["Документ обязателен: без него «Пропустить», «Остановить» и пейджер не работают.","Читай документ по памятке: у подделок всегда есть дефект.","Чек не может быть пробит раньше, чем человек вошёл в магазин.","Один признак Абсолюта — не повод. Нужны два."],
  plan:["normal","normal","normal","thief","thief","underage","abs","decoyShadow","forger","normal"],
  tv:"Канал 5 показывает метель. Через час метель повторяется кадр в кадр.",
  inc:"В 18:40 на третьем этаже десять минут горели все мониторы разом. Они показывали одного и того же человека. Он стоял в очереди в кассу."},
+
 {n:4,date:"Четверг, 16 декабря 2004",title:"Ageispolis · Агеисполис",
- pager:["Время он больше не путает. Зато начал покупать так, как проходят игры: часть за частью, без выбора, глядя только вперёд. Но любителей серий в декабре — половина города.","Новое от начальства: кассир выкладывает крупные купюры в лоток охраны. Если чек больше 1000 р., сначала проверь деньги. Фальшивки пошли по центру."],
- rules:["Чек больше 1000 р.: проверь купюру в лотке, иначе решение не принять.","Все части одной серии подряд — признак Абсолюта.","Не читает ценники, не реагирует на происходящее — признак.","Два признака — звони. Один — просто человек."],
- plan:["normal","normal","normal","thief","underage","abs","decoySeries","decoyTime","forger","counterfeit","normal"],
+ pager:["Время он больше не путает. Зато начал покупать так, как проходят игры: часть за частью, без выбора, глядя только вперёд. Но любителей серий в декабре — половина города.","Зафиксирован также всплеск холода в центре. Если у прилавка потемнеет — не дёргайся сразу к кобуре."],
+ rules:["Все части одной серии подряд — признак Абсолюта.","Не читает ценники, не реагирует на происходящее — признак.","Документ обязателен для всех.","Два признака — звони. Один — просто человек."],
+ plan:["normal","normal","normal","thief","underage","abs","decoySeries","decoyTime","forger","normal"],
  tv:"Реклама телефонов. Реклама телефонов. Реклама телефонов. Ты не можешь вспомнить ни одного сегодняшнего сюжета.",
  inc:"В 19:05 на эскалаторе все двигались в одну сторону и в одном темпе. Посетитель, шедший против, был сбит с ног. Никто не обернулся."},
-{n:5,date:"Пятница, 17 декабря 2004",title:"Ventolin · Вентолин",
- pager:["Последний день акции. Центр забит. Если он ударит сегодня — получим Вашингтон в миниатюре. Ты знаешь, что такое ожидание, когда на него отвечают.","Мне нужен результат. Любой. Штрафы сегодня вдвое строже: сверху требуют. Решение принимаю не я, а протокол."],
- rules:["Тени. Время чека. Серия подряд. Походка по маршруту.","Документ и деньги — обязательно.","Два признака — звони. Один — просто человек.","Бесплатных нарушений почти нет. Каждое стоит дорого."],
+
+{n:5,date:"Пятница, 17 декабря 2004",title:"Rhubarb · Ревень",
+ pager:["Впереди выходные, народ хлынул за подарками. Новое от начальства: кассир выкладывает крупные купюры в лоток охраны. Если чек больше 1000 р., сначала проверь деньги — по центру пошли фальшивки.","Абсолют всё ещё кружит по третьему этажу. Он перебирает серии, словно ищет ту, в которой нет тупиков."],
+ rules:["Чек больше 1000 р.: проверь купюру в лотке, иначе решение не принять.","Сверяй номера сверху и снизу, водяной знак, нить и краску.","Тени. Время чека. Серия подряд. Походка по маршруту.","Два признака — звони. Один — просто человек."],
+ plan:["normal","normal","thief","underage","abs","decoySeries","decoyNoscan","forger","counterfeit","normal"],
+ tv:"Ведущий новостей зачитывает сводку погоды. За окном замерзает стекло, хотя диктор обещает оттепель.",
+ inc:"В 19:18 в отделе музыки разом выключились все прослушки. Покупатели ещё пять минут стояли в наушниках и кивали в такт тишине."},
+
+{n:6,date:"Суббота, 18 декабря 2004",title:"Stone in Focus · Камень в фокусе",
+ pager:["Суббота. В атриуме не протолкнуться. Прохождение ускоряется: он снова путает время чеков и скупает серии целиком, но вокруг полно обычных нервных покупателей, похожих на него как две капли воды.","Не перепутай усталого человека с пустой оболочкой."],
+ rules:["Документ и крупные купюры — обязательно.","Ложных совпадений сегодня больше: проверяй каждый признак дважды.","Лишние нарушения сегодня бьют по карману и по доверию ВОЗР."],
  plan:["normal","thief","underage","abs","decoyShadow","decoySeries","decoyTime","decoyNoscan","forger","counterfeit"],
+ tv:"Старый советский фильм оборвался на середине фразы. До конца вечера на экране висит настроечная таблица.",
+ inc:"В 18:55 на фуд-корте сорок человек одновременно отложили вилки и повернули головы к выходу из «Дисковода»."},
+
+{n:7,date:"Воскресенье, 19 декабря 2004",title:"Ventolin · Вентолин",
+ pager:["Последний день акции. Центр забит. Если он ударит сегодня — получим Вашингтон в миниатюре. Ты знаешь, что такое ожидание, когда на него отвечают.","Мне нужен результат. Любой. Бесплатных нарушений больше нет: решение принимаю не я, а протокол."],
+ rules:["Тени. Время чека. Серия подряд. Походка по маршруту.","Документ и деньги — обязательно.","Два признака — звони. Один — просто человек.","Бесплатных нарушений нет. Каждая ошибка стоит дорого."],
+ plan:["normal","thief","underage","abs","decoyShadow","decoySeries","decoyTime","decoyNoscan","forger","counterfeit","thief"],
  tv:"Телевизор молчит. В тёмном экране отражается комната с одной лампой.",
  inc:"В 19:30 в атриуме все остановились. Не было ни тревоги, ни объявления. Они ждали. Двенадцать минут."}
 ];
-const ABS_CFG={2:{shadows:1,noscan:true,age:63,range:[55,95]},3:{time:true,noscan:true,age:22,range:[18,28]},4:{series:true,noscan:true,age:35,range:[28,45]},5:{time:true,series:true,age:41,range:[35,55]}};
+
+const ABS_CFG={
+  2:{shadows:1,noscan:true,age:63,range:[55,95]},
+  3:{shadows:2,time:true,noscan:true,age:22,range:[18,28]},
+  4:{shadows:2,series:true,noscan:true,age:35,range:[28,45]},
+  5:{shadows:2,series:true,noscan:true,age:41,range:[35,55]},
+  6:{shadows:2,time:true,series:true,age:29,range:[24,40]},
+  7:{shadows:2,time:true,series:true,noscan:true,age:47,range:[38,60]}
+};
 
 /* ---------- документы ---------- */
 function mkDoc(r,c,fake,age){
@@ -468,8 +553,10 @@ function mk(r,day,role,used){
      if(age>=14&&r()<.45){fakeDoc=true;shownAge=18+Math.floor(r()*9)}break;
    case'forger':c.items=base();c.violation='forged';fakeDoc=true;c.note="Нервно поправляет воротник. "+c.note;break;
    case'counterfeit':c.items=bigBasket(r,18);c.violation='counterfeit';fakeBill=true;break;
-   case'abs':{const a=ABS_CFG[day];c.items=a.series?SERIES_ABS[day].slice():base();
-     c.shadows=0;if(a.time)c.timeBad=true;if(a.noscan)c.note=NOSCAN;
+   case'abs':{const a=ABS_CFG[day];c.items=(a.series&&SERIES_ABS[day])?SERIES_ABS[day].slice():base();
+     if(a.shadows!=null)c.shadows=a.shadows;
+     if(a.time)c.timeBad=true;
+     if(a.noscan)c.note=NOSCAN;
      c.calmBag="Молча кладёт сумку на стойку и открывает. Не задаёт вопросов, не смотрит на тебя.";
      c.calmDoc="Молча протягивает документ. Рука двигается ровно, как по рельсам.";break}
    case'decoyShadow':c.items=base();c.shadows=1;c.note="Стоит у колонны, вторая лампа перекрыта. Долго выбирает диски, сравнивает цены.";break;
@@ -493,19 +580,69 @@ function mk(r,day,role,used){
 function buildQueue(day){
   const d=DAYS[day-1],r=rng(S.seed+day*7919);
   const plan=d.plan.slice();
-  if(day>=2&&r()<.7)plan.push('anton');
+  if(day>=2&&r()<.55)plan.push('anton');
   let q=shuffle(r,plan);
   if(day>1){const i=q.indexOf('abs');if(i<2){const j=2+Math.floor(r()*(q.length-2));[q[i],q[j]]=[q[j],q[i]]}}
   const used=new Set();
   return q.map(role=>mk(r,day,role,used));
 }
 
-/* ---------- портрет и кабинка (слои) ---------- */
+/* ---------- встроенные SVG-заглушки для Абсолюта Памяти и больницы ---------- */
+function memoryCreatureSVG(mode){
+  const tilt=mode===1?-5:mode===2?6:mode===3?-2:0;
+  const sc=mode===0?1:mode===1?1.08:mode===2?1.2:mode===3?1.35:mode===4?1.65:1;
+  const maw=mode===4?'<ellipse cx="100" cy="78" rx="22" ry="18" fill="#180506"/><path d="M80 74 L86 84 L92 72 L98 85 L104 72 L110 84 L118 74" stroke="#d8cdb4" stroke-width="2.2" fill="none"/>'
+    :'<ellipse cx="100" cy="78" rx="15" ry="9" fill="#1a0909"/><path d="M87 78 Q100 72 113 78" stroke="#c8b994" stroke-width="1.6" fill="none"/>';
+  return `<svg viewBox="0 0 200 270" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Абсолют Памяти">
+<defs>
+ <radialGradient id="mpetal" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#f2e4b0"/><stop offset="70%" stop-color="#c9b46e"/><stop offset="100%" stop-color="#5d5131"/></radialGradient>
+ <linearGradient id="mroot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#19211b"/><stop offset="100%" stop-color="#070908"/></linearGradient>
+</defs>
+<g transform="translate(100 135) scale(${sc}) rotate(${tilt}) translate(-100 -135)">
+ <path d="M78 265 C74 210 76 160 88 112 L112 112 C124 160 126 210 122 265 Z" fill="url(#mroot)"/>
+ <path d="M88 115 C64 132 52 162 46 210 M112 115 C136 132 148 162 154 210 M92 125 C84 175 88 220 72 260 M108 125 C116 175 112 220 128 260 M100 112 L100 265" stroke="#0d120f" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <path d="M84 128 C70 156 58 175 56 205 M116 128 C130 156 142 175 144 205" stroke="#2a352c" stroke-width="2" fill="none"/>
+ <g>
+  <ellipse cx="100" cy="48" rx="18" ry="30" fill="url(#mpetal)"/>
+  <ellipse cx="68" cy="64" rx="28" ry="15" transform="rotate(-24 68 64)" fill="url(#mpetal)"/>
+  <ellipse cx="132" cy="64" rx="28" ry="15" transform="rotate(24 132 64)" fill="url(#mpetal)"/>
+  <ellipse cx="74" cy="96" rx="26" ry="14" transform="rotate(28 74 96)" fill="url(#mpetal)"/>
+  <ellipse cx="126" cy="96" rx="26" ry="14" transform="rotate(-28 126 96)" fill="url(#mpetal)"/>
+  <circle cx="100" cy="78" r="22" fill="#3a231b"/>
+  ${maw}
+ </g>
+</g></svg>`;
+}
+function memSlideSVG(idx){
+  const bg=['#070c0e','#060a0d','#05080b','#070506'][idx]||'#050809';
+  return `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="${bg}"/>
+  <rect x="0" y="340" width="800" height="110" fill="#131918"/>
+  <rect x="0" y="338" width="800" height="4" fill="#2e3b38"/>
+  <g transform="translate(260 -15) scale(1.4)">${memoryCreatureSVG(idx)}</g>
+  </svg>`;
+}
+function hospitalBgSVG(){
+  return `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#172427"/><stop offset="100%" stop-color="#0d1517"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#hw)"/>
+  <rect x="0" y="310" width="800" height="140" fill="#0b1113"/>
+  <rect x="60" y="65" width="160" height="190" fill="#070c10" stroke="#2c3d42" stroke-width="6"/>
+  <line x1="140" y1="65" x2="140" y2="255" stroke="#2c3d42" stroke-width="5"/>
+  <line x1="60" y1="150" x2="220" y2="150" stroke="#2c3d42" stroke-width="5"/>
+  <rect x="490" y="130" width="185" height="135" rx="6" fill="#1a1e20" stroke="#364144" stroke-width="4"/>
+  <rect x="504" y="144" width="157" height="104" fill="#3a6b8c"/>
+  <rect x="465" y="265" width="235" height="90" fill="#182122" stroke="#2d3c3e" stroke-width="3"/>
+  <ellipse cx="385" cy="360" rx="140" ry="65" fill="#d3d8d5" opacity=".18"/>
+  <path d="M350 325 L362 390 L422 390 L434 325 Z" fill="#b7352c"/>
+  <path d="M366 325 L374 390 M392 325 L392 390 M418 325 L410 390" stroke="#ece6d4" stroke-width="8"/>
+  <circle cx="372" cy="322" r="10" fill="#f1df9f"/><circle cx="392" cy="316" r="12" fill="#f6e7b2"/><circle cx="412" cy="321" r="10" fill="#ebd68d"/><circle cx="382" cy="325" r="9" fill="#f7ebbf"/><circle cx="402" cy="325" r="9" fill="#edd893"/>
+  </svg>`;
+}
+
+/* ---------- портрет и кабинка (слои из index_2 + поддержка событий) ---------- */
 function portrait(c,customBg){
   const k=c.age<16?.82:1;
-  let sh='';
-  if(c.shadows>=1)sh+='<path d="M96 203 L108 203 L198 220 L190 231 Z" fill="#040605" opacity=".9"/>';
-  if(c.shadows>=2)sh+='<path d="M92 203 L104 203 L2 220 L10 231 Z" fill="#040605" opacity=".9"/>';
   const f=c.female;
   const hair=f?`<path d="M74 80 Q72 46 100 46 Q128 46 126 80 L130 118 L116 112 L116 82 Q100 60 84 82 L84 112 L70 118 Z" fill="${c.hair}"/>`
             :`<path d="M76 74 Q78 48 100 48 Q122 48 124 74 Q112 60 100 60 Q88 60 76 74Z" fill="${c.hair}"/>`;
@@ -524,9 +661,6 @@ ${hair}${hat}${scarf}
   return `<svg viewBox="0 0 200 270" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Посетитель. Теней на полу: ${c.shadows}">
 <defs>
 <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a7a72"/><stop offset="1" stop-color="#2c3732"/></linearGradient>
-<radialGradient id="pool"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
-<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></linearGradient>
-<radialGradient id="glow"><stop offset="0" stop-color="#fff6d8" stop-opacity="1"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
 </defs>
 ${customBg?'':'<rect width="200" height="270" fill="#0f1513"/>'}
 ${customBg?'':'<rect y="193" width="200" height="77" fill="url(#fl)"/><rect y="193" width="200" height="1.5" fill="#8fa198"/>'}
@@ -541,33 +675,37 @@ function deskShade(c){
   const l=`<polygon points="44,${T} 54,${T} 34,100 3,100" fill="url(#dsg)"/>`;
   return `<svg class="dshade" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><filter id="dsb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter></defs><g filter="url(#dsb)" opacity="${op}">${r}${n>=2?l:''}</g></svg>`;
 }
-function boothHTML(c,plate){
+function boothHTML(c,plate,extraClass,customInner){
   const custom=!!ART.bg,ar=ART.view&&ART.viewRatio?ART.viewRatio:.8;
-  return `<section class="booth" style="--ar:${ar};--cs:${(ART.charScale||100)/100};--cy:${ART.charY||0}">
+  const deskImg=(c&&c.shadows>=2&&ART.viewShadow)?ART.viewShadow:ART.view;
+  return `<section class="booth ${extraClass||''}" style="--ar:${ar};--cs:${(ART.charScale||100)/100};--cy:${ART.charY||0}">
   <div class="bgimg ${custom?'custom':''}" style="background-image:url(${ART.bg||IMG.STREET})"></div>
-  <div class="chars">${portrait(c,custom)}</div>
-  ${(()=>{const img=(c.shadows>=1&&ART.viewShadow)?ART.viewShadow:ART.view;return img?`<img class="fg" src="${img}" alt="">`:'<div class="fgdesk"></div>'})()}
-  ${ART.viewShadow?'':deskShade(c)}
+  <div class="chars">${customInner||portrait(c,custom)}</div>
+  ${deskImg?`<img class="fg" src="${deskImg}" alt="">`:'<div class="fgdesk"></div>'}
+  ${ART.viewShadow?'':(c?deskShade(c):'')}
   <div class="scan"></div>${plate||''}</section>`;
 }
 
 /* ---------- состояние ---------- */
 let S,sh;
-function newGame(){S={seed:Math.floor(Math.random()*1e6),day:0,money:40,trust:3,innocents:0,absCaught:0,incidents:0,
-  cold:0,hungry:0,momPaid:0,momMissed:0,free:CONFIG.freeErrors[0],morn:null,antonStopped:0,antonPassed:0}}
+function newGame(){
+  clearEvTimers();
+  S={seed:Math.floor(Math.random()*1e6),day:0,money:40,trust:4,innocents:0,absCaught:0,incidents:0,
+  cold:0,hungry:0,momPaid:0,momMissed:0,free:CONFIG.freeErrors[0],morn:null,antonStopped:0,antonPassed:0,
+  memEventDone:false,memSurvived:false};
+}
 newGame();
-function saveArt(){return DB.set('art',ART)}
 
-/* ---------- заставка и мастерская ---------- */
+/* ---------- заставка ---------- */
 function title(){
   newGame();Snd.ambient('off');
-    app.innerHTML=`<div class="screen">
+  app.innerHTML=`<div class="screen">
   <div class="hero" style="background-image:url(${ART.bg||IMG.STREET})"><div class="in">
    <div class="sub">Декабрь 2004. Санкт-Петербург</div>
    <h1>Смена<br>в «Дисководе»</h1>
    <p style="max-width:560px">Ты Никита Корнеев. Днём охраняешь магазин дисков и игр в торговом центре. Вечером докладываешь Всемирной организации по защите разума. В толпе у выхода ходит Абсолют, который не знает, что вокруг него живые люди.</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="go">Начать</button><button class="btn ghost" id="mu">Звук: ${Snd.muted?'выкл':'вкл'}</button></div>
-   <div class="small">Прототип. Звук включится после нажатия «Начать».</div>${PROBLEMS.length?`<div class="inc"><b>Проверьте assets.js:</b><br>${PROBLEMS.map(esc).join("<br>")}</div>`:""}
+   <div class="small">7 смен. Звук включится после нажатия «Начать».</div>${PROBLEMS.length?`<div class="inc"><b>Проверьте assets.js:</b><br>${PROBLEMS.map(esc).join("<br>")}</div>`:""}
   </div></div></div>`;
   $('#go').onclick=()=>{Snd.play('door');brief(1)};
   $('#mu').onclick=()=>{Snd.toggle();DB.set('mute',Snd.muted);title()};
@@ -577,10 +715,14 @@ function overlay(html,wide){
   o.onclick=e=>{if(e.target===o||e.target.classList.contains('x')){o.remove();if(o._onclose)o._onclose()}};
   document.body.appendChild(o);o.querySelector('.x').focus();return o;
 }
+
 /* ---------- памятка ---------- */
 function memoHTML(day){
   let h='<div class="rules memo"><h3>Памятка охранника «Дисковода»</h3>';
   h+='<h4>Люди</h4><ul><li>Гордый обижается на недоверие: говори вежливо и объясняй правила.</li><li>Наглый уважает только твёрдость: требуй без извинений.</li><li>Пугливый боится самого факта проверки: успокой и пошути.</li><li>Две неудачные попытки подряд, и человек откажется. Это жалоба и нарушение.</li></ul>';
+  if(day>=2){
+    h+='<h4>Абсолюты (инструкция ВОЗР)</h4><ul><li>Маскирующийся Абсолют выявляется по двум признакам (тени, время чека, серия подряд, походка).</li><li>При прямом появлении нескрытого Абсолюта (дело № 04-0612/С) запрещено первыми открывать огонь или резко доставать оружие — выдержка важнее реакции.</li></ul>';
+  }
   if(day>=CONFIG.unlock.doc){
     const r=rng(5),c={name:'Сергей Орлов',role:'x'};
     h+='<h4>Как понять фальшивый документ</h4><ul><li>Паспорт выдают с 14 лет. Если дата выдачи раньше 14-летия, это подделка.</li><li>Печать должна быть чёткой. Смазанная или отсутствующая означает подделку.</li><li>Опечатка в названии («ПАСПОРГ», «СТУДЕНЧЕКИЙ») означает подделку.</li><li>Студенческий действителен до 06.2005. Просроченный не годится.</li><li>Возраст по документу должен сходиться с «на вид». Подросток не бывает 25-летним.</li></ul>';
@@ -594,12 +736,13 @@ function memoHTML(day){
 
 /* ---------- утро и смена ---------- */
 function brief(n){
+  clearEvTimers();
   S.day=n;const d=DAYS[n-1];
   Snd.ambient('off');Snd.play('pager');
   let morn='';
   if(S.morn)morn=`<div class="morn">${S.morn.img?`<div class="strip" style="background-image:url(${S.morn.img})"></div>`:''}${S.morn.lines.map(l=>`<p>${l}</p>`).join('')}<div class="free">Бесплатных нарушений сегодня: ${S.free}</div></div>`;
   app.innerHTML=`<div class="screen">
-   <div class="dayhead"><div class="date">${d.date}</div><h2>${d.title}</h2></div>
+   <div class="dayhead"><div class="date">${d.date} · День ${n} из ${CONFIG.totalDays}</div><h2>${d.title}</h2></div>
    ${morn}
    <div class="brief">
     <div class="pager"><div class="hd"><span>ПЕЙДЖЕР ВОЗР</span><span>05:52</span></div>${d.pager.map(p=>`<p>${p}</p>`).join('')}<p>— О.</p></div>
@@ -612,25 +755,308 @@ function brief(n){
   $('#poster').onclick=()=>overlay(`<img src="${IMG.POSTER}" alt="Плакат ВОЗР: как правильно обращаться с абсолютами">`);
 }
 function startShift(n){
-  sh={day:n,q:buildQueue(n),i:0,clock:900,charges:n>=2?2:0,errors:0,free:S.free,absMissed:false,absCaught:false,decided:false,innocentToday:false,antonStop:false,antonPass:false};
+  const r=rng(S.seed+n*3571);
+  const me=CONFIG.memoryEvent;
+  let memSlot=-1;
+  if(!S.memEventDone && n>=me.minDay && n<=me.maxDay && r()<me.chance){
+    memSlot=3+Math.floor(r()*2);
+  }
+  sh={day:n,q:buildQueue(n),i:0,clock:900,charges:n>=2?2:0,errors:0,free:S.free,
+    absMissed:false,absCaught:false,decided:false,innocentToday:false,antonStop:false,antonPass:false,
+    memSlot,memTriggered:false,memSurvivedToday:false};
   Snd.ambient('mall');
   nextCustomer();
 }
 function hud(){
   const over=sh.errors>sh.free;
-  return `<div class="hud"><span>${DAYS[sh.day-1].title.split(' · ')[0]}</span><span class="clock">${fmt(sh.clock)}</span>
+  return `<div class="hud"><span>День ${sh.day}/${CONFIG.totalDays} · ${DAYS[sh.day-1].title.split(' · ')[0]}</span><span class="clock">${fmt(sh.clock)}</span>
   <span>Пейджер: ${sh.day>=2?sh.charges:'—'}</span><span class="${over?'bad':''}">Нарушения: ${sh.errors} (бесплатно ${sh.free}, потом ${CONFIG.penalty[sh.day-1]} р.)</span><span>${S.money} р.</span><span class="sp"></span>
   <button id="memo">Правила</button><button id="memo2">Памятка</button><button id="mu">Звук: ${Snd.muted?'выкл':'вкл'}</button></div>`;
 }
 function nextCustomer(){
-  if(sh.i>=sh.q.length||sh.clock>=1200){
+  if(!sh.memTriggered && sh.memSlot>=0 && sh.i===sh.memSlot){
+    sh.memTriggered=true;
+    S.memEventDone=true;
+    return startMemoryEvent();
+  }
+  if(sh.i>=sh.q.length||sh.clock>=CONFIG.shiftEnd){
     for(let j=sh.i;j<sh.q.length;j++)if(sh.q[j].role==='abs')sh.absMissed=true;
-    return endShift(sh.i<sh.q.length);
+    return endShift(sh.i<sh.q.length,false);
   }
   sh.cur=sh.q[sh.i];sh.decided=false;sh.clock+=CONFIG.clockStep;
   const c=sh.cur;c.entry=sh.clock-c.eo;c.rt=c.timeBad?c.entry-(2+c.ro%4):c.entry+c.ro;
   Snd.play('door');draw();
 }
+
+/* =====================================================
+   СОБЫТИЕ: ПОЯВЛЕНИЕ АБСОЛЮТА ПАМЯТИ У ПРИЛАВКА
+   ===================================================== */
+function startMemoryEvent(){
+  clearEvTimers();
+  Snd.ambient('memory');
+  Snd.play('sting');
+  const visual=MEM.counter
+    ? `<img src="${MEM.counter}" alt="Абсолют Памяти" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block">`
+    : memoryCreatureSVG(0);
+  app.innerHTML=`${hud()}
+  <div class="stage">
+    ${boothHTML(null,`<div class="plate danger"><span>ОБЪЕКТ № 04-0612/С</span><span class="q">БЕЗ МАСКИРОВКИ</span></div>`,'mem-cold',visual)}
+    <section class="desk">
+      <div class="doc alert wide">
+        <h4>Внештатный контакт</h4>
+        <p>Музыка в торговом центре обрывается. Воздух у стойки мгновенно леденеет, а лампы под потолком тускнеют до синюшного света.</p>
+        <p>Прямо к прилавку — без маскировки, без человеческого лица — подходит трёхметровая фигура из переплетённых чёрных корней. Вместо головы у неё крупный бледный цветок.</p>
+        <p>Покупатели позади будто не замечают её. Существо останавливается прямо перед тобой. Под форменной курткой тяжёлым грузом лежит табельный пистолет ВОЗР.</p>
+      </div>
+      <div class="doc cam wide">
+        <h4>ДАТЧИКИ ЗАЛА</h4>
+        <div>ТЕМПЕРАТУРА: −4.2 °C (РЕЗКОЕ ПАДЕНИЕ)</div>
+        <div>КАМЕРА У ВХОДА: [НЕТ СИГНАЛА]</div>
+      </div>
+    </section>
+  </div>
+  <div class="acts two">
+    <button class="gun" id="ev-gun">Достать пистолет<small>вытащить оружие немедленно</small></button>
+    <button class="watch" id="ev-watch">Стоять и смотреть<small>не делать резких движений</small></button>
+  </div>`;
+  $('#memo').onclick=()=>{const d=DAYS[sh.day-1];overlay(`<div class="rules"><h3>Правила</h3><ul>${d.rules.map(x=>`<li>${x}</li>`).join('')}</ul></div>`)};
+  $('#memo2').onclick=()=>overlay(memoHTML(sh.day));
+  $('#mu').onclick=()=>{Snd.toggle();DB.set('mute',Snd.muted);startMemoryEvent()};
+  $('#ev-gun').onclick=memPullFirst;
+  $('#ev-watch').onclick=memWatch;
+}
+
+/* Ветка 1: сразу достал пистолет -> удушение -> Сбежать / Драться */
+function memPullFirst(){
+  clearEvTimers();
+  Snd.play('gun');
+  evLater(()=>Snd.play('crunch'),180);
+  const bg=MEM.choke
+    ? `<img src="${MEM.choke}" alt="Абсолют душит Никиту">`
+    : `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#120506"/><g transform="translate(230 -35) scale(1.75)">${memoryCreatureSVG(4)}</g><path d="M0 450 C140 310 260 230 370 210 M800 450 C660 310 540 230 430 210" stroke="#080c09" stroke-width="46" stroke-linecap="round"/></svg>`;
+  app.innerHTML=`<div class="screen">
+    <div class="evframe shake">
+      <div class="slide on">${bg}</div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption">
+      <p>Пальцы едва касаются рукояти — и чёрные отростки выстреливают через прилавок быстрее, чем ты успеваешь выдохнуть.</p>
+      <p>Ледяная хватка смыкается на горле. Существо поднимает тебя над полом, душит до чёрных кругов перед глазами, а затем с силой отшвыривает в стеллаж с дисками. Коробки с грохотом сыплются на кафель. Пистолет отлетает к стойке.</p>
+    </div>
+    <div class="acts two">
+      <button class="stop" id="ev-flee">Сбежать<small>бросить пост и вырваться из зала</small></button>
+      <button class="gun" id="ev-fight">Драться<small>подняться и дать отпор</small></button>
+    </div>
+  </div>`;
+  $('#ev-flee').onclick=memFlee;
+  $('#ev-fight').onclick=memFight;
+}
+
+/* Ветка 1А: Сбежать -> звонок Орловой -> увольнение за непрофессионализм */
+function memFlee(){
+  clearEvTimers();
+  Snd.ambient('off');
+  Snd.play('door');
+  evLater(()=>Snd.play('phone'),220);
+  playScenes([{
+    bg:'fff',
+    text:`Ты вскакиваешь на четвереньки и, давясь кашлем, вылетаешь через служебный выход на морозный Невский.
+Мобильный разрывается в кармане через три минуты.
+Орлова: Никита? Где ты?
+Никита: Он... там был Абсолют Памяти. Без маскировки. Он чуть не задушил меня.
+Орлова: Я вижу пустой пост на резервных камерах. Ты достал оружие вопреки протоколу, а потом просто сбежал и оставил гражданских в зале.
+Никита: Мне надо было сдохнуть там?!
+Орлова: Тебе надо было выполнять инструкции. Это непрофессионализм, Корнеев. Завтра утром сдашь удостоверение, пистолет и пейджер. Ты уволен.`
+  }],()=>ending('fired_mem'));
+}
+
+/* Ветка 1Б: Драться -> ломает руки -> больница с попкорном -> появление слева -> Смерть */
+function memFight(){
+  clearEvTimers();
+  Snd.play('crunch');
+  evLater(()=>Snd.play('crunch'),260);
+  app.innerHTML=`<div class="screen">
+    <div class="evframe shake">
+      <div class="slide on" style="background:#0a0304"><svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#090304"/><g transform="translate(240 -20) scale(1.6)">${memoryCreatureSVG(4)}</g></svg></div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption">
+      <p>Ты бросаешься вперёд, пытаясь дотянуться до пистолета и ударить существо в основание стебля.</p>
+      <p>Отростки перехватывают оба твоих запястья. Сухой двойной хруст заглушает шум торгового центра — Абсолют без усилия ломает тебе обе руки. Боль гасит свет в глазах...</p>
+    </div>
+    <button class="btn" id="ev-wake">Очнуться</button>
+  </div>`;
+  $('#ev-wake').onclick=memHospital;
+}
+
+function memHospital(){
+  clearEvTimers();
+  Snd.ambient('room');
+  const lines=[
+    {t:"Спустя три дня. Больничная палата на окраине Петербурга. Обе руки в тяжёлом гипсе, но жить можно.",pop:false},
+    {t:"На тумбочке гудит старый телевизор. Ты приноровился подцеплять попкорн из ведёрка прямо зубами и хрумкаешь под вечернюю передачу. «Ничего... Кости срастутся. Всё уже позади. Всё будет хорошо».",pop:true},
+    {t:"*Хрум... хрум...* В коридоре за дверью вдруг стихают шаги медсестёр. Воздух в палате становится ледяным.",pop:true},
+    {t:"Телевизор начинает рябить. Из тёмного угла слева от кровати что-то медленно выплывает в свет экрана...",pop:false,creep:true}
+  ];
+  const bgStyle=MEM.hospitalBg?`background-image:url('${esc(MEM.hospitalBg)}')`:'';
+  const bgSvg=MEM.hospitalBg?'':`<div style="position:absolute;inset:0;z-index:0">${hospitalBgSVG()}</div>`;
+  const creepVisual=MEM.hospitalCreep
+    ? `<img src="${MEM.hospitalCreep}" alt="Абсолют Памяти">`
+    : memoryCreatureSVG(3);
+
+  app.innerHTML=`<div class="screen">
+    <div class="hosp" id="hosp" style="${bgStyle}">
+      ${bgSvg}
+      <div class="tvglow"></div>
+      <div class="creep" id="creep">${creepVisual}</div>
+      <div class="blackout" id="blk"></div>
+      <div class="box" id="hbox">
+        <div class="vt" id="hvt"></div>
+        <div class="small" id="hhint" style="margin-top:8px;color:var(--lamp)">Нажми, чтобы продолжить ▶</div>
+      </div>
+    </div>
+  </div>`;
+
+  let step=0,creeping=false;
+  const show=()=>{
+    const cur=lines[step];
+    $('#hvt').textContent=cur.t;
+    if(cur.pop)Snd.play('popcorn');
+    if(cur.creep){
+      creeping=true;
+      $('#hbox').classList.add('dread');
+      $('#hhint').textContent='...';
+      Snd.ambient('memory');
+      $('#creep').classList.add('go');
+      evLater(()=>{
+        Snd.play('sting');
+        $('#blk').classList.add('on');
+        evLater(()=>ending('death_hospital'),950);
+      },4900);
+    }
+  };
+  show();
+  $('#hosp').onclick=()=>{
+    if(creeping)return;
+    step++;
+    if(step<lines.length)show();
+  };
+}
+
+/* Ветка 2: Стоять и смотреть -> плавные VN-слайды -> Продолжать смотреть / Достать пистолет */
+function memWatch(){
+  clearEvTimers();
+  const useCustom=MEM.slides.length>0;
+  const total=useCustom?MEM.slides.length:4;
+  const captions=[
+    "Ты замираешь, убрав руки от куртки. Бледный цветок медленно склоняется к прилавку...",
+    "Лепестки едва слышно шуршат, как сухая бумага. Существо подступает ближе, вглядываясь в твоё лицо.",
+    "Внутри цветка нет глаз, но ты кожей чувствуешь тяжёлый, изучающий взгляд. Время в зале будто вязнет.",
+    "Он стоит в полуметре от тебя и не отводит цветок. Ещё секунда — и нужно что-то решить."
+  ];
+  const slidesHTML=Array.from({length:total},(_,idx)=>{
+    const inner=useCustom?`<img src="${MEM.slides[idx]}" alt="Абсолют наблюдает">`:memSlideSVG(idx);
+    return `<div class="slide ${idx===0?'on':''}" data-sl="${idx}">${inner}</div>`;
+  }).join('');
+
+  app.innerHTML=`<div class="screen">
+    <div class="evframe" id="watch-stage">
+      ${slidesHTML}
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption cold" id="watch-cap">${captions[0]}</div>
+    <div id="watch-act"><div class="small">Он наблюдает за тобой...</div></div>
+  </div>`;
+
+  let cur=0;
+  const showChoices=()=>{
+    const act=$('#watch-act');
+    if(!act||act.dataset.ready)return;
+    act.dataset.ready='1';
+    act.innerHTML=`<div class="acts two">
+      <button class="watch" id="ev-keep">Продолжать смотреть<small>не двигаться вообще</small></button>
+      <button class="gun" id="ev-gun2">Достать пистолет<small>медленно показать оружие ВОЗР</small></button>
+    </div>`;
+    $('#ev-keep').onclick=memEaten;
+    $('#ev-gun2').onclick=memPullAfterWatch;
+  };
+
+  if(total===1){
+    evLater(showChoices,1800);
+  }else{
+    evEvery(()=>{
+      const prevEl=document.querySelector(`[data-sl="${cur}"]`);
+      cur=(cur+1)%total;
+      const nextEl=document.querySelector(`[data-sl="${cur}"]`);
+      if(prevEl)prevEl.classList.remove('on');
+      if(nextEl)nextEl.classList.add('on');
+      const cap=$('#watch-cap');
+      if(cap)cap.textContent=captions[Math.min(cur,captions.length-1)];
+      if(cur>=Math.min(2,total-1))showChoices();
+    },2300);
+    evLater(showChoices,Math.min(2,total-1)*2300+400);
+  }
+}
+
+/* Ветка 2А: Продолжать смотреть -> сожрёт -> Смерть */
+function memEaten(){
+  clearEvTimers();
+  Snd.play('crunch');
+  Snd.play('sting');
+  const visual=MEM.eaten
+    ? `<img src="${MEM.eaten}" alt="Абсолют поглощает Никиту">`
+    : `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0e0203"/><g transform="translate(210 -65) scale(2.1)">${memoryCreatureSVG(4)}</g></svg>`;
+  app.innerHTML=`<div class="screen">
+    <div class="evframe shake">
+      <div class="slide on">${visual}</div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption">
+      <p>Ты не двигаешься слишком долго. Бледные лепестки резко выворачиваются назад, обнажая тёмную зубастую пасть в самом сердце цветка.</p>
+      <p>Последнее, что ты успеваешь услышать — глухой треск корней и холод, мгновенно поглотивший весь прилавок.</p>
+    </div>
+    <button class="btn danger" id="ev-dead">Дальше</button>
+  </div>`;
+  $('#ev-dead').onclick=()=>ending('death_eaten');
+}
+
+/* Ветка 2Б: Достать пистолет после взгляда -> "Помню..." -> уходит -> звонок главной -> конец смены */
+function memPullAfterWatch(){
+  clearEvTimers();
+  Snd.play('gun');
+  const visual=MEM.counter
+    ? `<img src="${MEM.counter}" alt="Абсолют Памяти" style="width:100%;height:100%;object-fit:contain">`
+    : memSlideSVG(0);
+  app.innerHTML=`<div class="screen">
+    <div class="evframe">
+      <div class="slide on">${visual}</div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption cold">
+      <p>Ты медленно, без рывков расстёгиваешь куртку и достаёшь табельный пистолет ВОЗР.</p>
+      <p>Абсолют замирает. Его цветок поворачивается от ствола к витринам с дисками, к синей нашивке и обратно к тебе. В голове звучит сухой, едва слышный шёпот:</p>
+      <div class="whisper">«Помню...»</div>
+      <p>Существо опускает корни, плавно отступает от прилавка и растворяется в полумраке коридора. Через секунду лампы в «Дисководе» вспыхивают снова, а в кармане звонит телефон.</p>
+    </div>
+    <button class="btn" id="ev-call">Взять трубку</button>
+  </div>`;
+  $('#ev-call').onclick=()=>{
+    Snd.ambient('off');
+    Snd.play('phone');
+    sh.memSurvivedToday=true;
+    S.memSurvived=true;
+    playScenes([{
+      bg:'fff',
+      text:`Орлова: Никита! Датчики на третьем этаже только что зашкалили. Что у тебя произошло?
+Никита: Абсолют Памяти. Подошёл прямо к стойке. Без маскировки.
+Орлова: Ты цел? Стрелял?
+Никита: Нет... Я просто стоял. Потом достал пистолет. Он осмотрелся, сказал «Помню» и ушёл.
+Орлова: ...Понятно. Выдержал. На сегодня закрывай смену, администратору я уже позвонила. Иди домой, Никита. За отчёт получишь премию.`
+    }],()=>endShift(false,true));
+  };
+}
+
+/* ---------- стандартная логика смены ---------- */
 const needMoney=c=>sh.day>=CONFIG.unlock.money&&c.total>CONFIG.bigCheck;
 function gate(c){
   if(sh.day>=CONFIG.mandatory.doc&&!(c.st.doc==='open'||c.st.doc==='refused'))return 'Начальство ввело правило: сначала документ.';
@@ -754,9 +1180,15 @@ function decide(a){
 /* ---------- сцены конца смены ---------- */
 function condOk(k){
   switch(k){
-   case'always':return true;case'caught':return sh.absCaught;case'missed':return sh.absMissed&&sh.day>=2;
-   case'errors':return sh.errors>sh.free;case'noerr':return sh.errors===0;case'innocent':return sh.innocentToday;
-   case'anton_stop':return sh.antonStop;case'anton_pass':return sh.antonPass;
+   case'always':return true;
+   case'caught':return sh.absCaught;
+   case'missed':return sh.absMissed&&sh.day>=2&&!sh.memSurvivedToday;
+   case'errors':return sh.errors>sh.free;
+   case'noerr':return sh.errors===0;
+   case'innocent':return sh.innocentToday;
+   case'anton_stop':return sh.antonStop;
+   case'anton_pass':return sh.antonPass;
+   case'mem_survived':return sh.memSurvivedToday;
   }return false;
 }
 const VN=A.vn||{};
@@ -785,6 +1217,7 @@ function parseLines(t){return String(t||'').split('\n').map(l=>l.trim()).filter(
   return {who,emo,text:l.slice(i+1).trim()};
 })}
 function playScenes(list,done){
+  if(!list||!list.length)return done();
   const lines=[];
   list.forEach((s,si)=>{
     const ls=parseLines(s.text);
@@ -811,7 +1244,7 @@ function playScenes(list,done){
     app.innerHTML=`<div class="screen"><div class="vn" id="vn" style="background-image:url('${esc(enc(vnBg(ln.bg)))}')">
       ${slot('l',ln.left,isN?ln.emo:'',isN,!!ln.who)}
       ${slot('r',right,(!isN&&ln.who)?ln.emo:'',!isN&&!!ln.who,!!ln.who)}
-      <div class="box">${ln.who?`<div class="nm">${esc(ln.who)}</div>`:''}<div class="vt ${ln.who?'':'narr'}" id="vt"></div><div class="nx">${last?'Закончить смену ▶':'▼'}</div></div>
+      <div class="box">${ln.who?`<div class="nm">${esc(ln.who)}</div>`:''}<div class="vt ${ln.who?'':'narr'}" id="vt"></div><div class="nx">${last?'Дальше ▶':'▼'}</div></div>
     </div><div class="vnhint">Клик, пробел или Enter: дальше</div></div>`;
     full=ln.text;
     const vt=$('#vt');
@@ -831,12 +1264,12 @@ function playScenes(list,done){
 }
 
 /* ---------- конец смены, вечер ---------- */
-function endShift(cut){
+function endShift(cut,memEnded){
   const d=DAYS[sh.day-1],di=sh.day-1;
   const over=Math.max(0,sh.errors-sh.free);
   const pen=over*CONFIG.penalty[di];
-  const bonus=sh.absCaught?15:0;
-  const incPen=sh.absMissed&&sh.day>=2?CONFIG.incident[di]:0;
+  const bonus=(sh.absCaught?15:0)+(memEnded?20:0);
+  const incPen=(!memEnded&&sh.absMissed&&sh.day>=2)?CONFIG.incident[di]:0;
   const warn=over>=CONFIG.warnOver[di];
   if(incPen){S.incidents++;S.trust--}
   if(warn)S.trust--;
@@ -844,9 +1277,9 @@ function endShift(cut){
   S.money=Math.max(0,S.money+wage-pen+bonus-incPen-rent);
   Snd.ambient('off');
   const scenes=(DIALOGS||[]).filter(s=>(+s.day===0||+s.day===sh.day)&&condOk(s.cond));
-  playScenes(scenes,()=>ledger(d,cut,over,pen,bonus,incPen,warn,wage,rent));
+  playScenes(scenes,()=>ledger(d,cut,memEnded,over,pen,bonus,incPen,warn,wage,rent));
 }
-function ledger(d,cut,over,pen,bonus,incPen,warn,wage,rent){
+function ledger(d,cut,memEnded,over,pen,bonus,incPen,warn,wage,rent){
   Snd.ambient('room');Snd.play('ding');
   const base=S.money,pick={heat:false,food:false,mom:false};
   app.innerHTML=`<div class="screen">
@@ -854,6 +1287,7 @@ function ledger(d,cut,over,pen,bonus,incPen,warn,wage,rent){
     <div class="sub">${d.date.split(',')[0]}. Вечер.</div>
     <div class="news">${d.tv}</div>
    </div></div>
+   ${memEnded?`<div class="news">Смена закрыта досрочно по приказу Орловой после контакта с объектом № 04-0612/С.</div>`:''}
    ${cut?`<p class="small">Смена закончилась раньше, чем ты успел посмотреть всех. Остальные ушли сами.</p>`:''}
    ${incPen?`<div class="inc"><b>Происшествие.</b> ${d.inc}<br>Орлова: «Ты его видел».</div>`:(sh.day>=2&&sh.absCaught?`<div class="news">Орлова: «Сегодня чисто. Но он где-то ходит ещё».</div>`:'')}
    ${warn?`<div class="inc"><b>Выговор.</b> Слишком много нарушений за смену. Доверие ВОЗР падает.</div>`:''}
@@ -878,7 +1312,7 @@ function ledger(d,cut,over,pen,bonus,incPen,warn,wage,rent){
   paint();
   $('#sleep').onclick=()=>{
     const spent=opts.reduce((a,o)=>a+(pick[o[0]]?o[2]:0),0);S.money=base-spent;
-    if(sh.day>=5||S.trust<=0)return ending();
+    if(sh.day>=CONFIG.totalDays||S.trust<=0)return ending();
     const lines=[];let img=IMG.ROOM;
     if(pick.heat)lines.push(S.cold?"В комнате тепло, хотя вчера было иначе. Ты наконец отогрелся.":"В комнате тепло, телевизор тихо шумит.");
     else{S.cold++;lines.push(S.cold===1?"Ночью комната остыла. Утром ломит виски.":S.cold===2?"Ты спал в куртке. Горло першит, пальцы плохо слушаются.":"Ты проснулся с температурой. Всё вокруг плывёт, как на ЭЛТ-мониторе.")}
@@ -893,31 +1327,57 @@ function ledger(d,cut,over,pen,bonus,incPen,warn,wage,rent){
   };
 }
 
-function ending(){
+function ending(special){
+  clearEvTimers();
   Snd.ambient('off');
-  const mom=S.momMissed>=3?"<p>Мама уже три дня не берёт трубку. Ты решаешь, что это просто линия.</p>":"";
+  const mom=S.momMissed>=4?"<p>Мама уже несколько дней не берёт трубку. Ты решаешь, что это просто линия.</p>":"";
   const antonLine=S.antonStopped>0&&S.antonPassed===0?"<p>Парень с шаурмой больше не приходил. Ты иногда ловишь себя на мысли, что хочешь знать, что с ним.</p>":(S.antonPassed>0?"<p>Пустая коробка из-под Half-Life 2 так и осталась на полке. Ты почему-то не стал её убирать.</p>":"");
+  const memLine=S.memSurvived?"<p>Иногда в толпе тебе мерещится запах мокрой земли и красных гвоздик. Но ты знаешь: он тебя запомнил.</p>":"";
   const quote="«Мы привыкли считать Абсолютов воплощениями человеческих идей. Мы изучаем их, классифицируем, присваиваем номера и определяем уровень угрозы. Но что, если идеи не порождают Абсолютов?»";
-  let t,body;
-  if(S.trust<=0){t="Расчёт";body=`<p>Администратор выдаёт тебе трудовую книжку. Орлова на другом конце пейджера молчит, а потом пишет: «Жаль. Ты не справился с маршрутом».</p><p>Ты выходишь на Невский. Фонари зажигаются по очереди, как включённые кем-то по плану.</p>`}
-  else if(S.cold>=3){t="Температура";body=`<p>К пятнице ты почти не стоишь на ногах. Администратор отправляет тебя домой, на твоё место ставят нового. Орлова пишет: «Выздоравливай. Список наблюдения не прерывается».</p><p>Ты лежишь в комнате с телевизором. Из экрана на тебя смотрит человек в тёмном пиджаке и поднимает ладонь. Ты поднимаешь свою в ответ и засыпаешь.</p>`}
-  else if(S.momMissed>=3){t="Тверь";body=`<p>Ты не дожидаешься конца смены. Берёшь билет на ночной поезд и едешь к маме. Орлова присылает на пейджер одно слово: «Понимаю».</p><p>В вагоне ты впервые за неделю замечаешь, что тебе нечего считать, ни теней, ни времени на чеках.</p>`}
-  else if(S.absCaught>=3&&S.innocents<=1){t="Чистый маршрут";body=`<p>Орлова встречает тебя у служебного входа. «Ни разу не свернул. Образцово». Она улыбается и жмёт тебе руку.</p><p>По дороге к метро ты идёшь под фонарями и замечаешь, что тень под ногами одна. Одна. Может, лампы. Может, угол. Ты не оборачиваешься, чтобы проверить.</p><p>Ты идёшь ровно, по прямой, и тебе вдруг очень спокойно.</p>`}
-  else if(S.innocents>=3){t="Лишние люди";body=`<p>Орлова довольна: «Протокол соблюдён». Но ты помнишь куртки на скамейках у фуд-корта: ${S.innocents} штуки.</p><p>Ты не знаешь, кто возложит цветы на тех, кого ты назвал.</p>`}
-  else if(S.absCaught<=1){t="Недосмотр";body=`<p>Абсолют не нашёл ни одного препятствия и ушёл по своему маршруту. В отчёте ВОЗР ты пока «слабое звено». Орлова не ругается: «Он просто был быстрее нас всех».</p><p>В атриуме по вечерам теперь странно тихо. Никто не помнит, когда это началось.</p>`}
-  else if(S.momMissed===0&&S.cold===0&&S.hungry<=1){t="Две тени";body=`<p>Ты отказываешься продлевать договор. Орлова не спорит: «Ты слишком живой для маршрута».</p><p>Вечером в тёплой комнате ты звонишь маме. На стене горит одна лампа, и у тебя на полу две тени. Ты долго на них смотришь, а потом смеёшься, сам не зная чему.</p>`}
-  else{t="Обычный охранник";body=`<p>Ты нашёл не всех, но и не перегнул. Орлова коротко кивает: «Подпишешь продление».</p><p>Идёшь домой по Невскому. Под каждым фонарём у тебя по две тени, и ты нарочно задерживаешься, чтобы посчитать.</p>`}
+  let t,body,sub="Конец смены";
+
+  if(special==='fired_mem'){
+    sub="Концовка · Увольнение";
+    t="Профнепригодность";
+    body=`<p>На следующее утро ты кладёшь на стол Орловой удостоверение, табельный пистолет и пейджер. Она даже не поднимает глаз от бумаг.</p><p>«Ты бросил объект, Никита. В ВОЗР выживают не те, кто быстро бегает, а те, кто умеет стоять, когда рядом замерзает воздух».</p><p>Из «Дисковода» тебя рассчитывают тем же днём. На улице идёт мокрый снег, и ты впервые за неделю не считаешь чужие тени.</p>`;
+  }else if(special==='death_hospital'){
+    sub="Концовка · Смерть";
+    t="Смерть";
+    body=`<p>Утром санитарка находит палату пустой. Телевизор всё ещё шипит белым шумом, а на линолеуме у кровати рассыпан недоеденный попкорн.</p><p>На подоконнике, прямо на промёрзшем стекле, лежат две свежие красные гвоздики. Никто из дежурных не видел, чтобы в отделение кто-нибудь заходил.</p>`;
+  }else if(special==='death_eaten'){
+    sub="Концовка · Смерть";
+    t="Поглощён";
+    body=`<p>Камеры торгового центра зафиксировали только короткую помеху на двенадцать секунд. Когда изображение вернулось, стойка охраны «Дисковода» была пуста — на полу осталась лишь фуражка и пейджер с мигающим зелёным экраном.</p><p>В отчёте северо-западного подразделения ВОЗР напротив фамилии Корнеева поставили короткую пометку: «Пропал при контакте с объектом № 04-0612/С».</p>`;
+  }else if(S.trust<=0){
+    t="Расчёт";body=`<p>Администратор выдаёт тебе трудовую книжку. Орлова на другом конце пейджера молчит, а потом пишет: «Жаль. Ты не справился с маршрутом».</p><p>Ты выходишь на Невский. Фонари зажигаются по очереди, как включённые кем-то по плану.</p>`;
+  }else if(S.cold>=4){
+    t="Температура";body=`<p>К концу недели ты почти не стоишь на ногах. Администратор отправляет тебя домой, на твоё место ставят нового. Орлова пишет: «Выздоравливай. Список наблюдения не прерывается».</p><p>Ты лежишь в комнате с телевизором. Из экрана на тебя смотрит человек в тёмном пиджаке и поднимает ладонь. Ты поднимаешь свою в ответ и засыпаешь.</p>`;
+  }else if(S.momMissed>=4){
+    t="Тверь";body=`<p>Ты не дожидаешься конца недели. Берёшь билет на ночной поезд и едешь к маме. Орлова присылает на пейджер одно слово: «Понимаю».</p><p>В вагоне ты впервые за семь дней замечаешь, что тебе нечего считать — ни теней, ни времени на чеках.</p>`;
+  }else if(S.absCaught>=4&&S.innocents<=1){
+    t="Чистый маршрут";body=`<p>Орлова встречает тебя у служебного входа. «Ни разу не свернул. Образцово». Она улыбается и жмёт тебе руку.</p><p>По дороге к метро ты идёшь под фонарями и замечаешь, что тень под ногами одна. Одна. Может, лампы. Может, угол. Ты не оборачиваешься, чтобы проверить.</p><p>Ты идёшь ровно, по прямой, и тебе вдруг очень спокойно.</p>`;
+  }else if(S.innocents>=3){
+    t="Лишние люди";body=`<p>Орлова довольна: «Протокол соблюдён». Но ты помнишь куртки на скамейках у фуд-корта: ${S.innocents} штуки.</p><p>Ты не знаешь, кто возложит цветы на тех, кого ты назвал.</p>`;
+  }else if(S.absCaught<=2){
+    t="Недосмотр";body=`<p>Абсолют не нашёл препятствий и ушёл по своему маршруту. В отчёте ВОЗР ты пока «слабое звено». Орлова не ругается: «Он просто был быстрее нас всех».</p><p>В атриуме по вечерам теперь странно тихо. Никто не помнит, когда это началось.</p>`;
+  }else if(S.momMissed===0&&S.cold===0&&S.hungry<=1){
+    t="Две тени";body=`<p>Ты отказываешься продлевать договор. Орлова не спорит: «Ты слишком живой для маршрута».</p><p>Вечером в тёплой комнате ты звонишь маме. На стене горит одна лампа, и у тебя на полу две тени. Ты долго на них смотришь, а потом смеёшься, сам не зная чему.</p>`;
+  }else{
+    t="Обычный охранник";body=`<p>Ты нашёл не всех, но и не перегнул. Орлова коротко кивает: «Подпишешь продление».</p><p>Идёшь домой по Невскому. Под каждым фонарём у тебя по две тени, и ты нарочно задерживаешься, чтобы посчитать.</p>`;
+  }
+
+  const extra=special?'':`${mom}${antonLine}${memLine}`;
   app.innerHTML=`<div class="screen end">
-   <div class="hero" style="background-image:url(${IMG.MEMORIAL})"><div class="in" style="min-height:300px"><div class="sub">Конец прототипа</div><h2>${t}</h2></div></div>
-   <div style="max-width:640px">${body}${mom}${antonLine}</div>
+   <div class="hero" style="background-image:url(${IMG.MEMORIAL})"><div class="in" style="min-height:300px"><div class="sub">${sub}</div><h2>${t}</h2></div></div>
+   <div style="max-width:640px">${body}${extra}</div>
    <div class="q">${quote}</div>
-   <p class="small">Пойманных Абсолютов: ${S.absCaught}. Невиновных: ${S.innocents}. Пропущенных инцидентов: ${S.incidents}. Ночей без отопления: ${S.cold}.</p>
+   <p class="small">Дней пройдено: ${S.day} из ${CONFIG.totalDays}. Пойманных Абсолютов: ${S.absCaught}. Невиновных: ${S.innocents}. Пропущенных инцидентов: ${S.incidents}. Ночей без отопления: ${S.cold}.</p>
    <button class="btn" id="again">Сыграть заново</button>
   </div>`;
   $('#again').onclick=title;
 }
 
-/* ---------- запуск ---------- */
+/* ---------- запуск и предзагрузка ---------- */
 function preload(path){return new Promise(res=>{const im=new Image();im.onload=()=>res({ok:true,w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>res({ok:false});im.src=path})}
 (async()=>{
   try{const m=await DB.get('mute');Snd.setMuted(!!m)}catch(e){}
@@ -929,6 +1389,10 @@ function preload(path){return new Promise(res=>{const im=new Image();im.onload=(
   if(ART.viewShadow)jobs.push(preload(ART.viewShadow).then(r=>{if(!r.ok){PROBLEMS.push('Не найден стол с тенью: '+A.deskShadow);ART.viewShadow=null}}));
   if(ANTON)jobs.push(preload(enc(ANTON.file)).then(r=>{if(!r.ok){PROBLEMS.push('Не найден Антон: '+ANTON.file);ANTON=null}}));
   NPCS.slice().forEach(n=>jobs.push(preload(enc(n.file)).then(r=>{if(!r.ok){PROBLEMS.push('Не найден персонаж: '+n.file);const k=NPCS.indexOf(n);if(k>=0)NPCS.splice(k,1)}})));
+  ['counter','choke','eaten','hospitalBg','hospitalCreep'].forEach(k=>{
+    if(MEM[k])jobs.push(preload(MEM[k]).then(r=>{if(!r.ok){PROBLEMS.push('Не найдена картинка события memoryAbs.'+k+': '+MEM_RAW[k]);MEM[k]=null}}));
+  });
+  MEM.slides.slice().forEach(p=>jobs.push(preload(p).then(r=>{if(!r.ok){PROBLEMS.push('Не найден слайд memoryAbs.slides: '+p);const idx=MEM.slides.indexOf(p);if(idx>=0)MEM.slides.splice(idx,1)}})));
   await Promise.all(jobs);
   title();
 })();
