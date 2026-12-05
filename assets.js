@@ -47,6 +47,24 @@ window.ASSETS = {
     memorial: "assets/ui/memorial.jpg"
   },
 
+  /* ===== КАРТИНКИ КОНЦОВОК (assets/endings/) =====
+     Пока null — используется assets/ui/memorial.jpg.                  */
+  endings: {
+    evicted:        null, // "assets/endings/evicted.png"
+    unanswered:     null, // "assets/endings/unanswered.png"
+    tver:           null, // "assets/endings/tver.png"
+    fired:          null, // "assets/endings/fired.png"
+    fever:          null, // "assets/endings/fever.png"
+    clean_route:    null, // "assets/endings/clean_route.png"
+    innocents:      null, // "assets/endings/innocents.png"
+    oversight:      null, // "assets/endings/oversight.png"
+    two_shadows:    null, // "assets/endings/two_shadows.png"
+    ordinary:       null, // "assets/endings/ordinary.png"
+    fired_mem:      null, // "assets/endings/fired_mem.png"
+    death_hospital: null, // "assets/endings/death_hospital.png"
+    death_eaten:    null  // "assets/endings/death_eaten.png"
+  },
+
   /* ===== ДИАЛОГИ В КОНЦЕ ДНЯ (VN) ===== */
   vn: {
     bg: {
@@ -62,7 +80,7 @@ window.ASSETS = {
   },
 
   /* ===== СОБЫТИЯ ВНУТРИ СМЕНЫ ===== */
-events: {
+  events: {
     memoryAbs: {
       counter:       "assets/events/mem_counter.png",
       choke:         "assets/events/mem_choke.png",
