@@ -26,6 +26,21 @@ window.ASSETS = {
     { file: "assets/npc/mat_f.png",         gender: "f", age: 41 },
     //{ file: "assets/npc/maria.png",       gender: "f", age: 24, name: "Мария Любина", only: ["normal"] },
   ],
+   events: {
+    memoryAbs: {
+      counter:       "assets/events/mem_counter.png",
+      choke:         "assets/events/mem_choke.jpg",
+      eaten:         "assets/events/mem_eaten.jpg",
+      hospitalBg:    "assets/events/hospital_bg.jpg",
+      hospitalCreep: "assets/events/mem_hospital_creep.png",
+      slides: [
+        "assets/events/mem_watch_1.jpg",
+        "assets/events/mem_watch_2.jpg",
+        "assets/events/mem_watch_3.jpg",
+        "assets/events/mem_watch_4.jpg",
+      ]
+    }
+  },
 
   /* Антон Авдеев */
   anton: { file: "assets/npc/anton.png", age: 24, look: 24 },
