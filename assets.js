@@ -49,20 +49,20 @@ window.ASSETS = {
 
   /* ===== КАРТИНКИ КОНЦОВОК (assets/endings/) =====
      Пока null — используется assets/ui/memorial.jpg.                  */
-  endings: {
-    evicted:        null, // "assets/endings/evicted.png"
-    unanswered:     null, // "assets/endings/unanswered.png"
-    tver:           null, // "assets/endings/tver.png"
-    fired:          null, // "assets/endings/fired.png"
-    fever:          null, // "assets/endings/fever.png"
-    clean_route:    null, // "assets/endings/clean_route.png"
-    innocents:      null, // "assets/endings/innocents.png"
-    oversight:      null, // "assets/endings/oversight.png"
-    two_shadows:    null, // "assets/endings/two_shadows.png"
-    ordinary:       null, // "assets/endings/ordinary.png"
-    fired_mem:      null, // "assets/endings/fired_mem.png"
-    death_hospital: null, // "assets/endings/death_hospital.png"
-    death_eaten:    null  // "assets/endings/death_eaten.png"
+endings: {
+    evicted:        "assets/endings/evicted.png",
+    unanswered:     "assets/endings/unanswered.png",
+    tver:           "assets/endings/tver.png",
+    fired:          "assets/endings/fired.png",
+    fever:          "assets/endings/fever.png",
+    clean_route:    "assets/endings/clean_route.png",
+    innocents:      "assets/endings/innocents.png",
+    oversight:      "assets/endings/oversight.png",
+    two_shadows:    "assets/endings/two_shadows.png",
+    ordinary:       "assets/endings/ordinary.png",
+    fired_mem:      "assets/endings/fired_mem.png",
+    death_hospital: "assets/endings/death_hospital.png",
+    death_eaten:    "assets/endings/death_eaten.png"
   },
 
   /* ===== ДИАЛОГИ В КОНЦЕ ДНЯ (VN) ===== */
