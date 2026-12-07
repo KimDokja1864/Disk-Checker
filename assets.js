@@ -63,7 +63,14 @@ endings: {
     fired_mem:      "assets/endings/fired_mem.png",
     death_hospital: "assets/endings/death_hospital.png",
     death_eaten:    "assets/endings/death_eaten.png"
+    racism_door:     "assets/endings/racism_door.png",
+    racism_flee:     "assets/endings/racism_flee.png",
+    racism_crush:    "assets/endings/racism_crush.png",
+    racism_aim_fail: "assets/endings/racism_aim_fail.png",
   },
+
+   
+   
 
   /* ===== ДИАЛОГИ В КОНЦЕ ДНЯ (VN) ===== */
   vn: {
@@ -94,6 +101,21 @@ endings: {
         "assets/events/mem_watch_4.png",
       ]
     }
+     /* Внутри endings: { ... } добавь 4 строки: */
+
+
+  /* Внутри events: { ... } добавь блок racismAbs: */
+  racismAbs: {
+    doorEvent:   "assets/events/racism/door_event.png",
+    windowBreak: "assets/events/racism/window_break.png",
+    fleeFall:    "assets/events/racism/flee_fall.png",
+    headCrush:   "assets/events/racism/head_crush.png",
+    aimBg:       "assets/events/racism/aim_bg.png",
+    gunHand:     "assets/events/racism/gun_hand.png",
+    peekLeft:    "assets/events/racism/abs_peek_left.png",
+    peekMid:     "assets/events/racism/abs_peek_mid.png",
+    peekRight:   "assets/events/racism/abs_peek_right.png"
+  },
   },
 
   /* ===== ЗВУКИ ===== */
