@@ -79,8 +79,6 @@ p{margin:0 0 .8em}
 .doc.note h4{color:var(--lamp)}
 .doc.alert{background:#1d1212;color:#f3d2cf;border-left:4px solid var(--red)}
 .doc.alert h4{color:#ff7b72}
-.doc .insp{background:var(--blue);color:#fff;border:0;padding:6px 12px;font-family:var(--head);font-size:16px;margin-top:4px}
-.doc .insp:hover{background:#2a4f87}
 .doc ul{margin:0;padding-left:18px}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .acts.two{grid-template-columns:repeat(2,1fr)}
@@ -174,7 +172,7 @@ p{margin:0 0 .8em}
 @keyframes vnb{50%{opacity:.2}}
 .vnhint{color:var(--muted);font-size:14px;text-align:center}
 
-/* события Абсолюта Памяти */
+/* события */
 .evframe{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#050809}
 .evframe .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease-in-out;display:flex;align-items:center;justify-content:center;background:#050809}
 .evframe .slide.on{opacity:1}
@@ -188,6 +186,39 @@ p{margin:0 0 .8em}
 .evcaption{background:rgba(10,14,12,.92);border:1px solid var(--line);border-left:6px solid var(--red);padding:16px 20px;font-size:19px;line-height:1.5}
 .evcaption.cold{border-left-color:#78a8b8}
 .evcaption .whisper{font-family:var(--head);font-size:28px;letter-spacing:.08em;color:#e7f2c8;margin:4px 0}
+
+/* QTE-дверь */
+.qte-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--head);font-size:20px}
+.qte-bar{flex:1;min-width:180px;height:12px;background:#1a221e;border:1px solid var(--line);overflow:hidden}
+.qte-fill{height:100%;width:100%;background:var(--lamp);transition:width .08s linear}
+.qte-arena{position:relative;aspect-ratio:16/9;max-height:72vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#070b0a}
+.qte-arena .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.58)}
+.qte-btn{position:absolute;transform:translate(-50%,-50%);background:var(--lamp);color:#1a1205;border:2px solid #fff3c4;padding:12px 18px;font-family:var(--head);font-size:19px;font-weight:700;border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.75);z-index:4}
+.qte-btn:hover{background:#ffd273;transform:translate(-50%,-50%) scale(1.05)}
+.qte-btn.done{background:#2d6a43;color:#fff;border-color:#98e6b2;opacity:.75;cursor:default}
+
+/* Мини-игра «Поймай Абсолюта» (в стиле Бон-Бона) */
+.aim-hud{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--head);font-size:19px}
+.prox-wrap{flex:1;min-width:200px}
+.prox-track{height:14px;background:#1d1212;border:1px solid #572623;overflow:hidden}
+.prox-fill{height:100%;width:0%;background:linear-gradient(90deg,#e9a73c,#d93829);transition:width .12s linear}
+.aim-arena{position:relative;aspect-ratio:16/9;max-height:74vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#060908;cursor:crosshair}
+.aim-arena .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) contrast(1.08)}
+.peek-spot{position:absolute;bottom:0;width:28%;height:78%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;z-index:2}
+.peek-spot.left{left:4%}
+.peek-spot.mid{left:36%}
+.peek-spot.right{right:4%}
+.peek-fig{max-height:100%;max-width:100%;object-fit:contain;opacity:0;transform:translateY(14%) scale(.92);transition:opacity .18s ease,transform .22s ease;filter:drop-shadow(0 0 18px rgba(0,0,0,.95))}
+.peek-fig.show{opacity:1;transform:translateY(0) scale(1)}
+.aim-targets{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);z-index:4}
+.aim-zone{background:transparent;border:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:16px;font-family:var(--head);font-size:18px;color:rgba(255,255,255,.35);transition:background .12s,color .12s}
+.aim-zone:hover{background:rgba(233,167,60,.08);color:var(--lamp)}
+.aim-zone span{background:rgba(8,12,10,.78);padding:4px 10px;border:1px solid rgba(255,255,255,.16);border-radius:2px}
+.aim-gun{position:absolute;right:18%;bottom:-4%;width:32%;max-height:44%;pointer-events:none;z-index:5;transform-origin:80% 90%;transition:transform .09s ease}
+.aim-gun.shot{transform:translate(-8px,-16px) rotate(-14deg) scale(1.05)}
+.aim-gun img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.9))}
+.flash-hit{position:absolute;inset:0;background:rgba(255,220,140,.35);opacity:0;pointer-events:none;z-index:6;transition:opacity .14s}
+.flash-hit.on{opacity:1}
 
 /* Больничная палата + медленный выход Абсолюта слева */
 .hosp{position:relative;aspect-ratio:16/9;max-height:80vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#070d10 center/cover no-repeat}
@@ -224,8 +255,8 @@ p{margin:0 0 .8em}
 </head>
 <body>
 <div id="app"></div>
-<script src="assets.js?v=3"></script>
-<script src="dialogs.js?v=3"></script>
+<script src="assets.js?v=4"></script>
+<script src="dialogs.js?v=4"></script>
 <script>
 const A=window.ASSETS||{};
 const enc=p=>p?encodeURI(p):p;
@@ -237,23 +268,24 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* =====================================================
-   НАСТРОЙКИ ИГРЫ (7 дней, жёсткая экономика)
+   НАСТРОЙКИ ИГРЫ (7 дней, жёсткая экономика + события)
    ===================================================== */
 const CONFIG={
   totalDays:7,
   startMoney:18,
-  unlock:{cam:2,doc:3,money:5},            // с какого дня доступно
-  mandatory:{doc:3,money:5},               // с какого дня без этого нельзя решать
-  bigCheck:1000,                           // чек больше этой суммы: проверять деньги
-  freeErrors:[2,2,1,1,1,0,0],              // бесплатные нарушения по дням
-  penalty:[4,5,7,9,12,15,20],              // штраф за каждое лишнее нарушение, руб.
-  incident:[0,12,14,16,20,24,28],          // снятая премия за пропущенного Абсолюта
+  unlock:{cam:2,doc:3,money:5},
+  mandatory:{doc:3,money:5},
+  bigCheck:1000,
+  freeErrors:[2,2,1,1,1,0,0],
+  penalty:[4,5,7,9,12,15,20],
+  incident:[0,12,14,16,20,24,28],
   wage:[45,45,50,50,55,55,60],
-  warnOver:[99,99,3,3,2,2,2],              // лишних нарушений до выговора (−1 доверие)
+  warnOver:[99,99,3,3,2,2,2],
   rent:25,
-  clockStep:9,                             // минут на каждого посетителя
-  shiftEnd:1230,                           // конец смены (20:30)
-  memoryEvent:{minDay:2,maxDay:5,chance:0.45}
+  clockStep:9,
+  shiftEnd:1230,
+  memoryEvent:{minDay:2,maxDay:5,chance:0.45},
+  racismEvent:{minDay:3,maxDay:7,chance:0.45}
 };
 
 /* ---------- настройки из assets.js ---------- */
@@ -263,7 +295,8 @@ const NPCS=(A.npcs||[]).filter(n=>n&&n.file&&(n.gender==='m'||n.gender==='f')&&t
 const SKIPPED=(A.npcs||[]).length-NPCS.length;
 let ANTON=A.anton&&A.anton.file?A.anton:null;
 let SOUNDS={};Object.entries(A.sounds||{}).forEach(([k,v])=>{if(v)SOUNDS[k]=enc(v)});
-const MEM_RAW=(A.events&&A.events.memoryAbs)||{};
+const EV_ALL=A.events||{};
+const MEM_RAW=EV_ALL.memoryAbs||{};
 const MEM={
   counter:enc(MEM_RAW.counter)||null,
   choke:enc(MEM_RAW.choke)||null,
@@ -271,6 +304,18 @@ const MEM={
   hospitalBg:enc(MEM_RAW.hospitalBg)||null,
   hospitalCreep:enc(MEM_RAW.hospitalCreep)||null,
   slides:(MEM_RAW.slides||[]).filter(Boolean).map(enc)
+};
+const RAC_RAW=EV_ALL.racismAbs||{};
+const RAC={
+  doorEvent:enc(RAC_RAW.doorEvent)||null,
+  windowBreak:enc(RAC_RAW.windowBreak)||null,
+  fleeFall:enc(RAC_RAW.fleeFall)||null,
+  headCrush:enc(RAC_RAW.headCrush)||null,
+  aimBg:enc(RAC_RAW.aimBg)||null,
+  gunHand:enc(RAC_RAW.gunHand)||null,
+  peekLeft:enc(RAC_RAW.peekLeft)||null,
+  peekMid:enc(RAC_RAW.peekMid)||null,
+  peekRight:enc(RAC_RAW.peekRight)||null
 };
 let PROBLEMS=[];
 const DEFAULT_DIALOGS=[
@@ -307,7 +352,9 @@ const Snd=(()=>{
   door:()=>{osc(660,.35,'sine',.11);osc(880,.45,'sine',.09,.18)},
   blip:()=>{osc(900,.05,'square',.04);osc(1200,.05,'square',.04,.06)},
   gun:()=>{noise(.04,.35,2400,8000);osc(520,.06,'square',.12,.05,210);noise(.05,.25,1800,6500,.09)},
+  shot:()=>{noise(.14,.55,400,7500);osc(180,.18,'sawtooth',.35,0,42)},
   crunch:()=>{osc(95,.32,'sawtooth',.45,0,34);noise(.26,.45,350,3200);noise(.14,.35,1200,5000,.06)},
+  glass:()=>{noise(.22,.4,2600,9500);noise(.18,.28,3200,10000,.08)},
   phone:()=>{[0,.45].forEach(t=>{osc(1046,.16,'sine',.14,t);osc(1318,.16,'sine',.12,t+.18)})},
   popcorn:()=>{noise(.05,.18,2200,7500);noise(.06,.14,1900,6800,.09);noise(.04,.16,2500,8000,.17)},
   sting:()=>{osc(62,1.6,'sawtooth',.24,0,46);osc(65,1.6,'sawtooth',.22,0,49);noise(1.1,.28,120,1400,.05)}
@@ -431,7 +478,7 @@ const DAYS=[
 {n:4,date:"Четверг, 16 декабря 2004",title:"Ageispolis · Агеисполис",
  pager:["Время он больше не путает. Зато начал покупать так, как проходят игры: часть за частью, без выбора, глядя только вперёд. Но любителей серий в декабре — половина города.","В город ударили морозы: обогреватель теперь жрёт больше. Если у прилавка потемнеет — не дёргайся сразу к кобуре."],
  rules:["Все части одной серии подряд — признак Абсолюта.","Не читает ценники, не реагирует на происходящее — признак.","Документ обязателен для всех.","Два признака — звони. Один — просто человек."],
- plan:["normal","normal","normal","thief","underage","abs","decoySeries","decoyTime","forger","normal"],
+ plan:["normal","normal","normal","thief","thief","underage","abs","decoySeries","decoyTime","forger","normal"],
  tv:"Реклама телефонов. Реклама телефонов. Реклама телефонов. Ты не можешь вспомнить ни одного сегодняшнего сюжета.",
  inc:"В 19:05 на эскалаторе все двигались в одну сторону и в одном темпе. Посетитель, шедший против, был сбит с ног. Никто не обернулся."},
 
@@ -594,7 +641,7 @@ function buildQueue(day){
   return q.map(role=>mk(r,day,role,used));
 }
 
-/* ---------- встроенные SVG-заглушки для Абсолюта Памяти и больницы ---------- */
+/* ---------- встроенные SVG-заглушки ---------- */
 function memoryCreatureSVG(mode){
   const tilt=mode===1?-5:mode===2?6:mode===3?-2:0;
   const sc=mode===0?1:mode===1?1.08:mode===2?1.2:mode===3?1.35:mode===4?1.65:1;
@@ -619,6 +666,18 @@ function memoryCreatureSVG(mode){
   ${maw}
  </g>
 </g></svg>`;
+}
+function racismAbsSVG(angry){
+  return `<svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Абсолют расизма">
+  <defs><linearGradient id="rsuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d2228"/><stop offset="100%" stop-color="#0b0d10"/></linearGradient></defs>
+  <path d="M68 280 L76 112 Q100 96 124 112 L132 280 Z" fill="url(#rsuit)"/>
+  <path d="M92 108 L100 165 L108 108" fill="#101317" stroke="#47515e" stroke-width="2"/>
+  <path d="M74 112 L52 205 L66 210 L84 135 M126 112 L148 205 L134 210 L116 135" fill="#161a1f"/>
+  <path d="M78 46 Q100 32 122 46 L118 66 Q100 56 82 66 Z" fill="#dfd2b0"/>
+  <path d="M80 54 L76 86 L100 104 L124 86 L120 54 Q100 46 80 54 Z" fill="#cfd3d6"/>
+  <path d="M82 76 L96 73 M118 76 L104 73" stroke="#181c20" stroke-width="3.2"/>
+  ${angry?'<path d="M88 94 Q100 88 112 94" stroke="#221818" stroke-width="2.5" fill="none"/>':'<line x1="90" y1="93" x2="110" y2="93" stroke="#2a2a2a" stroke-width="2"/>'}
+  </svg>`;
 }
 function memSlideSVG(idx){
   const bg=['#070c0e','#060a0d','#05080b','#070506'][idx]||'#050809';
@@ -699,7 +758,7 @@ function newGame(){
   clearEvTimers();
   S={seed:Math.floor(Math.random()*1e6),day:0,money:CONFIG.startMoney,trust:4,innocents:0,absCaught:0,incidents:0,
   cold:0,hungry:0,momPaid:0,momMissed:0,rentDebt:0,free:CONFIG.freeErrors[0],morn:null,antonStopped:0,antonPassed:0,
-  memEventDone:false,memSurvived:false};
+  memEventDone:false,memSurvived:false,racEventDone:false,racSurvived:false};
 }
 newGame();
 
@@ -764,13 +823,18 @@ function brief(n){
 function startShift(n){
   const r=rng(S.seed+n*3571);
   const me=CONFIG.memoryEvent;
-  let memSlot=-1;
+  const re=CONFIG.racismEvent;
+  let memSlot=-1,racSlot=-1;
   if(!S.memEventDone && n>=me.minDay && n<=me.maxDay && r()<me.chance){
     memSlot=3+Math.floor(r()*2);
   }
+  if(!S.racEventDone && n>=re.minDay && n<=re.maxDay && r()<re.chance){
+    racSlot=(memSlot>=0?6:4)+Math.floor(r()*2);
+  }
   sh={day:n,q:buildQueue(n),i:0,clock:900,charges:n>=2?2:0,errors:0,innocentTodayErr:0,free:S.free,
     absMissed:false,absCaught:false,decided:false,innocentToday:false,antonStop:false,antonPass:false,
-    memSlot,memTriggered:false,memSurvivedToday:false};
+    memSlot,memTriggered:false,memSurvivedToday:false,
+    racSlot,racTriggered:false};
   Snd.ambient('mall');
   nextCustomer();
 }
@@ -786,6 +850,11 @@ function nextCustomer(){
     S.memEventDone=true;
     return startMemoryEvent();
   }
+  if(!sh.racTriggered && sh.racSlot>=0 && sh.i===sh.racSlot){
+    sh.racTriggered=true;
+    S.racEventDone=true;
+    return startRacismEvent();
+  }
   if(sh.i>=sh.q.length||sh.clock>=CONFIG.shiftEnd){
     for(let j=sh.i;j<sh.q.length;j++)if(sh.q[j].role==='abs')sh.absMissed=true;
     return endShift(sh.i<sh.q.length,false);
@@ -800,7 +869,7 @@ function nextCustomer(){
 }
 
 /* =====================================================
-   СОБЫТИЕ: ПОЯВЛЕНИЕ АБСОЛЮТА ПАМЯТИ У ПРИЛАВКА
+   СОБЫТИЕ 1: АБСОЛЮТ ПАМЯТИ У ПРИЛАВКА
    ===================================================== */
 function startMemoryEvent(){
   clearEvTimers();
@@ -1061,6 +1130,312 @@ function memPullAfterWatch(){
   };
 }
 
+/* =====================================================
+   СОБЫТИЕ 2: АНТОН, АЗАМАТ, ЖЕЛЕЗНАЯ ДВЕРЬ И АБСОЛЮТ РАСИЗМА
+   ===================================================== */
+function startRacismEvent(){
+  clearEvTimers();
+  Snd.ambient('memory');
+  Snd.play('door');
+  const bg=RAC.doorEvent
+    ? `<img class="bg" src="${RAC.doorEvent}" alt="Антон и Азамат у железной двери">`
+    : `<svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="450" fill="#0d1210"/>
+        <rect x="240" y="55" width="320" height="395" fill="#1b2226" stroke="#47555e" stroke-width="6"/>
+        <rect x="265" y="180" width="270" height="24" fill="#2c373d"/>
+        <g transform="translate(95 145) scale(.9)">${portrait({role:'anton',female:false,age:24,coat:'#2f3d34',hair:'#16110d',skin:'#d2a07f',hat:false,scarf:true,scarfc:'#a33',shadows:0},true)}</g>
+        <g transform="translate(540 135) scale(.95)">${portrait({role:'abs',female:false,age:29,coat:'#4a5a6a',hair:'#16110d',skin:'#d2a07f',hat:false,scarf:false,shadows:0},true)}</g>
+      </svg>`;
+
+  app.innerHTML=`<div class="screen">
+    <div class="evframe">
+      <div class="slide on">${bg}</div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption">
+      <p>В зал врываются запыхавшиеся Антон Авдеев и Азамат Набиев в сером пальто с голубым галстуком. За спинами у них тяжёлая железная дверь подсобки и грохот тяжёлых ботинок в коридоре.</p>
+      <p><b>Азамат:</b> «Живо задраивай железную дверь! За ними идёт Абсолют расизма и стая скинхедов — если не закроешь сейчас, не выберемся!»</p>
+    </div>
+    <button class="btn danger" id="qte-start">Задраить дверь!</button>
+  </div>`;
+  $('#qte-start').onclick=racismDoorQTE;
+}
+
+function racismDoorQTE(){
+  clearEvTimers();
+  const totalTime=4800;
+  const started=performance.now();
+  const spots=[
+    {id:0,label:'[1] Верхний засов',x:24,y:28,done:false},
+    {id:1,label:'[2] Боковой рычаг',x:74,y:46,done:false},
+    {id:2,label:'[3] Нижний штырь',x:48,y:76,done:false}
+  ];
+  const bg=RAC.doorEvent
+    ? `<img class="bg" src="${RAC.doorEvent}" alt="Закрытие двери">`
+    : `<svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0b0f0e"/><rect x="230" y="45" width="340" height="405" fill="#182024" stroke="#52626c" stroke-width="6"/></svg>`;
+
+  app.innerHTML=`<div class="screen">
+    <div class="qte-top">
+      <span>ЗАКРОЙ ЖЕЛЕЗНУЮ ДВЕРЬ! (КЛИКАЙ ПО КНОПКАМ ИЛИ ЖМИ 1–3)</span>
+      <div class="qte-bar"><div class="qte-fill" id="qte-fill"></div></div>
+      <span id="qte-sec">4.8с</span>
+    </div>
+    <div class="qte-arena" id="qte-arena">
+      ${bg}
+      ${spots.map(s=>`<button class="qte-btn" data-q="${s.id}" style="left:${s.x}%;top:${s.y}%">${s.label}</button>`).join('')}
+    </div>
+  </div>`;
+
+  const finish=(ok)=>{
+    clearEvTimers();
+    if(onKey)document.removeEventListener('keydown',onKey);
+    if(!ok){
+      Snd.play('crunch');
+      Snd.play('sting');
+      ending('racism_door');
+    }else{
+      Snd.play('stamp');
+      racismWindowChoice();
+    }
+  };
+
+  const hitSpot=id=>{
+    const sp=spots[id];
+    if(!sp||sp.done)return;
+    sp.done=true;
+    Snd.play('stamp');
+    const el=document.querySelector(`[data-q="${id}"]`);
+    if(el)el.classList.add('done');
+    if(spots.every(x=>x.done))finish(true);
+  };
+
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>hitSpot(+b.dataset.q));
+  const onKey=e=>{
+    if(e.key==='1')hitSpot(0);
+    if(e.key==='2')hitSpot(1);
+    if(e.key==='3')hitSpot(2);
+  };
+  document.addEventListener('keydown',onKey);
+
+  evEvery(()=>{
+    const left=Math.max(0,totalTime-(performance.now()-started));
+    const fill=$('#qte-fill'),sec=$('#qte-sec');
+    if(fill)fill.style.width=(left/totalTime*100)+'%';
+    if(sec)sec.textContent=(left/1000).toFixed(1)+'с';
+    if(left<=0)finish(false);
+  },60);
+}
+
+function racismWindowChoice(){
+  clearEvTimers();
+  Snd.play('crunch');
+  evLater(()=>Snd.play('glass'),160);
+  const bg=RAC.windowBreak
+    ? `<img src="${RAC.windowBreak}" alt="Разбитое окно и Абсолют расизма">`
+    : `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="450" fill="#0d0708"/>
+        <rect x="420" y="70" width="310" height="240" fill="#180c0d" stroke="#5c2824" stroke-width="5"/>
+        <g transform="translate(500 95) scale(1.25)">${racismAbsSVG(true)}</g>
+        <path d="M420 70 L530 190 L440 310 M730 70 L610 180 L730 310" stroke="#9ad4e6" stroke-width="2" fill="none"/>
+      </svg>`;
+
+  app.innerHTML=`<div class="screen">
+    <div class="evframe shake">
+      <div class="slide on">${bg}</div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption">
+      <p>Засов щёлкнул в последний миг, но железная дверь гудит от ударов. Снаружи слышны крики скинхедов, а в боковом окне с треском вылетает стекло — за ним возвышается двухметровый светловолосый Абсолют расизма.</p>
+      <p><b>Азамат:</b> «Окно вынесли! Если не прикроешь — бери пистолет и целься в него, пока он не подошёл!»</p>
+    </div>
+    <div class="acts">
+      <button class="pass" id="rw-flee">Сбежать через окно<small>выпрыгнуть наружу</small></button>
+      <button class="watch" id="rw-watch">Смотреть<small>стоять и не двигаться</small></button>
+      <button class="gun" id="rw-gun">Достать пистолет<small>взять оружие на изготовку</small></button>
+    </div>
+  </div>`;
+  $('#rw-flee').onclick=racismFlee;
+  $('#rw-watch').onclick=racismWatchCrush;
+  $('#rw-gun').onclick=racismAimMinigame;
+}
+
+function racismFlee(){
+  clearEvTimers();
+  Snd.play('glass');
+  evLater(()=>Snd.play('crunch'),280);
+  const bg=RAC.fleeFall
+    ? `<img src="${RAC.fleeFall}" alt="Падение при побеге через окно">`
+    : `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0b0e12"/><path d="M0 350 L800 310 L800 450 L0 450 Z" fill="#182028"/><g transform="translate(320 120) rotate(28)">${portrait({role:'normal',female:false,age:24,coat:'#3b4a5a',hair:'#4a3320',skin:'#e0b99a',hat:true,hatc:'#2a3a50',scarf:false,shadows:0},true)}</g></svg>`;
+
+  app.innerHTML=`<div class="screen">
+    <div class="evframe shake">
+      <div class="slide on">${bg}</div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption">
+      <p>Ты бросаешься к разбитому окну и переваливаешься через раму — но нога цепляется за острый край стекла и проскальзывает по обледенелому карнизу.</p>
+      <p>Ты спотыкаешься и с грохотом падаешь на бетон. Подняться уже не успеваешь — тяжёлые шаги и холодная хватка настигают тебя в ту же секунду.</p>
+    </div>
+    <button class="btn danger" id="rf-end">Дальше</button>
+  </div>`;
+  $('#rf-end').onclick=()=>ending('racism_flee');
+}
+
+function racismWatchCrush(){
+  clearEvTimers();
+  Snd.play('crunch');
+  Snd.play('sting');
+  const bg=RAC.headCrush
+    ? `<img src="${RAC.headCrush}" alt="Абсолют расизма вплотную">`
+    : `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#120405"/><g transform="translate(215 -40) scale(1.9)">${racismAbsSVG(true)}</g></svg>`;
+
+  app.innerHTML=`<div class="screen">
+    <div class="evframe shake">
+      <div class="slide on">${bg}</div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption">
+      <p>Ты просто стоишь и смотришь, как Абсолют расизма перешагивает через разбитую раму и подходит вплотную.</p>
+      <p>Без слов, без единого колебания он накрывает твою голову тяжёлой рукой и с глухим хрустом просто раздавливает её.</p>
+    </div>
+    <button class="btn danger" id="rc-end">Дальше</button>
+  </div>`;
+  $('#rc-end').onclick=()=>ending('racism_crush');
+}
+
+/* Мини-игра «Поймай Абсолюта» (в духе Бон-Бона из FNaF SL) */
+function racismAimMinigame(){
+  clearEvTimers();
+  Snd.play('gun');
+  const lanes=['left','mid','right'];
+  const laneNames={left:'Слева у двери',mid:'За стеллажом',right:'Справа у окна'};
+  const peekSrc={left:RAC.peekLeft,mid:RAC.peekMid,right:RAC.peekRight};
+  const rAim=rng(S.seed+sh.day*997+sh.i*53);
+
+  let activeLane=pickR(rAim,lanes);
+  let proximity=14; // 0..100 (при 100 — добрался до Никиты)
+  let hits=0;
+  const needHits=3;
+  let ended=false;
+
+  const bg=RAC.aimBg
+    ? `<img class="bg" src="${RAC.aimBg}" alt="Зал при свете">`
+    : `<svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="450" fill="#0b100e"/>
+        <rect x="0" y="340" width="800" height="110" fill="#151d1a"/>
+        <rect x="275" y="135" width="250" height="205" fill="#1d2623" stroke="#364741" stroke-width="3"/>
+        <rect x="560" y="75" width="180" height="190" fill="#121a1f" stroke="#475963" stroke-width="4"/>
+      </svg>`;
+
+  const gunHTML=RAC.gunHand
+    ? `<div class="aim-gun" id="aim-gun"><img src="${RAC.gunHand}" alt="Пистолет"></div>`
+    : `<div class="aim-gun" id="aim-gun"><svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg"><path d="M120 160 L136 82 L172 78 L166 56 L112 62 L85 160 Z" fill="#1e2428" stroke="#5b6973" stroke-width="3"/></svg></div>`;
+
+  app.innerHTML=`<div class="screen">
+    <div class="aim-hud">
+      <span>ПОПАДАНИЙ: <b id="aim-hits">0 / ${needHits}</b></span>
+      <div class="prox-wrap">
+        <div class="small" style="margin-bottom:3px">ПРИБЛИЖЕНИЕ АБСОЛЮТА</div>
+        <div class="prox-track"><div class="prox-fill" id="prox-fill" style="width:${proximity}%"></div></div>
+      </div>
+      <span class="small" style="color:var(--lamp)">Стреляй только когда он выглядывает!</span>
+    </div>
+    <div class="aim-arena" id="aim-arena">
+      ${bg}
+      ${lanes.map(l=>{
+        const fig=peekSrc[l]?`<img class="peek-fig" id="pf-${l}" src="${peekSrc[l]}" alt="Абсолют">`:`<div class="peek-fig" id="pf-${l}" style="width:100%;height:100%">${racismAbsSVG(true)}</div>`;
+        return `<div class="peek-spot ${l}">${fig}</div>`;
+      }).join('')}
+      ${gunHTML}
+      <div class="flash-hit" id="flash-hit"></div>
+      <div class="aim-targets">
+        ${lanes.map(l=>`<button class="aim-zone" data-lane="${l}"><span>Выстрел · ${laneNames[l]}</span></button>`).join('')}
+      </div>
+    </div>
+  </div>`;
+
+  const syncVisuals=()=>{
+    lanes.forEach(l=>{
+      const el=$(`#pf-${l}`);
+      if(!el)return;
+      const show=(l===activeLane);
+      el.classList.toggle('show',show);
+      if(show){
+        const sc=.88+(proximity/100)*.34;
+        el.style.transform=`translateY(0) scale(${sc.toFixed(2)})`;
+      }
+    });
+    const pf=$('#prox-fill');
+    if(pf)pf.style.width=Math.min(100,proximity)+'%';
+    const hh=$('#aim-hits');
+    if(hh)hh.textContent=`${hits} / ${needHits}`;
+  };
+  syncVisuals();
+
+  const finishAim=(win)=>{
+    if(ended)return;
+    ended=true;
+    clearEvTimers();
+    if(!win){
+      Snd.play('crunch');
+      Snd.play('sting');
+      ending('racism_aim_fail');
+    }else{
+      Snd.play('ok');
+      S.racSurvived=true;
+      $('#bottom')?.remove();
+      app.innerHTML=`<div class="screen">
+        <div class="evframe">
+          <div class="slide on">${bg}</div>
+          <div class="vign"></div><div class="scan"></div>
+        </div>
+        <div class="evcaption cold">
+          <p>Точный выстрел отбрасывает Абсолют расизма назад к разбитому окну. За ним отступают и остальные, не решаясь лезть под огонь.</p>
+          <p><b>Азамат:</b> «Держим дверь! Смена спасена — дотягивай до конца!»</p>
+        </div>
+        <button class="btn" id="aim-cont">Продолжить смену</button>
+      </div>`;
+      $('#aim-cont').onclick=()=>{Snd.ambient('mall');draw()};
+    }
+  };
+
+  document.querySelectorAll('[data-lane]').forEach(btn=>{
+    btn.onclick=()=>{
+      if(ended)return;
+      Snd.play('shot');
+      const gun=$('#aim-gun');
+      if(gun){gun.classList.add('shot');evLater(()=>gun.classList.remove('shot'),120)}
+      const lane=btn.dataset.lane;
+      if(lane===activeLane){
+        hits++;
+        const fl=$('#flash-hit');
+        if(fl){fl.classList.add('on');evLater(()=>fl.classList.remove('on'),140)}
+        proximity=Math.max(8,proximity-22);
+        if(hits>=needHits)return finishAim(true);
+        const others=lanes.filter(x=>x!==activeLane);
+        activeLane=pickR(rAim,others);
+        syncVisuals();
+      }else{
+        proximity=Math.min(100,proximity+12);
+        syncVisuals();
+        if(proximity>=100)finishAim(false);
+      }
+    };
+  });
+
+  // периодически меняет позицию выглядывания и подбирается ближе
+  evEvery(()=>{
+    if(ended)return;
+    proximity=Math.min(100,proximity+11);
+    if(rAim()<.65){
+      const others=lanes.filter(x=>x!==activeLane);
+      activeLane=pickR(rAim,others);
+    }
+    syncVisuals();
+    if(proximity>=100)finishAim(false);
+  },1150);
+}
+
 /* ---------- стандартная логика смены ---------- */
 const needMoney=c=>sh.day>=CONFIG.unlock.money&&c.total>CONFIG.bigCheck;
 function gate(c){
@@ -1157,34 +1532,31 @@ function actions(){
   $('#bottom').innerHTML=`${g?`<div class="gate">${g}</div>`:''}${hint}<div class="acts ${hClass}" id="acts-row">${order.map(renderBtn).join('')}</div>`;
 
   const row=$('#acts-row');
-  const bindButtons=()=>{
-    row.querySelectorAll('button').forEach(btnEl=>{
-      if(btnEl.disabled)return;
-      const act=btnEl.dataset.act;
-      const swapOnce=()=>{
-        if(hLvl<3||c.btnSwapped||g)return;
-        const btns=[...row.querySelectorAll('button')];
-        const idx=btns.indexOf(btnEl);
-        if(idx<0||btns.length<2)return;
-        const targetIdx=idx===btns.length-1?idx-1:idx+1;
-        c.btnSwapped=true;
-        const nextOrd=order.slice();
-        [nextOrd[idx],nextOrd[targetIdx]]=[nextOrd[targetIdx],nextOrd[idx]];
-        c.btnOrder=nextOrd;
-        actions();
-      };
-      btnEl.addEventListener('mouseenter',swapOnce,{once:true});
-      btnEl.onclick=()=>{
-        if(g)return;
-        if(hLvl>=3&&!c.btnSwapped){
-          swapOnce();
-          return;
-        }
-        decide(act);
-      };
-    });
-  };
-  bindButtons();
+  row.querySelectorAll('button').forEach(btnEl=>{
+    if(btnEl.disabled)return;
+    const act=btnEl.dataset.act;
+    const swapOnce=()=>{
+      if(hLvl<3||c.btnSwapped||g)return;
+      const btns=[...row.querySelectorAll('button')];
+      const idx=btns.indexOf(btnEl);
+      if(idx<0||btns.length<2)return;
+      const targetIdx=idx===btns.length-1?idx-1:idx+1;
+      c.btnSwapped=true;
+      const nextOrd=order.slice();
+      [nextOrd[idx],nextOrd[targetIdx]]=[nextOrd[targetIdx],nextOrd[idx]];
+      c.btnOrder=nextOrd;
+      actions();
+    };
+    btnEl.addEventListener('mouseenter',swapOnce,{once:true});
+    btnEl.onclick=()=>{
+      if(g)return;
+      if(hLvl>=3&&!c.btnSwapped){
+        swapOnce();
+        return;
+      }
+      decide(act);
+    };
+  });
 }
 const VMSG={
  theft:{pass:"Через минуту кассир ловит недостачу: в сумке лежало то, чего нет в чеке. Администратор смотрит на тебя.",stop:"Администратор находит лишний диск. Покупатель мнётся, платит. Магазин доволен."},
@@ -1435,11 +1807,24 @@ function ending(special){
   Snd.ambient('off');
   const antonLine=S.antonStopped>0&&S.antonPassed===0?"<p>Парень с шаурмой больше не приходил. Ты иногда ловишь себя на мысли, что хочешь знать, что с ним.</p>":(S.antonPassed>0?"<p>Пустая коробка из-под Half-Life 2 так и осталась на полке. Ты почему-то не стал её убирать.</p>":"");
   const memLine=S.memSurvived?"<p>Иногда в толпе тебе мерещится запах мокрой земли и красных гвоздик. Но ты знаешь: он тебя запомнил.</p>":"";
+  const racLine=S.racSurvived?"<p>После того вечера ты дольше обычного проверяешь замки в подсобке — но Антон с Азаматом вышли из той передряги живыми.</p>":"";
   const quote="«Мы привыкли считать Абсолютов воплощениями человеческих идей. Мы изучаем их, классифицируем, присваиваем номера и определяем уровень угрозы. Но что, если идеи не порождают Абсолютов?»";
 
   let key='ordinary',t,body,sub="Конец смены";
 
-  if(special==='evicted'){
+  if(special==='racism_door'){
+    key='racism_door';sub="Концовка · Смерть";t="Слом";
+    body=`<p>Засов не успел защёлкнуться. Железная дверь распахнулась под общим натиском, и Абсолют расизма шагнул внутрь быстрее, чем ты успел поднять руки.</p><p>В отчёте ВОЗР смена в «Дисководе» закрылась досрочно — на этаже больше никого не осталось.</p>`;
+  }else if(special==='racism_flee'){
+    key='racism_flee';sub="Концовка · Провал";t="Пойман";
+    body=`<p>Попытка выскочить через разбитое окно сорвалась: нога поехала по ледяному краю, ты рухнул на бетон и не смог подняться до того, как тебя настигли.</p><p>Пейджер так и остался лежать на витрине в пустом зале.</p>`;
+  }else if(special==='racism_crush'){
+    key='racism_crush';sub="Концовка · Смерть";t="Раздавлен";
+    body=`<p>Ты не стал ни бежать, ни тянуться к оружию. Абсолют расизма подошёл вплотную и без малейшего усилия раздавил тебе голову.</p><p>В тишине зала слышен только хруст битого стекла на полу.</p>`;
+  }else if(special==='racism_aim_fail'){
+    key='racism_aim_fail';sub="Концовка · Смерть";t="Не успел";
+    body=`<p>Палец дёрнулся слишком поздно — тень за стеллажом сократила расстояние быстрее, чем ты успел нажать на спуск.</p><p>Пистолет упал на кафель у разбитого окна.</p>`;
+  }else if(special==='evicted'){
     key='evicted';sub="Концовка · Долг";t="Выселение";
     body=`<p>Второй вечер подряд ты не смог закрыть аренду. Хозяйка выставляет твои вещи в коридор ещё до того, как гаснет свет в подъезде.</p><p>В кармане звенят пара монет и мигает пейджер ВОЗР. В декабрьском Петербурге у тебя больше нет даже угла, где можно отогреться после смены.</p>`;
   }else if(special==='unanswered'){
@@ -1481,7 +1866,7 @@ function ending(special){
   }
 
   const bg=endingImg(key);
-  const extra=special?'':`${antonLine}${memLine}`;
+  const extra=special?'':`${antonLine}${memLine}${racLine}`;
   app.innerHTML=`<div class="screen end">
    <div class="hero" style="background-image:url(${bg})"><div class="in" style="min-height:300px"><div class="sub">${sub}</div><h2>${t}</h2></div></div>
    <div style="max-width:640px">${body}${extra}</div>
@@ -1508,6 +1893,9 @@ function preload(path){return new Promise(res=>{const im=new Image();im.onload=(
     if(MEM[k])jobs.push(preload(MEM[k]).then(r=>{if(!r.ok){PROBLEMS.push('Не найдена картинка события memoryAbs.'+k+': '+MEM_RAW[k]);MEM[k]=null}}));
   });
   MEM.slides.slice().forEach(p=>jobs.push(preload(p).then(r=>{if(!r.ok){PROBLEMS.push('Не найден слайд memoryAbs.slides: '+p);const idx=MEM.slides.indexOf(p);if(idx>=0)MEM.slides.splice(idx,1)}})));
+  ['doorEvent','windowBreak','fleeFall','headCrush','aimBg','gunHand','peekLeft','peekMid','peekRight'].forEach(k=>{
+    if(RAC[k])jobs.push(preload(RAC[k]).then(r=>{if(!r.ok){PROBLEMS.push('Не найдена картинка события racismAbs.'+k+': '+RAC_RAW[k]);RAC[k]=null}}));
+  });
   Object.entries(ENDINGS).forEach(([k,p])=>{
     if(p)jobs.push(preload(p).then(r=>{if(!r.ok){PROBLEMS.push('Не найдена картинка концовки endings.'+k+': '+(A.endings||{})[k]);delete ENDINGS[k]}}));
   });
