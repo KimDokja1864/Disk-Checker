@@ -66,7 +66,7 @@ window.ASSETS = {
     racism_door:     "assets/endings/racism_door.png",
     racism_flee:     "assets/endings/racism_flee.png",
     racism_crush:    "assets/endings/racism_crush.png",
-    racism_aim_fail: "assets/endings/racism_aim_fail.png"
+    racism_aim_fail: null //"assets/endings/racism_aim_fail.png"
   },
 
   /* ===== ДИАЛОГИ В КОНЦЕ ДНЯ (VN) ===== */
