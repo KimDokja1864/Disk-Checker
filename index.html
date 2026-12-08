@@ -1138,13 +1138,12 @@ function startRacismEvent(){
   Snd.ambient('memory');
   Snd.play('door');
   const bg=RAC.doorEvent
-    ? `<img class="bg" src="${RAC.doorEvent}" alt="Антон и Азамат у железной двери">`
+    ? `<img class="bg" src="${RAC.doorEvent}" alt="Бег на склад и железная дверь">`
     : `<svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <rect width="800" height="450" fill="#0d1210"/>
-        <rect x="240" y="55" width="320" height="395" fill="#1b2226" stroke="#47555e" stroke-width="6"/>
-        <rect x="265" y="180" width="270" height="24" fill="#2c373d"/>
-        <g transform="translate(95 145) scale(.9)">${portrait({role:'anton',female:false,age:24,coat:'#2f3d34',hair:'#16110d',skin:'#d2a07f',hat:false,scarf:true,scarfc:'#a33',shadows:0},true)}</g>
-        <g transform="translate(540 135) scale(.95)">${portrait({role:'abs',female:false,age:29,coat:'#4a5a6a',hair:'#16110d',skin:'#d2a07f',hat:false,scarf:false,shadows:0},true)}</g>
+        <rect width="800" height="450" fill="#0c1110"/>
+        <rect x="60" y="90" width="220" height="360" fill="#141b19" stroke="#2c3a35" stroke-width="3"/>
+        <rect x="460" y="60" width="270" height="390" fill="#182023" stroke="#4d5e66" stroke-width="5"/>
+        <rect x="485" y="190" width="220" height="22" fill="#2b373d"/>
       </svg>`;
 
   app.innerHTML=`<div class="screen">
@@ -1153,10 +1152,10 @@ function startRacismEvent(){
       <div class="vign"></div><div class="scan"></div>
     </div>
     <div class="evcaption">
-      <p>В зал врываются запыхавшиеся Антон Авдеев и Азамат Набиев в сером пальто с голубым галстуком. За спинами у них тяжёлая железная дверь подсобки и грохот тяжёлых ботинок в коридоре.</p>
-      <p><b>Азамат:</b> «Живо задраивай железную дверь! За ними идёт Абсолют расизма и стая скинхедов — если не закроешь сейчас, не выберемся!»</p>
+      <p>В магазин врываются Антон и Азамат — в коридоре уже слышны тяжёлые шаги скинхедов и холодный гул Абсолюта расизма. Вы несётесь вверх по лестнице на склад, дверь захлопывается за спинами.</p>
+      <p>В глубине склада — массивная железная дверь. <b>Азамат:</b> «Быстрее закрывай железную дверь! Пока они не продавили проход!»</p>
     </div>
-    <button class="btn danger" id="qte-start">Задраить дверь!</button>
+    <button class="btn danger" id="qte-start">Закрыть железную дверь!</button>
   </div>`;
   $('#qte-start').onclick=racismDoorQTE;
 }
@@ -1166,17 +1165,17 @@ function racismDoorQTE(){
   const totalTime=4800;
   const started=performance.now();
   const spots=[
-    {id:0,label:'[1] Верхний засов',x:24,y:28,done:false},
-    {id:1,label:'[2] Боковой рычаг',x:74,y:46,done:false},
-    {id:2,label:'[3] Нижний штырь',x:48,y:76,done:false}
+    {id:0,label:'[1] Засов сверху',x:26,y:28,done:false},
+    {id:1,label:'[2] Засов справа',x:74,y:46,done:false},
+    {id:2,label:'[3] Замок внизу',x:48,y:76,done:false}
   ];
   const bg=RAC.doorEvent
-    ? `<img class="bg" src="${RAC.doorEvent}" alt="Закрытие двери">`
+    ? `<img class="bg" src="${RAC.doorEvent}" alt="Железная дверь на складе">`
     : `<svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0b0f0e"/><rect x="230" y="45" width="340" height="405" fill="#182024" stroke="#52626c" stroke-width="6"/></svg>`;
 
   app.innerHTML=`<div class="screen">
     <div class="qte-top">
-      <span>ЗАКРОЙ ЖЕЛЕЗНУЮ ДВЕРЬ! (КЛИКАЙ ПО КНОПКАМ ИЛИ ЖМИ 1–3)</span>
+      <span>СКЛАД · ЖЕЛЕЗНАЯ ДВЕРЬ! (КЛИКАЙ ПО КНОПКАМ ИЛИ ЖМИ 1–3)</span>
       <div class="qte-bar"><div class="qte-fill" id="qte-fill"></div></div>
       <span id="qte-sec">4.8с</span>
     </div>
@@ -1227,6 +1226,37 @@ function racismDoorQTE(){
 }
 
 function racismWindowChoice(){
+  clearEvTimers();
+  Snd.play('crunch');
+  evLater(()=>Snd.play('glass'),160);
+  const bg=RAC.windowBreak
+    ? `<img src="${RAC.windowBreak}" alt="Разбитое окно склада и Абсолют расизма">`
+    : `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="450" fill="#0d0708"/>
+        <rect x="420" y="70" width="310" height="240" fill="#180c0d" stroke="#5c2824" stroke-width="5"/>
+        <g transform="translate(500 95) scale(1.25)">${racismAbsSVG(true)}</g>
+        <path d="M420 70 L530 190 L440 310 M730 70 L610 180 L730 310" stroke="#9ad4e6" stroke-width="2" fill="none"/>
+      </svg>`;
+
+  app.innerHTML=`<div class="screen">
+    <div class="evframe shake">
+      <div class="slide on">${bg}</div>
+      <div class="vign"></div><div class="scan"></div>
+    </div>
+    <div class="evcaption">
+      <p>Железная дверь выдержала первый удар, но скинхеды снаружи яростно ломятся в неё, а в боковом окне склада с грохотом разлетается стекло — за ним уже стоит Абсолют расизма.</p>
+      <p><b>Азамат:</b> «Окно вынесли! Если не прикроешь — бери пистолет и лови его взглядом, пока не подошёл!»</p>
+    </div>
+    <div class="acts">
+      <button class="pass" id="rw-flee">Сбежать через окно<small>выпрыгнуть наружу</small></button>
+      <button class="watch" id="rw-watch">Смотреть<small>стоять и не двигаться</small></button>
+      <button class="gun" id="rw-gun">Достать пистолет<small>взять оружие на изготовку</small></button>
+    </div>
+  </div>`;
+  $('#rw-flee').onclick=racismFlee;
+  $('#rw-watch').onclick=racismWatchCrush;
+  $('#rw-gun').onclick=racismAimMinigame;
+}
   clearEvTimers();
   Snd.play('crunch');
   evLater(()=>Snd.play('glass'),160);
