@@ -1459,6 +1459,8 @@ function approach(k){
   if(T.right===k){c.st[kind]='open';c.ol[kind]=T[kind].ok;sh.clock+=1;Snd.play('ok')}
   else{c.wr[kind]++;sh.clock+=3;c.react=T.wrong[c.wr[kind]-1]||T.wrong[0];Snd.play('buzz');
     if(c.wr[kind]>=2){c.st[kind]='refused';sh.errors++;S.errTotal=(S.errTotal||0)+1}}
+  // Переключаемся на другой незавершённый диалог, если он остался.
+  c.dk=['doc','bag'].find(k=>c.st[k]==='dialog')||null;
   draw();
 }
 function draw(){
