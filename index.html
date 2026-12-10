@@ -1526,7 +1526,7 @@ function actions(){
   };
 
   const hint=hLvl>=3
-    ?'<div class="gate" style="color:#ff9e80">Голод: руки дрожат — кнопки могут сдвинуться при первом нажатии.</div>'
+    ?'<div class="gate" style="color:#ff9e80">Голод: руки дрожат — при наведении кнопка один раз сдвигается.</div>'
     :(hLvl===2?'<div class="gate">Голод: в глазах плывёт, порядок кнопок сбился.</div>':'');
 
   $('#bottom').innerHTML=`${g?`<div class="gate">${g}</div>`:''}${hint}<div class="acts ${hClass}" id="acts-row">${order.map(renderBtn).join('')}</div>`;
@@ -1535,25 +1535,22 @@ function actions(){
   row.querySelectorAll('button').forEach(btnEl=>{
     if(btnEl.disabled)return;
     const act=btnEl.dataset.act;
-    const swapOnce=()=>{
-      if(hLvl<3||c.btnSwapped||g)return;
-      const btns=[...row.querySelectorAll('button')];
-      const idx=btns.indexOf(btnEl);
-      if(idx<0||btns.length<2)return;
-      const targetIdx=idx===btns.length-1?idx-1:idx+1;
-      c.btnSwapped=true;
-      const nextOrd=order.slice();
-      [nextOrd[idx],nextOrd[targetIdx]]=[nextOrd[targetIdx],nextOrd[idx]];
-      c.btnOrder=nextOrd;
-      actions();
-    };
-    btnEl.addEventListener('mouseenter',swapOnce,{once:true});
+    if(hLvl>=3&&!c.btnSwapped&&!g){
+      btnEl.addEventListener('mouseenter',()=>{
+        if(c.btnSwapped||sh.decided)return;
+        const btns=[...row.querySelectorAll('button')];
+        const idx=btns.indexOf(btnEl);
+        if(idx<0||btns.length<2)return;
+        const targetIdx=idx===btns.length-1?idx-1:idx+1;
+        c.btnSwapped=true;
+        const nextOrd=order.slice();
+        [nextOrd[idx],nextOrd[targetIdx]]=[nextOrd[targetIdx],nextOrd[idx]];
+        c.btnOrder=nextOrd;
+        actions();
+      },{once:true});
+    }
     btnEl.onclick=()=>{
-      if(g)return;
-      if(hLvl>=3&&!c.btnSwapped){
-        swapOnce();
-        return;
-      }
+      if(g||sh.decided)return;
       decide(act);
     };
   });
