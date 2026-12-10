@@ -262,7 +262,15 @@ p{margin:0 0 .8em}
 <script>
 const A=window.ASSETS||{};
 const enc=p=>p?encodeURI(p):p;
-const IMG={ROOM:enc((A.ui||{}).room),FOOD:enc((A.ui||{}).food),POSTER:enc((A.ui||{}).poster),STREET:enc((A.ui||{}).street),MEMORIAL:enc((A.ui||{}).memorial)};
+const IMG={
+  ROOM:enc(UI_A.room),
+  FOOD:enc(UI_A.food),
+  POSTER:enc(UI_A.poster),
+  STREET:enc(UI_A.street),
+  MEMORIAL:enc(UI_A.memorial),
+  WALK:enc(UI_A.walkHome)||enc(UI_A.street),
+  XP:enc(UI_A.xpWall)||null
+};
 const ENDINGS={};Object.entries(A.endings||{}).forEach(([k,v])=>{if(v)ENDINGS[k]=enc(v)});
 const endingImg=key=>ENDINGS[key]||IMG.MEMORIAL||IMG.ROOM;
 
