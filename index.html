@@ -79,8 +79,6 @@ p{margin:0 0 .8em}
 .doc.note h4{color:var(--lamp)}
 .doc.alert{background:#1d1212;color:#f3d2cf;border-left:4px solid var(--red)}
 .doc.alert h4{color:#ff7b72}
-.doc .insp{background:var(--blue);color:#fff;border:0;padding:6px 12px;font-family:var(--head);font-size:16px;margin-top:4px}
-.doc .insp:hover{background:#2a4f87}
 .doc ul{margin:0;padding-left:18px}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .acts.two{grid-template-columns:repeat(2,1fr)}
@@ -114,7 +112,7 @@ p{margin:0 0 .8em}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px}
 .ov .box{max-width:560px;width:100%}
 .ov img{width:100%;display:block}
-.ov .x{position:sticky;top:0;float:right;background:var(--lamp);color:#1a1205;border:0;padding:6px 14px;font-family:var(--head);font-size:18px;font-weight:700;margin-bottom:8px}
+.ov .x{position:sticky;top:0;float:right;background:var(--lamp);color:#1a1205;border:0;padding:6px 14px;font-family:var(--head);font-size:18px;font-weight:700;margin-bottom:8px;z-index:5}
 
 .end h2{font-size:clamp(34px,7vw,64px);line-height:1}
 .end .q{font-style:italic;border-left:3px solid var(--lamp);padding-left:14px;color:var(--cold);max-width:640px}
@@ -152,6 +150,38 @@ p{margin:0 0 .8em}
 .booth.mem-cold .bgimg{filter:brightness(.32) saturate(.35) hue-rotate(175deg) contrast(1.15)}
 .booth.mem-cold::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 85px rgba(70,130,170,.42);animation:coldPulse 3.6s ease-in-out infinite}
 @keyframes coldPulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* кликабельный монитор на столе */
+.crt-hotspot{position:absolute;left:5%;top:32%;width:21%;height:34%;background:transparent;border:2px solid transparent;border-radius:4px;z-index:4;transition:border-color .2s,box-shadow .2s}
+.crt-hotspot:hover{border-color:rgba(110,185,255,.75);box-shadow:0 0 18px rgba(80,165,255,.45),inset 0 0 14px rgba(80,165,255,.25)}
+.crt-badge{position:absolute;left:6%;bottom:6%;background:rgba(10,36,106,.92);color:#fff;font-family:"Tahoma",var(--body);font-size:12px;padding:2px 8px;border:1px solid #5c9eff;border-radius:2px;pointer-events:none;z-index:4}
+
+/* Windows XP интерфейс монитора */
+.xp-wrap{background:#1d2226;padding:14px;border-radius:10px;border:3px solid #5c584e;box-shadow:0 20px 60px rgba(0,0,0,.95);font-family:"Tahoma","Segoe UI",sans-serif;color:#000}
+.xp-screen{position:relative;min-height:460px;border:3px solid #0b1116;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(180deg,#245edb 0%,#5897f5 48%,#8ec2ff 54%,#6ea832 55%,#4f8a1e 78%,#3b6e12 100%)}
+.xp-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)}
+.xp-desktop{position:relative;z-index:2;padding:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.xp-icons{display:flex;flex-direction:column;gap:14px;width:96px}
+.xp-ico{background:transparent;border:1px solid transparent;color:#fff;text-shadow:1px 1px 2px #000;font-size:12px;text-align:center;padding:6px 4px;border-radius:2px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.xp-ico:hover,.xp-ico.act{background:rgba(11,97,255,.45);border-color:rgba(180,215,255,.75)}
+.xp-ico .glyph{width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:1px 2px 4px rgba(0,0,0,.5)}
+.xp-win{flex:1;min-width:290px;background:#ece9d8;border:3px solid #0054e3;border-radius:6px 6px 2px 2px;box-shadow:4px 6px 18px rgba(0,0,0,.55);overflow:hidden}
+.xp-title{background:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 88%,#06f 100%);color:#fff;font-weight:700;font-size:13px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;text-shadow:1px 1px 1px #001f66}
+.xp-title .xbtn{background:#d94126;color:#fff;border:1px solid #fff;border-radius:3px;font-size:11px;font-weight:700;padding:1px 7px}
+.xp-body{padding:12px;font-size:13px;color:#111;display:grid;gap:10px}
+.xp-panel{background:#fff;border:1px solid #7f9db9;padding:10px;display:grid;gap:6px}
+.xp-btn{background:linear-gradient(180deg,#fff 0%,#ecebe5 85%,#d8d4c8 100%);border:1px solid #003c74;border-radius:3px;padding:5px 12px;font-size:13px;color:#000;font-weight:600}
+.xp-btn:hover{box-shadow:inset 0 0 0 1px #f8b330}
+.xp-btn:disabled{opacity:.45;cursor:not-allowed}
+.xp-res{padding:8px 10px;border:1px solid #999;background:#f5f4ea;font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.45}
+.xp-res.ok{border-color:#2c7a3f;background:#e6f5ea;color:#143d1e}
+.xp-res.bad{border-color:#b3322c;background:#fdeaea;color:#5c120f}
+.xp-uv{background:#120b2e;color:#9cf6ff;border:2px solid #4c359e;padding:10px;border-radius:4px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+.xp-taskbar{position:relative;z-index:3;height:30px;background:linear-gradient(180deg,#3168d5 0%,#245edb 12%,#1f52c4 88%,#1941a5 100%);display:flex;align-items:center;justify-content:space-between;padding-right:10px;border-top:1px solid #5c93ff}
+.xp-start{height:100%;background:linear-gradient(180deg,#3c9e3c 0%,#2e8b2e 85%,#226b22 100%);color:#fff;font-weight:700;font-style:italic;font-size:14px;border:0;border-radius:0 10px 10px 0;padding:0 16px 0 12px;text-shadow:1px 1px 1px #0e380e}
+.xp-tray{color:#fff;font-size:12px;font-family:"Tahoma",sans-serif}
+
 .plate{position:absolute;left:0;right:0;top:0;background:rgba(8,12,10,.82);padding:6px 14px;font-family:var(--head);font-size:19px;display:flex;justify-content:space-between;gap:10px;z-index:3}
 .plate .q{color:var(--muted);font-size:15px;align-self:center;font-weight:500}
 .plate.danger{background:rgba(36,10,12,.9);color:#ffb3ad}
@@ -173,6 +203,23 @@ p{margin:0 0 .8em}
 .vn .nx{position:absolute;right:16px;bottom:7px;color:var(--lamp);font-family:var(--head);font-size:15px;animation:vnb 1s steps(2) infinite}
 @keyframes vnb{50%{opacity:.2}}
 .vnhint{color:var(--muted);font-size:14px;text-align:center}
+
+/* дорога домой от первого лица */
+.walk{position:relative;aspect-ratio:16/9;max-height:84vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#05080b;cursor:pointer;user-select:none}
+.walk .wbg{position:absolute;inset:-4%;background:center/cover no-repeat;filter:brightness(.82) contrast(1.06);transition:transform 1.1s ease-out}
+.walk.step .wbg{animation:snowStepBob .65s ease-in-out}
+@keyframes snowStepBob{
+  0%{transform:scale(1.03) translate(0,0)}
+  35%{transform:scale(1.055) translate(-4px,7px)}
+  70%{transform:scale(1.065) translate(3px,-2px)}
+  100%{transform:scale(1.045) translate(0,0)}
+}
+.walk::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 40%,rgba(2,5,8,.82) 100%);z-index:2}
+.walk .frost{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(170,210,240,.22);z-index:3}
+.walk .wbox{position:absolute;left:4%;right:4%;bottom:5%;background:rgba(7,11,15,.88);border:1px solid #263644;border-left:5px solid #8eb8d9;padding:20px 24px;z-index:5}
+.walk .wtag{font-family:var(--head);font-size:14px;letter-spacing:.06em;color:#8eb8d9;text-transform:uppercase;margin-bottom:4px}
+.walk .wt{font-size:clamp(16px,2.2vw,22px);line-height:1.55;font-style:italic;color:#dceaf5}
+.walk .wnx{position:absolute;right:16px;bottom:8px;color:#8eb8d9;font-family:var(--head);font-size:14px}
 
 /* события */
 .evframe{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#050809}
@@ -199,7 +246,7 @@ p{margin:0 0 .8em}
 .qte-btn:hover{background:#ffd273;transform:translate(-50%,-50%) scale(1.05)}
 .qte-btn.done{background:#2d6a43;color:#fff;border-color:#98e6b2;opacity:.75;cursor:default}
 
-/* Мини-игра «Поймай Абсолюта» (в стиле Бон-Бона) */
+/* Мини-игра «Поймай Абсолюта» */
 .aim-hud{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--head);font-size:19px}
 .prox-wrap{flex:1;min-width:200px}
 .prox-track{height:14px;background:#1d1212;border:1px solid #572623;overflow:hidden}
@@ -207,9 +254,7 @@ p{margin:0 0 .8em}
 .aim-arena{position:relative;aspect-ratio:16/9;max-height:74vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#060908;cursor:crosshair}
 .aim-arena .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) contrast(1.08)}
 .peek-spot{position:absolute;bottom:0;width:28%;height:78%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;z-index:2}
-.peek-spot.left{left:4%}
-.peek-spot.mid{left:36%}
-.peek-spot.right{right:4%}
+.peek-spot.left{left:4%}.peek-spot.mid{left:36%}.peek-spot.right{right:4%}
 .peek-fig{max-height:100%;max-width:100%;object-fit:contain;opacity:0;transform:translateY(14%) scale(.92);transition:opacity .18s ease,transform .22s ease;filter:drop-shadow(0 0 18px rgba(0,0,0,.95))}
 .peek-fig.show{opacity:1;transform:translateY(0) scale(1)}
 .aim-targets{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);z-index:4}
@@ -222,7 +267,7 @@ p{margin:0 0 .8em}
 .flash-hit{position:absolute;inset:0;background:rgba(255,220,140,.35);opacity:0;pointer-events:none;z-index:6;transition:opacity .14s}
 .flash-hit.on{opacity:1}
 
-/* Больничная палата + медленный выход Абсолюта слева */
+/* Больничная палата */
 .hosp{position:relative;aspect-ratio:16/9;max-height:80vh;width:100%;overflow:hidden;border:1px solid var(--line);background:#070d10 center/cover no-repeat}
 .hosp .tvglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 65% 55% at 72% 48%,rgba(130,190,255,.2),transparent 70%);animation:tvFlic 2.8s steps(3) infinite;z-index:1}
 @keyframes tvFlic{0%,100%{opacity:.7}35%{opacity:1}70%{opacity:.55}}
@@ -257,11 +302,12 @@ p{margin:0 0 .8em}
 </head>
 <body>
 <div id="app"></div>
-<script src="assets.js?v=4"></script>
-<script src="dialogs.js?v=4"></script>
+<script src="assets.js?v=6"></script>
+<script src="dialogs.js?v=6"></script>
 <script>
 const A=window.ASSETS||{};
 const enc=p=>p?encodeURI(p):p;
+const UI_A=A.ui||{};
 const IMG={
   ROOM:enc(UI_A.room),
   FOOD:enc(UI_A.food),
@@ -278,7 +324,7 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* =====================================================
-   НАСТРОЙКИ ИГРЫ (7 дней, жёсткая экономика + события)
+   НАСТРОЙКИ ИГРЫ (7 дней, экономика, ПК XP, прогулка)
    ===================================================== */
 const CONFIG={
   totalDays:7,
@@ -344,7 +390,7 @@ function evLater(fn,ms){const id=setTimeout(fn,ms);EV_TIMERS.push({t:'to',id});r
 function evEvery(fn,ms){const id=setInterval(fn,ms);EV_TIMERS.push({t:'iv',id});return id}
 function clearEvTimers(){EV_TIMERS.forEach(x=>x.t==='to'?clearTimeout(x.id):clearInterval(x.id));EV_TIMERS=[]}
 
-/* ---------- звук ---------- */
+/* ---------- звук (включая хруст снега и треск веток/мороза) ---------- */
 const Snd=(()=>{
  let ctx=null,master=null,muted=false,custom={},amb=null,ambKind='off';
  function init(){if(ctx)return true;try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);return true}catch(e){ctx=null;return false}}
@@ -367,7 +413,18 @@ const Snd=(()=>{
   glass:()=>{noise(.22,.4,2600,9500);noise(.18,.28,3200,10000,.08)},
   phone:()=>{[0,.45].forEach(t=>{osc(1046,.16,'sine',.14,t);osc(1318,.16,'sine',.12,t+.18)})},
   popcorn:()=>{noise(.05,.18,2200,7500);noise(.06,.14,1900,6800,.09);noise(.04,.16,2500,8000,.17)},
-  sting:()=>{osc(62,1.6,'sawtooth',.24,0,46);osc(65,1.6,'sawtooth',.22,0,49);noise(1.1,.28,120,1400,.05)}
+  sting:()=>{osc(62,1.6,'sawtooth',.24,0,46);osc(65,1.6,'sawtooth',.22,0,49);noise(1.1,.28,120,1400,.05)},
+  xp:()=>{osc(523,.16,'sine',.12,0);osc(659,.16,'sine',.12,.11);osc(784,.2,'sine',.12,.22);osc(1046,.32,'sine',.14,.33)},
+  snow:()=>{
+    noise(.14,.26,1400,5200,0);
+    noise(.09,.18,2200,7200,.04);
+    noise(.15,.24,1300,4900,.42);
+    noise(.08,.16,2400,7600,.47);
+    if(Math.random()<.55){
+      osc(1900,.025,'square',.07,.24,950);
+      noise(.04,.18,2800,9200,.24);
+    }
+  }
  };
  function play(name){
   if(muted)return;
@@ -394,12 +451,13 @@ const Snd=(()=>{
     return;
   }
   const mall=kind==='mall';
+  const winter=kind==='winter';
   const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
   const s=ctx.createBufferSource();s.buffer=b;s.loop=true;
-  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=mall?520:180;
-  const g=ctx.createGain();g.gain.value=mall?.06:.025;s.connect(lp);lp.connect(g);g.connect(master);s.start();
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=mall?520:(winter?340:180);
+  const g=ctx.createGain();g.gain.value=mall?.06:(winter?.045:.025);s.connect(lp);lp.connect(g);g.connect(master);s.start();
   const o1=ctx.createOscillator(),o2=ctx.createOscillator(),og=ctx.createGain();
-  o1.type=o2.type='sine';o1.frequency.value=mall?100:50;o2.frequency.value=mall?100.8:50.4;og.gain.value=.02;
+  o1.type=o2.type='sine';o1.frequency.value=mall?100:(winter?72:50);o2.frequency.value=mall?100.8:(winter?72.7:50.4);og.gain.value=.02;
   o1.connect(og);o2.connect(og);og.connect(master);o1.start();o2.start();
   stops.push(()=>s.stop(),()=>o1.stop(),()=>o2.stop());
   if(mall){const p1=ctx.createOscillator(),p2=ctx.createOscillator(),pg=ctx.createGain(),lf=ctx.createOscillator(),lg=ctx.createGain();
@@ -479,36 +537,36 @@ const DAYS=[
  inc:"В 19:12 у стенда с демо-версиями неподвижно простоял человек. Двадцать посетителей не смогли потом вспомнить, как вышли из магазина."},
 
 {n:3,date:"Среда, 15 декабря 2004",title:"Nannou · Нанну",
- pager:["Он понял, что мы смотрим на тени. Наш человек на входе видел две. Значит, Абсолют стал аккуратнее. Но он торопится: чек у него готов раньше, чем он вошёл в магазин.","Начальство ввело правило: без проверки документа решение не принимается. Среди документов уже находили фальшивые. Памятка в твоём шкафчике."],
- rules:["Документ обязателен: без него «Пропустить», «Остановить» и пейджер не работают.","Читай документ по памятке: у подделок всегда есть дефект.","Чек не может быть пробит раньше, чем человек вошёл в магазин.","Один признак Абсолюта — не повод. Нужны два."],
+ pager:["Он понял, что мы смотрим на тени. Наш человек на входе видел две. Значит, Абсолют стал аккуратнее. Но он торопится: чек у него готов раньше, чем он вошёл в магазин.","Начальство ввело правило: без проверки документа решение не принимается. Среди документов уже находили фальшивые. На твой рабочий ПК поставили базу паспортов ВОЗР — проверяй бланки через монитор."],
+ rules:["Документ обязателен: проси паспорт у посетителя и пробивай его через компьютер на столе (Windows XP).","Читай результат базы: краденые бланки, смазанные печати и опечатки сразу засветятся.","Чек не может быть пробит раньше, чем человек вошёл в магазин.","Один признак Абсолюта — не повод. Нужны два."],
  plan:["normal","normal","normal","thief","thief","underage","abs","decoyShadow","forger","normal"],
  tv:"Канал 5 показывает метель. Через час метель повторяется кадр в кадр.",
  inc:"В 18:40 на третьем этаже десять минут горели все мониторы разом. Они показывали одного и того же человека. Он стоял в очереди в кассу."},
 
 {n:4,date:"Четверг, 16 декабря 2004",title:"Ageispolis · Агеисполис",
  pager:["Время он больше не путает. Зато начал покупать так, как проходят игры: часть за частью, без выбора, глядя только вперёд. Но любителей серий в декабре — половина города.","В город ударили морозы: обогреватель теперь жрёт больше. Если у прилавка потемнеет — не дёргайся сразу к кобуре."],
- rules:["Все части одной серии подряд — признак Абсолюта.","Не читает ценники, не реагирует на происходящее — признак.","Документ обязателен для всех.","Два признака — звони. Один — просто человек."],
+ rules:["Все части одной серии подряд — признак Абсолюта.","Не читает ценники, не реагирует на происходящее — признак.","Документ обязателен — проверяй через базу на компьютере.","Два признака — звони. Один — просто человек."],
  plan:["normal","normal","normal","thief","thief","underage","abs","decoySeries","decoyTime","forger","normal"],
  tv:"Реклама телефонов. Реклама телефонов. Реклама телефонов. Ты не можешь вспомнить ни одного сегодняшнего сюжета.",
  inc:"В 19:05 на эскалаторе все двигались в одну сторону и в одном темпе. Посетитель, шедший против, был сбит с ног. Никто не обернулся."},
 
 {n:5,date:"Пятница, 17 декабря 2004",title:"Rhubarb · Ревень",
- pager:["Впереди выходные, народ хлынул за подарками. Новое от начальства: кассир выкладывает крупные купюры в лоток охраны. Если чек больше 1000 р., сначала проверь деньги — по центру пошли фальшивки.","Абсолют всё ещё кружит по третьему этажу. Он перебирает серии, словно ищет ту, в которой нет тупиков."],
- rules:["Чек больше 1000 р.: проверь купюру в лотке, иначе решение не принять.","Сверяй номера сверху и снизу, водяной знак, нить и краску.","Тени. Время чека. Серия подряд. Походка по маршруту.","Два признака — звони. Один — просто человек."],
+ pager:["Впереди выходные, народ хлынул за подарками. Новое от начальства: кассир выкладывает крупные купюры в лоток охраны. Если чек больше 1000 р., прогоняй купюру через УФ-детектор на рабочем компьютере.","Абсолют всё ещё кружит по третьему этажу. Он перебирает серии, словно ищет ту, в которой нет тупиков."],
+ rules:["Чек больше 1000 р.: открой компьютер на столе и проверь купюру в Детекторе валют.","Сверяй номера сверху и снизу, водяной знак, нить и УФ-защиту.","Тени. Время чека. Серия подряд. Походка по маршруту.","Два признака — звони. Один — просто человек."],
  plan:["normal","normal","thief","underage","abs","decoySeries","decoyNoscan","forger","counterfeit","normal"],
  tv:"Ведущий новостей зачитывает сводку погоды. За окном замерзает стекло, хотя диктор обещает оттепель.",
  inc:"В 19:18 в отделе музыки разом выключились все прослушки. Покупатели ещё пять минут стояли в наушниках и кивали в такт тишине."},
 
 {n:6,date:"Суббота, 18 декабря 2004",title:"Stone in Focus · Камень в фокусе",
  pager:["Суббота. В атриуме не протолкнуться. Прохождение ускоряется: он снова путает время чеков и скупает серии целиком, но вокруг полно обычных нервных покупателей, похожих на него как две капли воды.","Не перепутай усталого человека с пустой оболочкой."],
- rules:["Документ и крупные купюры — обязательно.","Ложных совпадений сегодня больше: проверяй каждый признак дважды.","Лишние нарушения сегодня бьют по карману и по доверию ВОЗР."],
+ rules:["Документ и крупные купюры проверяй через компьютер на столе.","Ложных совпадений сегодня больше: проверяй каждый признак дважды.","Лишние нарушения сегодня бьют по карману и по доверию ВОЗР."],
  plan:["normal","thief","underage","abs","decoyShadow","decoySeries","decoyTime","decoyNoscan","forger","counterfeit"],
  tv:"Старый советский фильм оборвался на середине фразы. До конца вечера на экране висит настроечная таблица.",
  inc:"В 18:55 на фуд-корте сорок человек одновременно отложили вилки и повернули головы к выходу из «Дисковода»."},
 
 {n:7,date:"Воскресенье, 19 декабря 2004",title:"Ventolin · Вентолин",
  pager:["Последний день акции. Центр забит. Если он ударит сегодня — получим Вашингтон в миниатюре. Ты знаешь, что такое ожидание, когда на него отвечают.","Мне нужен результат. Любой. Бесплатных нарушений больше нет: решение принимаю не я, а протокол."],
- rules:["Тени. Время чека. Серия подряд. Походка по маршруту.","Документ и деньги — обязательно.","Два признака — звони. Один — просто человек.","Бесплатных нарушений нет. Каждая ошибка стоит дорого."],
+ rules:["Тени. Время чека. Серия подряд. Походка по маршруту.","Документ и деньги — обязательно через компьютер.","Два признака — звони. Один — просто человек.","Бесплатных нарушений нет. Каждая ошибка стоит дорого."],
  plan:["normal","thief","underage","abs","decoyShadow","decoySeries","decoyTime","decoyNoscan","forger","counterfeit","thief"],
  tv:"Телевизор молчит. В тёмном экране отражается комната с одной лампой.",
  inc:"В 19:30 в атриуме все остановились. Не было ни тревоги, ни объявления. Они ждали. Двенадцать минут."}
@@ -598,7 +656,7 @@ function mk(r,day,role,used){
     shadows:2,items:[],bag:[],note:pickR(r,NOTES),eo:10+Math.floor(r()*5),ro:3+Math.floor(r()*5),
     timeBad:false,violation:null,sprite:null,total:0,doc:null,bill:null,
     shown:{rc:false,cam:false},st:{doc:'closed',bag:'closed'},wr:{doc:0,bag:0},tp:{doc:'calm',bag:'calm'},tl:{doc:0,bag:0},
-    ol:{doc:'',bag:''},dk:null,react:'',moneyChecked:false,
+    ol:{doc:'',bag:''},dk:null,react:'',moneyChecked:false,docDbChecked:false,
     calmBag:pickR(r,CALM_BAG),calmDoc:pickR(r,CALM_DOC)};
   if(npc)c.sprite=enc(npc.file);
   const plain=(role==='abs'||role==='anton');
@@ -751,131 +809,146 @@ function deskShade(c){
   const l=`<polygon points="44,${T} 54,${T} 34,100 3,100" fill="url(#dsg)"/>`;
   return `<svg class="dshade" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><filter id="dsb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter></defs><g filter="url(#dsb)" opacity="${op}">${r}${n>=2?l:''}</g></svg>`;
 }
-function boothHTML(c,plate,extraClass,customInner){
+function boothHTML(c,plate,extraClass,customInner,withCrt){
   const custom=!!ART.bg,ar=ART.view&&ART.viewRatio?ART.viewRatio:.8;
   const deskImg=(c&&c.shadows>=2&&ART.viewShadow)?ART.viewShadow:ART.view;
+  const crtSpot=withCrt?`<button class="crt-hotspot" id="crt-open" title="Открыть рабочий компьютер (Windows XP)" aria-label="Открыть рабочий компьютер"></button><div class="crt-badge">ПК · Windows XP</div>`:'';
   return `<section class="booth ${extraClass||''}" style="--ar:${ar};--cs:${(ART.charScale||100)/100};--cy:${ART.charY||0}">
   <div class="bgimg ${custom?'custom':''}" style="background-image:url(${ART.bg||IMG.STREET})"></div>
   <div class="chars">${customInner||portrait(c,custom)}</div>
   ${deskImg?`<img class="fg" src="${deskImg}" alt="">`:'<div class="fgdesk"></div>'}
   ${ART.viewShadow?'':(c?deskShade(c):'')}
+  ${crtSpot}
   <div class="scan"></div>${plate||''}</section>`;
 }
 
-/* ---------- состояние ---------- */
-let S,sh;
-function newGame(){
-  clearEvTimers();
-  S={seed:Math.floor(Math.random()*1e6),day:0,money:CONFIG.startMoney,trust:4,innocents:0,absCaught:0,incidents:0,
-  cold:0,hungry:0,momPaid:0,momMissed:0,rentDebt:0,free:CONFIG.freeErrors[0],morn:null,antonStopped:0,antonPassed:0,
-  memEventDone:false,memSurvived:false,racEventDone:false,racSurvived:false};
-}
-newGame();
+/* =====================================================
+   ИНТЕРАКТИВНЫЙ ПК НА СТОЛЕ (WINDOWS XP + БАЗА + ДЕТЕКТОР)
+   ===================================================== */
+function openPC(initialTab){
+  const c=sh.cur;
+  let tab=initialTab||'pass';
+  let passScanned=c.docDbChecked;
+  let uvOn=false;
+  let billScanned=c.moneyChecked;
+  Snd.play('xp');
 
-/* ---------- заставка ---------- */
-function title(){
-  newGame();Snd.ambient('off');
-  app.innerHTML=`<div class="screen">
-  <div class="hero" style="background-image:url(${ART.bg||IMG.STREET})"><div class="in">
-   <div class="sub">Декабрь 2004. Санкт-Петербург</div>
-   <h1>Смена<br>в «Дисководе»</h1>
-   <p style="max-width:560px">Ты Никита Корнеев. Днём охраняешь магазин дисков и игр в торговом центре. Вечером докладываешь Всемирной организации по защите разума. В толпе у выхода ходит Абсолют, который не знает, что вокруг него живые люди.</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="go">Начать</button><button class="btn ghost" id="mu">Звук: ${Snd.muted?'выкл':'вкл'}</button></div>
-   <div class="small">7 смен · жёсткая экономика · ветки выживания. Звук включится после нажатия «Начать».</div>${PROBLEMS.length?`<div class="inc"><b>Проверьте assets.js:</b><br>${PROBLEMS.map(esc).join("<br>")}</div>`:""}
-  </div></div></div>`;
-  $('#go').onclick=()=>{Snd.play('door');brief(1)};
-  $('#mu').onclick=()=>{Snd.toggle();DB.set('mute',Snd.muted);title()};
-}
-function overlay(html,wide){
-  const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="box ${wide?'wide':''}"><button class="x">Закрыть</button>${html}</div>`;
-  o.onclick=e=>{if(e.target===o||e.target.classList.contains('x')){o.remove();if(o._onclose)o._onclose()}};
-  document.body.appendChild(o);o.querySelector('.x').focus();return o;
-}
+  const ov=overlay('<div id="xp-root"></div>',true);
+  ov._onclose=()=>draw();
 
-/* ---------- памятка ---------- */
-function memoHTML(day){
-  let h='<div class="rules memo"><h3>Памятка охранника «Дисковода»</h3>';
-  h+='<h4>Люди</h4><ul><li>Гордый обижается на недоверие: говори вежливо и объясняй правила.</li><li>Наглый уважает только твёрдость: требуй без извинений.</li><li>Пугливый боится самого факта проверки: успокой и пошути.</li><li>Две неудачные попытки подряд, и человек откажется. Это жалоба и нарушение.</li></ul>';
-  if(day>=2){
-    h+='<h4>Абсолюты (инструкция ВОЗР)</h4><ul><li>Маскирующийся Абсолют выявляется по двум признакам (тени, время чека, серия подряд, походка).</li><li>При прямом появлении нескрытого Абсолюта (дело № 04-0612/С) запрещено первыми открывать огонь или резко доставать оружие — выдержка важнее реакции.</li></ul>';
-  }
-  if(day>=CONFIG.unlock.doc){
-    const r=rng(5),c={name:'Сергей Орлов',role:'x'};
-    h+='<h4>Как понять фальшивый документ</h4><ul><li>Паспорт выдают с 14 лет. Если дата выдачи раньше 14-летия, это подделка.</li><li>Печать должна быть чёткой. Смазанная или отсутствующая означает подделку.</li><li>Опечатка в названии («ПАСПОРГ», «СТУДЕНЧЕКИЙ») означает подделку.</li><li>Студенческий действителен до 06.2005. Просроченный не годится.</li><li>Возраст по документу должен сходиться с «на вид». Подросток не бывает 25-летним.</li></ul>';
-    h+=`<div class="doc pdoc" style="max-width:300px;margin-top:6px"><h4>Образец настоящего</h4>${docHTML(mkDoc(r,c,false,30))}</div>`;
-  }
-  if(day>=CONFIG.unlock.money){
-    h+='<h4>Как понять фальшивую купюру</h4><ul><li>Номер сверху и снизу должен совпадать.</li><li>На просвет виден водяной знак (портрет).</li><li>Защитная нить прощупывается и поблёскивает.</li><li>Краска чёткая и не пачкает пальцы.</li><li>Достаточно одного расхождения.</li></ul>';
-  }
-  return h+'</div>';
-}
+  function renderXP(){
+    const hasDoc=(sh.day>=CONFIG.unlock.doc && c.st.doc==='open');
+    const hasBill=(c.shown.rc && needMoney(c) && c.bill);
 
-/* ---------- утро и смена ---------- */
-function brief(n){
-  clearEvTimers();
-  S.day=n;const d=DAYS[n-1];
-  Snd.ambient('off');Snd.play('pager');
-  let morn='';
-  if(S.morn)morn=`<div class="morn">${S.morn.img?`<div class="strip" style="background-image:url(${S.morn.img})"></div>`:''}${S.morn.lines.map(l=>`<p>${l}</p>`).join('')}<div class="free">Бесплатных нарушений сегодня: ${S.free}</div></div>`;
-  app.innerHTML=`<div class="screen">
-   <div class="dayhead"><div class="date">${d.date} · День ${n} из ${CONFIG.totalDays}</div><h2>${d.title}</h2></div>
-   ${morn}
-   <div class="brief">
-    <div class="pager"><div class="hd"><span>ПЕЙДЖЕР ВОЗР</span><span>05:52</span></div>${d.pager.map(p=>`<p>${p}</p>`).join('')}<p>— О.</p></div>
-    <div class="rules"><h3>Правила на смену</h3><ul>${d.rules.map(x=>`<li>${x}</li>`).join('')}</ul><p class="small" style="color:#6b5f3e;margin-top:8px">Штраф за лишнее нарушение сегодня: ${CONFIG.penalty[n-1]} р.</p></div>
-   </div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="go">Выйти на смену</button><button class="btn ghost" id="memo">Памятка</button><button class="btn ghost" id="poster">Плакат ВОЗР</button></div>
-  </div>`;
-  $('#go').onclick=()=>startShift(n);
-  $('#memo').onclick=()=>overlay(memoHTML(n));
-  $('#poster').onclick=()=>overlay(`<img src="${IMG.POSTER}" alt="Плакат ВОЗР: как правильно обращаться с абсолютами">`);
-}
-function startShift(n){
-  const r=rng(S.seed+n*3571);
-  const me=CONFIG.memoryEvent;
-  const re=CONFIG.racismEvent;
-  let memSlot=-1,racSlot=-1;
-  if(!S.memEventDone && n>=me.minDay && n<=me.maxDay && r()<me.chance){
-    memSlot=3+Math.floor(r()*2);
+    let winTitle='База Паспортов РФ — Реестр ГУВД (ВОЗР v2.4)';
+    let winBody='';
+
+    if(tab==='pass'){
+      if(!hasDoc){
+        winBody=`<div class="xp-panel"><b>Нет документа в сканере</b><div>Сначала попроси у посетителя документ на стойке, чтобы считать серию и номер в базу.</div></div>`;
+      }else{
+        const d=c.doc;
+        const badReasons=[];
+        if(d.defects.includes('issued'))badReasons.push(`Дата выдачи (${p2(d.id)}.${p2(d.im)}.${d.iy}) раньше 14-летия владельца (${d.by+14} г.).`);
+        if(d.defects.includes('stamp'))badReasons.push('Оттиск печати не прошёл сверку с эталоном ГУВД (смазан/подделан).');
+        if(d.defects.includes('typo'))badReasons.push(`Ошибка в наименовании бланка: «${d.title}».`);
+        if(d.defects.includes('expired'))badReasons.push(`Срок действия истёк (${d.until}).`);
+        const isFake=badReasons.length>0;
+
+        winBody=`
+        <div class="xp-panel">
+          <div><b>Документ в лотке:</b> ${esc(d.title)}</div>
+          <div><b>Владелец:</b> ${esc(d.name)} · Возраст по бланку: <b>${d.age}</b> (на вид ~${c.look})</div>
+          <div><b>Реквизиты:</b> ${d.type==='Паспорт'?esc(d.num):d.type==='Студенческий билет'?'до '+d.until:esc(d.school)}</div>
+          <div style="margin-top:4px"><button class="xp-btn" id="xp-scan-doc">Пробить по базе ВОЗР / ГУВД</button></div>
+        </div>
+        ${passScanned?`<div class="xp-res ${isFake?'bad':'ok'}">
+          <div><b>СТАТУС ПРОВЕРКИ:</b> ${isFake?'[ТРЕВОГА: ОБНАРУЖЕНЫ НЕСООТВЕТСТВИЯ]':'[БЛАНК ПОДЛИННЫЙ · В РОЗЫСКЕ НЕ ЗНАЧИТСЯ]'}</div>
+          ${isFake?badReasons.map(x=>'<div>• '+esc(x)+'</div>').join(''):'<div>• Серия, дата выдачи и печать соответствуют реестру.</div>'}
+          ${d.age!==c.look?`<div>• Внимание: возраст в бланке (${d.age}) расходится с внешностью (~${c.look}).</div>`:''}
+        </div>`:'<div class="small" style="color:#444">Нажмите «Пробить по базе», чтобы сверить номер бланка и печать.</div>'}`;
+      }
+    }else{
+      winTitle='Детектор Валют Банка России — УФ / ИК-сканер';
+      if(!hasBill){
+        winBody=`<div class="xp-panel"><b>Лоток детектора пуст</b><div>Проверка купюр требуется только при покупке свыше ${CONFIG.bigCheck} р. после пробития чека.</div></div>`;
+      }else{
+        const b=c.bill;
+        const isFake=b.defects.length>0;
+        winBody=`
+        <div class="xp-panel">
+          <div><b>Купюра в лотке:</b> ${b.nom} руб. (Билет Банка России)</div>
+          <div><b>Верхний номер:</b> ${esc(b.top)} &nbsp;|&nbsp; <b>Нижний номер:</b> ${esc(b.bottom)}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+            <button class="xp-btn" id="xp-uv">${uvOn?'Выключить УФ-лампу':'Включить УФ-просвет'}</button>
+            <button class="xp-btn" id="xp-scan-bill">Запустить автопроверку</button>
+          </div>
+        </div>
+        ${uvOn?`<div class="xp-uv">
+          <div>[УЛЬТРАФИОЛЕТ · 365 нм]</div>
+          <div>• Водяной знак: ${esc(b.wm)}</div>
+          <div>• Защитная нить: ${esc(b.thread)}</div>
+          <div>• Люминесценция краски: ${esc(b.ink)}</div>
+        </div>`:''}
+        ${billScanned?`<div class="xp-res ${isFake?'bad':'ok'}">
+          <div><b>РЕЗУЛЬТАТ ДЕТЕКТОРА:</b> ${isFake?'[ФАЛЬШИВКА · ПРИЗНАКИ ПОДДЕЛКИ]':'[ПОДЛИННАЯ КУПЮРА]'}</div>
+          ${b.top!==b.bottom?'<div>• Серийные номера сверху и снизу не совпадают!</div>':''}
+          ${b.defects.includes('wm')?'<div>• Отсутствует водяной знак на просвет.</div>':''}
+          ${b.defects.includes('thread')?'<div>• Защитная нить имитирована печатью.</div>':''}
+          ${b.defects.includes('ink')?'<div>• Краска не соответствует стандарту Гознака.</div>':''}
+          ${!isFake?'<div>• Все защитные метки в норме.</div>':''}
+        </div>`:'<div class="small" style="color:#444">Включите УФ-просвет или запустите автопроверку купюры.</div>'}`;
+      }
+    }
+
+    $('#xp-root').innerHTML=`<div class="xp-wrap">
+      <div class="xp-screen" style="${IMG.XP?`background:url('${esc(IMG.XP)}') center/cover no-repeat`:''}">
+        <div class="xp-desktop">
+          <div class="xp-icons">
+            <button class="xp-ico ${tab==='pass'?'act':''}" id="ico-pass">
+              <div class="glyph" style="background:#1b4f9c;color:#fff;border:1px solid #9cc4ff">РФ</div>
+              <span>База паспортов</span>
+            </button>
+            <button class="xp-ico ${tab==='bill'?'act':''}" id="ico-bill">
+              <div class="glyph" style="background:#2d7a3e;color:#e7ff9c;border:1px solid #9be8ad">₽</div>
+              <span>Детектор валют</span>
+            </button>
+          </div>
+          <div class="xp-win">
+            <div class="xp-title"><span>${winTitle}</span><button class="xbtn" id="xp-close">✕</button></div>
+            <div class="xp-body">${winBody}</div>
+          </div>
+        </div>
+        <div class="xp-taskbar">
+          <button class="xp-start" id="xp-start">Пуск</button>
+          <div class="xp-tray">DISKOVOD-PC · ${fmt(sh.clock)}</div>
+        </div>
+      </div>
+    </div>`;
+
+    $('#ico-pass').onclick=()=>{tab='pass';renderXP()};
+    $('#ico-bill').onclick=()=>{tab='bill';renderXP()};
+    $('#xp-close').onclick=()=>{ov.remove();draw()};
+    $('#xp-start').onclick=()=>{ov.remove();draw()};
+
+    const sd=$('#xp-scan-doc');
+    if(sd)sd.onclick=()=>{
+      if(!c.docDbChecked){c.docDbChecked=true;sh.clock+=1}
+      passScanned=true;
+      Snd.play('blip');
+      renderXP();
+    };
+    const uv=$('#xp-uv');
+    if(uv)uv.onclick=()=>{uvOn=!uvOn;Snd.play('blip');renderXP()};
+    const sb=$('#xp-scan-bill');
+    if(sb)sb.onclick=()=>{
+      if(!c.moneyChecked){c.moneyChecked=true;sh.clock+=2}
+      billScanned=true;
+      Snd.play('blip');
+      renderXP();
+    };
   }
-  if(!S.racEventDone && n>=re.minDay && n<=re.maxDay && r()<re.chance){
-    racSlot=(memSlot>=0?6:4)+Math.floor(r()*2);
-  }
-  sh={day:n,q:buildQueue(n),i:0,clock:900,charges:n>=2?2:0,errors:0,innocentTodayErr:0,free:S.free,
-    absMissed:false,absCaught:false,decided:false,innocentToday:false,antonStop:false,antonPass:false,
-    memSlot,memTriggered:false,memSurvivedToday:false,
-    racSlot,racTriggered:false};
-  Snd.ambient('mall');
-  nextCustomer();
-}
-function hud(){
-  const over=sh.errors>sh.free;
-  return `<div class="hud"><span>День ${sh.day}/${CONFIG.totalDays} · ${DAYS[sh.day-1].title.split(' · ')[0]}</span><span class="clock">${fmt(sh.clock)}</span>
-  <span>Пейджер: ${sh.day>=2?sh.charges:'—'}</span><span class="${over?'bad':''}">Нарушения: ${sh.errors} (бесплатно ${sh.free}, потом ${CONFIG.penalty[sh.day-1]} р.)</span><span>${S.money} р.</span><span class="sp"></span>
-  <button id="memo">Правила</button><button id="memo2">Памятка</button><button id="mu">Звук: ${Snd.muted?'выкл':'вкл'}</button></div>`;
-}
-function nextCustomer(){
-  if(!sh.memTriggered && sh.memSlot>=0 && sh.i===sh.memSlot){
-    sh.memTriggered=true;
-    S.memEventDone=true;
-    return startMemoryEvent();
-  }
-  if(!sh.racTriggered && sh.racSlot>=0 && sh.i===sh.racSlot){
-    sh.racTriggered=true;
-    S.racEventDone=true;
-    return startRacismEvent();
-  }
-  if(sh.i>=sh.q.length||sh.clock>=CONFIG.shiftEnd){
-    for(let j=sh.i;j<sh.q.length;j++)if(sh.q[j].role==='abs')sh.absMissed=true;
-    return endShift(sh.i<sh.q.length,false);
-  }
-  sh.cur=sh.q[sh.i];sh.decided=false;sh.clock+=CONFIG.clockStep;
-  const c=sh.cur;c.entry=sh.clock-c.eo;c.rt=c.timeBad?c.entry-(2+c.ro%4):c.entry+c.ro;
-  c.btnSwapped=false;
-  const baseBtns=['pass','stop','rep'];
-  const rBtn=rng(S.seed+sh.day*131+sh.i*17);
-  c.btnOrder=(S.hungry>=2)?shuffle(rBtn,baseBtns):baseBtns;
-  Snd.play('door');draw();
+  renderXP();
 }
 
 /* =====================================================
@@ -890,7 +963,7 @@ function startMemoryEvent(){
     : memoryCreatureSVG(0);
   app.innerHTML=`${hud()}
   <div class="stage">
-    ${boothHTML(null,`<div class="plate danger"><span>ОБЪЕКТ № 04-0612/С</span><span class="q">БЕЗ МАСКИРОВКИ</span></div>`,'mem-cold',visual)}
+    ${boothHTML(null,`<div class="plate danger"><span>ОБЪЕКТ № 04-0612/С</span><span class="q">БЕЗ МАСКИРОВКИ</span></div>`,'mem-cold',visual,false)}
     <section class="desk">
       <div class="doc alert wide">
         <h4>Внештатный контакт</h4>
@@ -1312,7 +1385,6 @@ function racismWatchCrush(){
   $('#rc-end').onclick=()=>ending('racism_crush');
 }
 
-/* Мини-игра «Поймай Абсолюта» (в духе Бон-Бона из FNaF SL) */
 function racismAimMinigame(){
   clearEvTimers();
   Snd.play('gun');
@@ -1392,7 +1464,6 @@ function racismAimMinigame(){
     }else{
       Snd.play('ok');
       S.racSurvived=true;
-      $('#bottom')?.remove();
       app.innerHTML=`<div class="screen">
         <div class="evframe">
           <div class="slide on">${bg}</div>
@@ -1447,15 +1518,14 @@ function racismAimMinigame(){
 /* ---------- стандартная логика смены ---------- */
 const needMoney=c=>sh.day>=CONFIG.unlock.money&&c.total>CONFIG.bigCheck;
 function gate(c){
-  if(sh.day>=CONFIG.mandatory.doc&&!(c.st.doc==='open'||c.st.doc==='refused'))return 'Начальство ввело правило: сначала документ.';
+  if(sh.day>=CONFIG.mandatory.doc&&!(c.st.doc==='open'||c.st.doc==='refused'))return 'Начальство ввело правило: сначала документ (и пробить через ПК).';
   if(sh.day>=CONFIG.mandatory.money){
     if(!c.shown.rc)return 'Сначала чек: нужно знать сумму.';
-    if(needMoney(c)&&!c.moneyChecked)return 'Покупка больше 1000 р.: сначала проверь купюру.';
+    if(needMoney(c)&&!c.moneyChecked)return 'Покупка больше 1000 р.: проверь купюру на компьютере.';
   }
   return '';
 }
 function ask(k){const c=sh.cur;if(c.shown[k])return;c.shown[k]=true;sh.clock+=1;Snd.play(k==='cam'?'blip':'paper');draw()}
-function checkMoney(){const c=sh.cur;if(c.moneyChecked)return;c.moneyChecked=true;sh.clock+=2;Snd.play('paper');draw()}
 function askItem(kind){
   const c=sh.cur;sh.clock+=kind==='doc'?1:3;
   if(c.tp[kind]==='calm'){c.st[kind]='open';c.ol[kind]=kind==='doc'?c.calmDoc:c.calmBag;Snd.play(kind==='doc'?'paper':'zip')}
@@ -1475,7 +1545,7 @@ function draw(){
   let cards='';
   if(sh.day>=U.doc){
     const s=c.st.doc;
-    cards+=s==='open'?`<div class="doc pdoc"><h4>Документ</h4><div class="small" style="color:#6b5f3e">${c.ol.doc}</div>${docHTML(c.doc)}</div>`
+    cards+=s==='open'?`<div class="doc pdoc"><h4>Документ</h4><div class="small" style="color:#6b5f3e">${c.ol.doc}</div>${docHTML(c.doc)}<div style="margin-top:6px"><button class="ask" data-pc="pass">${c.docDbChecked?'Проверено в базе ПК ✓':'Пробить через ПК (XP)'}</button></div></div>`
       :s==='dialog'?`<div class="doc"><h4>Документ</h4><div>Идёт разговор.</div></div>`
       :s==='refused'?`<div class="doc"><h4>Документ</h4><div>Отказался показывать. Администратор записал жалобу.</div></div>`
       :`<div class="doc empty"><h4>Документ${sh.day>=CONFIG.mandatory.doc?' (обязательно)':''}</h4>${btn('data-doc="1"','Попросить документ',1)}</div>`;
@@ -1491,14 +1561,14 @@ function draw(){
     :s==='refused'?`<div class="doc"><h4>Сумка</h4><div>Отказался показывать. Администратор записал жалобу.</div></div>`
     :`<div class="doc empty"><h4>Сумка</h4>${btn('data-bag="1"','Попросить показать',3)}</div>`}
   if(c.shown.rc&&needMoney(c)&&c.bill){
-    cards+=c.moneyChecked?`<div class="doc bill"><h4>Купюра из лотка кассы</h4><div>Номинал: ${c.bill.nom} р.</div><div>Номер сверху: ${c.bill.top}</div><div>Номер снизу: ${c.bill.bottom}</div><div>Водяной знак: ${c.bill.wm}</div><div>Защитная нить: ${c.bill.thread}</div><div>Краска: ${c.bill.ink}</div></div>`
-      :`<div class="doc empty"><h4>Оплата больше ${CONFIG.bigCheck} р.</h4>${btn('data-money="1"','Проверить купюру',2)}</div>`;
+    cards+=c.moneyChecked?`<div class="doc bill"><h4>Купюра проверена в Детекторе (ПК)</h4><div>Номинал: ${c.bill.nom} р.</div><div>Номера: ${c.bill.top} / ${c.bill.bottom}</div><div>УФ / нить: ${c.bill.thread}</div><div style="margin-top:6px"><button class="ask" data-pc="bill">Открыть Детектор (ПК)</button></div></div>`
+      :`<div class="doc empty"><h4>Оплата больше ${CONFIG.bigCheck} р.</h4><button class="ask" data-pc="bill">Проверить купюру на ПК</button></div>`;
   }
   const lookTxt=`На вид около ${c.look} лет.`;
   const nameShown=(sh.day>=U.doc&&c.st.doc==='open')?c.name:'Посетитель';
   app.innerHTML=`${hud()}
   <div class="stage">
-   ${boothHTML(c,`<div class="plate"><span>${esc(nameShown)}</span><span class="q">${sh.i+1} из ${sh.q.length}</span></div>`)}
+   ${boothHTML(c,`<div class="plate"><span>${esc(nameShown)}</span><span class="q">${sh.i+1} из ${sh.q.length}</span></div>`,'',null,true)}
    <section class="desk">
      ${cards}
      <div class="doc note wide"><h4>Что ты видишь</h4><div>${lookTxt} ${c.note}</div></div>
@@ -1508,10 +1578,11 @@ function draw(){
   $('#memo').onclick=()=>{const d=DAYS[sh.day-1];overlay(`<div class="rules"><h3>Правила на ${d.date.split(',')[0].toLowerCase()}</h3><ul>${d.rules.map(x=>`<li>${x}</li>`).join('')}</ul></div>`)};
   $('#memo2').onclick=()=>overlay(memoHTML(sh.day));
   $('#mu').onclick=()=>{Snd.toggle();DB.set('mute',Snd.muted);draw()};
+  const crt=$('#crt-open');if(crt)crt.onclick=()=>openPC(needMoney(c)&&c.shown.rc?'bill':'pass');
+  document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>openPC(b.dataset.pc));
   document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>ask(b.dataset.ask));
   const bd=document.querySelector('[data-bag]');if(bd)bd.onclick=()=>askItem('bag');
   const dd=document.querySelector('[data-doc]');if(dd)dd.onclick=()=>askItem('doc');
-  const mm=document.querySelector('[data-money]');if(mm)mm.onclick=checkMoney;
   if(c.st.doc==='dialog'||c.st.bag==='dialog')dialog();else actions();
 }
 function dialog(){
@@ -1683,6 +1754,75 @@ function playScenes(list,done){
   step();
 }
 
+/* =====================================================
+   ДОРОГА ДОМОЙ ОТ ПЕРВОГО ЛИЦА (СНЕГ, ТРЕСК, МЫСЛИ)
+   ===================================================== */
+function buildWalkThoughts(d,memEnded){
+  const thoughts=[];
+  thoughts.push("Выхожу из душного торгового центра на декабрьский ветер. Под ботинками сухо хрустит утоптанный снег, а на ветках в сквере трещат гирлянды и наледь.");
+  if(memEnded){
+    thoughts.push("Ладони до сих пор ледяные после той встречи у стойки. Он не напал, просто посмотрел и сказал «Помню». Кого именно он во мне увидел?");
+  }else if(S.racSurvived&&sh.racTriggered){
+    thoughts.push("Плечо ноет после грохота на складе. Хорошо, что Антон с Азаматом успели ворваться вовремя — иначе эта дверь нас бы не спасла.");
+  }else if(sh.absCaught){
+    thoughts.push("Сегодня одного сняли с маршрута. Он шёл за людьми в синих галстуках так спокойно, будто знал каждую ступеньку заранее.");
+  }else if(sh.absMissed&&sh.day>=2){
+    thoughts.push("Он прошёл мимо моей стойки, а я даже не дёрнулся. Сколько людей в этом городе сейчас идут по чужим рельсам?");
+  }else if(sh.day===1){
+    thoughts.push("Первый день позади. Обычные диски, обычные чеки, обычные люди. Если бы не этот зелёный пейджер в кармане — можно было бы поверить, что всё как у всех.");
+  }else{
+    thoughts.push("Фонари у Исаакиевского светят ровно, снег скрипит в такт шагам. Главное — не начать считать собственные тени на тротуаре.");
+  }
+  if(S.hungry>=2){
+    thoughts.push("Желудок сводит от голода, перед глазами слегка плывёт. Надо бы хоть что-то горячее взять, иначе завтра пальцы совсем перестанут слушаться.");
+  }else if(S.cold>=2){
+    thoughts.push("Мороз пробирает до костей даже через форменную куртку. В комнате без обогревателя сегодня будет совсем туго.");
+  }else if(S.momMissed>=2){
+    thoughts.push("В кармане молчит телефон. Маме нужны лекарства, а денег едва хватает дотянуть до конца недели.");
+  }
+  return thoughts;
+}
+
+function playWalkHome(d,memEnded,done){
+  clearEvTimers();
+  Snd.ambient('winter');
+  const lines=buildWalkThoughts(d,memEnded);
+  let idx=0,onKey=null;
+
+  const finish=()=>{
+    if(onKey)document.removeEventListener('keydown',onKey);
+    done();
+  };
+
+  const renderStep=()=>{
+    if(idx>=lines.length)return finish();
+    Snd.play('snow');
+    const last=idx===lines.length-1;
+    app.innerHTML=`<div class="screen">
+      <div class="walk step" id="walk-view">
+        <div class="wbg" style="background-image:url('${esc(IMG.WALK)}')"></div>
+        <div class="frost"></div>
+        <div class="wbox">
+          <div class="wtag">21:10 · Дорога домой · Мысли Никиты</div>
+          <div class="wt">«${esc(lines[idx])}»</div>
+          <div class="wnx">${last?'Зайти в подъезд ▶':'Шаг дальше ▼'}</div>
+        </div>
+      </div>
+      <div class="vnhint">Клик, пробел или Enter: идти дальше</div>
+    </div>`;
+    $('#walk-view').onclick=advance;
+  };
+
+  const advance=()=>{
+    idx++;
+    renderStep();
+  };
+
+  onKey=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();advance()}};
+  document.addEventListener('keydown',onKey);
+  renderStep();
+}
+
 /* ---------- конец смены, вечер и жёсткая экономика ---------- */
 function endShift(cut,memEnded){
   const d=DAYS[sh.day-1],di=sh.day-1;
@@ -1709,7 +1849,7 @@ function endShift(cut,memEnded){
 
   Snd.ambient('off');
   const scenes=(DIALOGS||[]).filter(s=>(+s.day===0||+s.day===sh.day)&&condOk(s.cond));
-  playScenes(scenes,()=>ledger(d,cut,memEnded,unpaidRent,over,pen,bonus,incPen,warn,wage,rent));
+  playScenes(scenes,()=>playWalkHome(d,memEnded,()=>ledger(d,cut,memEnded,unpaidRent,over,pen,bonus,incPen,warn,wage,rent)));
 }
 function ledger(d,cut,memEnded,unpaidRent,over,pen,bonus,incPen,warn,wage,rent){
   Snd.ambient('room');Snd.play('ding');
@@ -1892,6 +2032,7 @@ function preload(path){return new Promise(res=>{const im=new Image();im.onload=(
   if(ART.bg)jobs.push(preload(ART.bg).then(r=>{if(!r.ok){PROBLEMS.push('Не найден фон: '+A.background);ART.bg=null}}));
   if(ART.view)jobs.push(preload(ART.view).then(r=>{if(!r.ok){PROBLEMS.push('Не найден стол: '+A.desk);ART.view=null}else if(!ART.viewRatio)ART.viewRatio=+(r.w/r.h).toFixed(3)}));
   if(ART.viewShadow)jobs.push(preload(ART.viewShadow).then(r=>{if(!r.ok){PROBLEMS.push('Не найден стол с тенью: '+A.deskShadow);ART.viewShadow=null}}));
+  if(IMG.XP)jobs.push(preload(IMG.XP).then(r=>{if(!r.ok){PROBLEMS.push('Не найдены обои ПК: '+UI_A.xpWall);IMG.XP=null}}));
   if(ANTON)jobs.push(preload(enc(ANTON.file)).then(r=>{if(!r.ok){PROBLEMS.push('Не найден Антон: '+ANTON.file);ANTON=null}}));
   NPCS.slice().forEach(n=>jobs.push(preload(enc(n.file)).then(r=>{if(!r.ok){PROBLEMS.push('Не найден персонаж: '+n.file);const k=NPCS.indexOf(n);if(k>=0)NPCS.splice(k,1)}})));
   ['counter','choke','eaten','hospitalBg','hospitalCreep'].forEach(k=>{
