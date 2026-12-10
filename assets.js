@@ -45,7 +45,8 @@ ui: {
   food:     "assets/ui/food.jpg",
   poster:   "assets/ui/poster.jpg",
   memorial: "assets/ui/memorial.jpg",
-  walkHome: "assets/ui/walk_home.jpg"
+  walkHome: "assets/ui/walk_home.jpg",
+  xpWall:   "assets/ui/bliss.jpg"
 },
 
   /* ===== КАРТИНКИ КОНЦОВОК (assets/endings/) ===== */
