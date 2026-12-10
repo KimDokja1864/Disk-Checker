@@ -39,13 +39,14 @@ window.ASSETS = {
   charY: 0,
 
   /* ===== ЭКРАНЫ UI ===== */
-  ui: {
-    street:   "assets/ui/street.jpg",
-    room:     "assets/ui/room.jpg",
-    food:     "assets/ui/food.jpg",
-    poster:   "assets/ui/poster.jpg",
-    memorial: "assets/ui/memorial.jpg"
-  },
+ui: {
+  street:   "assets/ui/street.jpg",
+  room:     "assets/ui/room.jpg",
+  food:     "assets/ui/food.jpg",
+  poster:   "assets/ui/poster.jpg",
+  memorial: "assets/ui/memorial.jpg",
+  walkHome: "assets/ui/walk_home.jpg"
+},
 
   /* ===== КАРТИНКИ КОНЦОВОК (assets/endings/) ===== */
   endings: {
