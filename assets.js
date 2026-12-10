@@ -46,7 +46,7 @@ ui: {
   poster:   "assets/ui/poster.jpg",
   memorial: "assets/ui/memorial.jpg",
   walkHome: "assets/ui/walk_home.jpg",
-  xpWall:   "assets/ui/bliss.jpg"
+  xpWall:   "assets/ui/bliss.png"
 },
 
   /* ===== КАРТИНКИ КОНЦОВОК (assets/endings/) ===== */
